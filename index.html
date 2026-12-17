@@ -2469,9 +2469,9 @@ var qrcode = function() {
 }));
 
 </script>
-<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=f666742a"><\/script><script src="fx.js?v=f666742a"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
-<script type="application/json" id="smp" data-src="smp.json?v=f666742a"></script>
-<script type="application/json" id="nar" data-src="nar.json?v=f666742a"></script>
+<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=df6e9f40"><\/script><script src="fx.js?v=df6e9f40"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
+<script type="application/json" id="smp" data-src="smp.json?v=df6e9f40"></script>
+<script type="application/json" id="nar" data-src="nar.json?v=df6e9f40"></script>
 <script type="application/json" id="narl">{
 "intro1": "Escuchad, colonos. Más allá del mar, una isla aguarda a quienes se atrevan a reclamarla. Que comience la leyenda.",
 "intro2": "Hubo un tiempo en que esta isla no tenía dueño. Hoy, eso va a cambiar.",
@@ -2634,6 +2634,7 @@ var qrcode = function() {
 <script>
 (function(){
 'use strict';
+if(!Array.prototype.flatMap)Object.defineProperty(Array.prototype,'flatMap',{value:function(f,t){return [].concat.apply([],this.map(f,t));}});
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RES=['wood','brick','sheep','wheat','ore'];
@@ -4173,14 +4174,16 @@ function hostPeers(ch){
   const key=PADS.map(p=>p.presence.seat).join(',');
   const changed=key!==padKey;padKey=key;
   if(G&&changed)renderAll();
-  if(!G&&changed&&ROOM&&ROOM.lobbyAll)ROOM.lobbyAll();
+  if(!G){let nmCh=false;PADS.forEach(p=>{const st=p.presence.seat,nm=p.presence.nm;if(typeof nm==='string'&&st!=null&&st>=0&&st<UI.menu.n){const v=nm.replace(/[<>]/g,'').trim().slice(0,12);if(v&&UI.menu.names[st]!==v){UI.menu.names[st]=v;const e=document.getElementById('nm'+st);if(e)e.value=v;nmCh=true;}}});
+    try{const seats=PADS.map(p=>p.presence.seat);document.querySelectorAll('.nrow').forEach((r,i)=>{let b=r.querySelector('.phb');if(seats.includes(i)){if(!b){b=document.createElement('span');b.className='phb';b.textContent='📱';b.style.cssText='margin-left:6px;font-size:20px';r.appendChild(b);}}else if(b)b.remove();});}catch(e){}
+    if((changed||nmCh)&&ROOM&&ROOM.lobbyAll)ROOM.lobbyAll();}
   PADS.forEach(p=>{const d=p.presence.disc;if(!d)return;const k=p.peer+':'+d.id;if(seenDisc.has(k))return;seenDisc.add(k);applyRemoteDiscard(d);});
   PADS.forEach(p=>{const r=p.presence.react;if(r&&r.id){const k=p.peer+':'+r.id;if(!seenReact.has(k)){seenReact.add(k);if(G)showReact(r.e,p.presence.seat);}}});
   if(G)PADS.forEach(p=>{const c=p.presence.cmd;if(c&&c.u){const k=p.peer+':'+c.u;if(!seenCmd.has(k)){seenCmd.add(k);remoteCmd(p.presence.seat,c);}}});
   if(G)PADS.forEach(p=>{const o=p.presence.offer;if(o&&o.id){const k=p.peer+':'+o.id;if(!seenOff.has(k)){seenOff.add(k);if(o.from===p.presence.seat)takeOffer({id:k,from:o.from,to:o.to,give:o.give,get:o.get});}}const r=p.presence.resp;if(r&&r.id){const k='r'+r.id+':'+r.ok;if(!seenOff.has(k)){seenOff.add(k);const of=UI.offers.find(x=>x.id===r.id);if(of&&of.to===p.presence.seat)answerOffer(r.id,!!r.ok);}}});
 }
 function enterPad(){
-  try{const sv=sessionStorage.getItem('colonos-seat');if(sv!==null&&PAD.seat<0)PAD.seat=+sv;}catch(e){}
+  try{const sv=sessionStorage.getItem('colonos-seat');if(sv!==null&&PAD.seat<0)PAD.seat=+sv;PAD.nm=sessionStorage.getItem('colonos-nm')||'';}catch(e){}
   PAD.on=true;document.body.classList.add('padmode');
   if(ROOM)ROOM.presence(PAD.seat>=0?{role:'pad',seat:PAD.seat}:{role:'pad'}).catch(()=>{});
   padRender();
@@ -4190,7 +4193,7 @@ function padRender(){
   const S=PAD.state;let h='';
   if(ROOMST==='none')h=`<div class="pbox"><h2>📱 Sin conexión</h2><p>No se pudo conectar con la partida. Para ver tu mano aquí necesitas: <br>1) iniciar sesión en Claude (vale la cuenta gratuita) y <br>2) que quien lleva la tele te invite desde <b>Compartir</b> en este artefacto. <br>Después vuelve a escanear el QR.</p></div>`;
   else if(!S&&STANDALONE&&!/^#j=/.test(location.hash))h=`<div class="pbox"><h2>📱 Escanea el QR de la tele</h2><p>Abre la partida en la tele, pulsa <b>📱 QR</b> y escanéalo con la cámara de este móvil.</p></div>`;
-  else if(!S&&STANDALONE&&PAD.lobby){const L=PAD.lobby;h=`<div class="pbox"><h2>✅ Conectado a la tele</h2><p>${PAD.seat>=0&&PAD.seat<L.names.length?`Eres <b style="color:${L.colors[PAD.seat]}">${esc(L.names[PAD.seat])}</b>. En cuanto la tele pulse <b>Empezar</b>, aquí aparecerán tus cartas y tus botones.`:'Elige tu jugador mientras la tele prepara la partida:'}</p>${L.names.map((n,i)=>L.ai&&L.ai[i]?'':`<button class="btn big ${PAD.seat===i?'on':''}" style="margin:6px 0;border-color:${L.colors[i]}${PAD.seat!==i&&(L.taken||[]).includes(i)?';opacity:.45':''}" data-act="pseat" data-i="${i}"><i class="dot" style="--pc:${L.colors[i]}"></i> ${esc(n)}${PAD.seat===i?' ✔️':(L.taken||[]).includes(i)?' · ya elegido':''}</button>`).join('')}</div>`;}
+  else if(!S&&STANDALONE&&PAD.lobby){const L=PAD.lobby;h=`<div class="pbox"><h2>✅ Conectado a la tele</h2><p>${PAD.seat>=0&&PAD.seat<L.names.length?`Eres <b style="color:${L.colors[PAD.seat]}">${esc(L.names[PAD.seat])}</b>. En cuanto la tele pulse <b>Empezar</b>, aquí aparecerán tus cartas y tus botones.`:'Elige tu jugador mientras la tele prepara la partida:'}</p>${PAD.seat>=0&&PAD.seat<L.names.length?`<div class="row" style="gap:8px;justify-content:center;margin:6px 0 10px"><input id="pnm" maxlength="12" placeholder="Tu nombre" value="${esc(PAD.nm||'')}" style="font-size:18px;padding:10px 12px;border-radius:12px;border:1px solid #3b4d7a;background:#0b1630;color:#fff;width:170px"><button class="btn pri" data-act="pname">${PAD.nmOk?'✔️':'Guardar'}</button></div>`:''}${L.names.map((n,i)=>L.ai&&L.ai[i]?'':`<button class="btn big ${PAD.seat===i?'on':''}" style="margin:6px 0;border-color:${L.colors[i]}${PAD.seat!==i&&(L.taken||[]).includes(i)?';opacity:.45':''}" data-act="pseat" data-i="${i}"><i class="dot" style="--pc:${L.colors[i]}"></i> ${esc(n)}${PAD.seat===i?' ✔️':(L.taken||[]).includes(i)?' · ya elegido':''}</button>`).join('')}</div>`;}
   else if(!S)h=`<div class="pbox"><h2>${NET.err?'📡 Buscando la tele…':'📱 Conectando…'}</h2><p>${STANDALONE?(NET.err==='nocrypto'?'Este navegador es demasiado antiguo para la conexión cifrada. Prueba con Chrome o Safari actualizados.':NET.err?'Todavía no responde la tele. Comprueba que la partida sigue abierta en la tele (con su pantalla encendida) y que este móvil tiene internet. Sigo intentándolo solo.':'Conectando con la tele…'):'Esperando a la partida de la tele. Tiene que estar en marcha en el otro móvil.'}</p>${STANDALONE&&NET.err&&NET.err!=='nocrypto'?'<button class="btn pri big" data-act="pretry">↻ Reintentar ahora</button>':''}${STANDALONE?`<p style="font-size:12px;opacity:.6">Enlace: ${NET.links?NET.links.map(x=>x==='up'?'🟢':x==='…'?'⚪':'🔴').join(' '):'…'} <small style="opacity:.6">${(NET.ls||[]).map(x=>esc(x||'·')).join(' ')}</small></p>`:''}</div>`;
   else if(PAD.seat<0||PAD.seat>=S.names.length)h=`<div class="pbox"><h2>¿Quién eres?</h2>${S.names.map((n,i)=>`<button class="btn big" style="margin:6px 0;border-color:${S.colors[i]}" data-act="pseat" data-i="${i}"><i class="dot" style="--pc:${S.colors[i]}"></i> ${esc(n)}</button>`).join('')}</div>`;
   else{
@@ -4217,6 +4220,7 @@ function padAct(a,d){
   const S=PAD.state;
   switch(a){
     case 'pretry':if(ROOM&&ROOM.retry)ROOM.retry();return;
+    case 'pname':{const e=document.getElementById('pnm');const v=e?e.value.replace(/[<>]/g,'').trim().slice(0,12):'';if(!v)return;PAD.nm=v;try{sessionStorage.setItem('colonos-nm',v);}catch(x){}if(ROOM)ROOM.presence({nm:v}).catch(()=>{});PAD.nmOk=1;padRender();return;}
     case 'pseat':PAD.seat=+d.i;try{sessionStorage.setItem('colonos-seat',PAD.seat);}catch(x){}PAD.dsc=null;if(ROOM)ROOM.presence({role:'pad',seat:PAD.seat}).catch(()=>{});padRender();return;
     case 'pchg':PAD.seat=-1;PAD.dsc=null;if(ROOM)ROOM.presence({seat:null,disc:null}).catch(()=>{});padRender();return;
     case 'pds':{if(!S||S.dq!==PAD.seat||!PAD.dsc)return;const i=+d.i,dir=+d.d,have=S.hands[PAD.seat].r[i],sel=PAD.dsc.reduce((x,y)=>x+y,0);
@@ -4248,7 +4252,7 @@ async function initRoom(){
     if(!r){ROOMST='none';padRender();return;}
     ROOM=r;ROOMST='ok';
     r.onPeers(hostPeers);
-    r.on('lobby',m=>{if(!PAD.on||m.isMe)return;PAD.lobby=m.data||null;if(!PAD.state||PAD.state.phase==='over')padRender();});
+    r.on('lobby',m=>{if(!PAD.on||m.isMe)return;PAD.lobby=m.data||null;const f=document.activeElement;if(f&&f.id==='pnm')return;if(!PAD.state||PAD.state.phase==='over')padRender();});
     r.on('state',m=>{
       if(!PAD.on||m.isMe)return;
       const S=m.data;if(!S||!S.names||!S.hands)return;
