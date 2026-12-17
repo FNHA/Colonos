@@ -1,5 +1,7 @@
 name: prueba-conexion
 on: workflow_dispatch
+permissions:
+  contents: write
 jobs:
   live:
     runs-on: ubuntu-latest
@@ -10,6 +12,11 @@ jobs:
         with: {node-version: 20}
       - run: npm i playwright@1.49 && npx playwright install --with-deps chromium
       - run: node ci/live.mjs
-      - uses: actions/upload-artifact@v4
+      - name: Guardar capturas en la rama capturas
         if: always()
-        with: {name: capturas, path: '*.png'}
+        run: |
+          mkdir -p /tmp/cap && cp *.png /tmp/cap/ 2>/dev/null || true
+          git config user.name ci && git config user.email ci@users.noreply.github.com
+          git checkout --orphan capturas && git rm -rfq . && cp /tmp/cap/*.png . 2>/dev/null || true
+          git add *.png 2>/dev/null || true && git commit -qm capturas || true
+          git push -f origin capturas || true
