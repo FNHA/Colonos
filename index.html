@@ -2469,9 +2469,9 @@ var qrcode = function() {
 }));
 
 </script>
-<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=f758ea09"><\/script><script src="fx.js?v=f758ea09"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
-<script type="application/json" id="smp" data-src="smp.json?v=f758ea09"></script>
-<script type="application/json" id="nar" data-src="nar.json?v=f758ea09"></script>
+<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=a448fb3b"><\/script><script src="fx.js?v=a448fb3b"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
+<script type="application/json" id="smp" data-src="smp.json?v=a448fb3b"></script>
+<script type="application/json" id="nar" data-src="nar.json?v=a448fb3b"></script>
 <script type="application/json" id="narl">{
 "intro1": "Escuchad, colonos. Más allá del mar, una isla aguarda a quienes se atrevan a reclamarla. Que comience la leyenda.",
 "intro2": "Hubo un tiempo en que esta isla no tenía dueño. Hoy, eso va a cambiar.",
@@ -5494,9 +5494,10 @@ function relayRoom(isHost,roomId,keyStr){
   /* --- tele --- */
   const hostMsg=async(li,from,u)=>{const m=await unseal(key,u);if(!m||typeof m!=='object'||typeof m.pid!=='string'||m.pid.length>40)return;
     let o=st.others[m.pid];if(m.k==='bye'){if(o){delete st.others[m.pid];peersChange([],[m.pid]);}return;}
-    const isNew=!o;if(!o)o=st.others[m.pid]={p:{},li,addr:from,last:0,bh:null,seen:[]};
-    o.li=li;o.addr=from;o.last=Date.now();
-    sendTo(li,from,{k:'ack',u:m.u||0});
+    const isNew=!o;if(!o)o=st.others[m.pid]={p:{},li,addr:'',last:0,bh:null,seen:[]};
+    const addr=L[li]&&L[li].name==='mqtt'?base+'/p/'+m.pid:from;
+    o.li=li;o.addr=addr;o.last=Date.now();
+    sendTo(li,addr,{k:'ack',u:m.u||0});
     if(m.u){if(o.seen.includes(m.u))return;o.seen.push(m.u);if(o.seen.length>40)o.seen.shift();}
     if(m.k==='needboard')o.bh=null;
     let pc=false;if(m.p&&typeof m.p==='object'&&JSON.stringify(m.p)!==JSON.stringify(o.p)){o.p=m.p;pc=true;}
@@ -5635,6 +5636,9 @@ $('#defs').innerHTML=Object.keys(TC).map(k=>`<radialGradient id="rg-${k}" cx=".3
 <filter id="ds" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.6"/><feOffset dy="2.2" result="o"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <filter id="blur6" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="6"/></filter>
 <filter id="blur3" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="3"/></filter>`;
+/* pantalla siempre encendida mientras se juega (tele y móviles) */
+let WAKE=null;function keepAwake(){try{if(!('wakeLock' in navigator)||document.visibilityState!=='visible'||(WAKE&&!WAKE.released))return;navigator.wakeLock.request('screen').then(l=>{WAKE=l;}).catch(()=>{});}catch(e){}}
+addEventListener('pointerdown',keepAwake,{passive:true});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')keepAwake();});
 window.__R3=R3;window.__NET=NET;window.__JOIN=joinURL;window.__PADST=()=>({seat:PAD.seat,state:!!PAD.state,lobby:!!PAD.lobby});window.__PADS=()=>PADS.map(p=>p.presence);window.__PRIV={handURL,pkey};window.__NAR=()=>({busy:NAR.busy,q:NAR.q.length,buf:Object.keys(NAR.buf).length,voice:VOX.voice});window.__SND=()=>({ok:SMP.ok,step:SND.step,L:SND.L,inst:Object.keys(SMP.buf).map(k=>k+SMP.buf[k].length).join(),st:SND.ctx&&SND.ctx.state,vox:!!VOX.api});window.__T={ev:()=>{drawEvent();renderAll();},dr:()=>{dragonAttack();renderAll();}};window.__RA=()=>renderAll();window.__G=()=>G;window.__UI=UI;window.__PAD=PAD;
 renderModal();
 initRoom();

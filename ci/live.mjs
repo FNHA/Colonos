@@ -19,7 +19,14 @@ async function pair(list,label){
   if(ok&&!list){await ph.evaluate(()=>document.querySelector('[data-act=pseat][data-i="0"]').click());await ph.waitForTimeout(1500);
     for(const i of [1,2,3])await tv.selectOption('#ai'+i,'1').catch(()=>{});
     await tv.evaluate(()=>document.querySelector('[data-act=start]').click());await tv.waitForTimeout(4000);
-    const tx=await ph.innerText('#pad');game=tx.slice(0,80).replace(/\n/g,' | ');}
+    const tx=await ph.innerText('#pad');game={first:tx.slice(0,80).replace(/\n/g,' | '),taps:0};
+    for(let i=0;i<30;i++){const st=await tv.evaluate(()=>[window.__G().phase,window.__G().current]);if(st[0]!=='setup')break;
+      if(st[1]===0){await ph.waitForTimeout(1200);const t=await ph.evaluate(()=>{const e=document.querySelector('#pad [data-act=mc]');if(!e)return false;e.dispatchEvent(new MouseEvent('click',{bubbles:true}));return true;});if(t)game.taps++;}
+      await tv.waitForTimeout(2000);}
+    for(let i=0;i<40;i++){const st=await tv.evaluate(()=>[window.__G().phase,window.__G().current]);if(st[0]==='roll'&&st[1]===0)break;await tv.waitForTimeout(1000);}
+    await ph.waitForTimeout(2500);const r=await ph.evaluate(()=>{const e=document.querySelector('[data-act=mrc][data-c=roll]');if(!e)return false;e.click();return true;});
+    await tv.waitForTimeout(4000);game.rollBtn=r;game.after=await tv.evaluate(()=>[window.__G().phase,window.__G().dice,window.__G().verts.filter(v=>v.owner===0).length]);
+    await ph.screenshot({path:'phone.png'});await tv.screenshot({path:'tv.png'});}
   console.log(JSON.stringify({label,ok,ms,tvNet,phNet,game,errs:errs.slice(0,3)}));
   await tvc.close();await phc.close();
 }
