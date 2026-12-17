@@ -2469,9 +2469,9 @@ var qrcode = function() {
 }));
 
 </script>
-<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=df6e9f40"><\/script><script src="fx.js?v=df6e9f40"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
-<script type="application/json" id="smp" data-src="smp.json?v=df6e9f40"></script>
-<script type="application/json" id="nar" data-src="nar.json?v=df6e9f40"></script>
+<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=5b11f3f8"><\/script><script src="fx.js?v=5b11f3f8"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
+<script type="application/json" id="smp" data-src="smp.json?v=5b11f3f8"></script>
+<script type="application/json" id="nar" data-src="nar.json?v=5b11f3f8"></script>
 <script type="application/json" id="narl">{
 "intro1": "Escuchad, colonos. Más allá del mar, una isla aguarda a quienes se atrevan a reclamarla. Que comience la leyenda.",
 "intro2": "Hubo un tiempo en que esta isla no tenía dueño. Hoy, eso va a cambiar.",
@@ -4212,7 +4212,7 @@ function padRender(){
     }
     const chips=DEVK.map((k,i)=>hd.d[i]?`<span class="chip">${DEVN[k].e} ${DEVN[k].n} ×${hd.d[i]}</span>`:'').join('')+(hd.n?`<span class="chip">🆕 ${hd.n} nueva${hd.n>1?'s':''} (se juega${hd.n>1?'n':''} el próximo turno)</span>`:'')+(hd.vp?`<span class="chip">🏆 Puntos ocultos ×${hd.vp}</span>`:'');
     h+=padReactHTML();h+=padTradeHTML(S);
-    h+=`<div class="pdev">${chips||'<span class="chip">Sin cartas de desarrollo</span>'}</div><div class="row"><button class="btn" data-act="pchg">Cambiar de jugador</button></div><p style="text-align:center;font-size:13px;color:#9fb3d6">Cartas de Invento y Monopolio: juégalas en la tele.</p>`;
+    h+=`<div class="pdev">${chips||'<span class="chip">Sin cartas de desarrollo</span>'}</div><div class="row"><button class="btn" data-act="pchg">Cambiar de jugador</button></div><p style="text-align:center;font-size:13px;color:#9fb3d6"></p>`;
   }
   $('#pad').innerHTML=h;
 }
@@ -4230,6 +4230,11 @@ function padAct(a,d){
     case 'mrc':padSend(d.v!=null?{c:d.c,v:+d.v}:{c:d.c});return;
     case 'mmode':MINI.k=d.k;MINI.mode=(d.k==='road'||d.k==='ship')?'e':'v';padRender();return;
     case 'mback':MINI.mode=null;padRender();return;
+    case 'mplenty':MINI.mode='plenty';MINI.pl=[];padRender();return;
+    case 'mpl':(MINI.pl=MINI.pl||[]).length<2&&MINI.pl.push(d.r);padRender();return;
+    case 'mpldo':if(MINI.pl&&MINI.pl.length===2)padSend({c:'plenty',a:MINI.pl[0],b:MINI.pl[1]});MINI.mode=null;MINI.pl=[];padRender();return;
+    case 'mmono':MINI.mode='mono';padRender();return;
+    case 'mmo':padSend({c:'mono',r:d.r});MINI.mode=null;padRender();return;
     case 'mbank':MINI.mode='bank';MINI.g=null;MINI.t=null;padRender();return;
     case 'mbg':MINI.g=d.r;MINI.t=null;padRender();return;
     case 'mbt':MINI.t=d.r;padRender();return;
@@ -4830,7 +4835,7 @@ function menuHTML1(){
   <div class="opts">${ck('events','📜 Eventos')}${ck('heroes','🧙 Personajes')}${ck('dragon','🐉 Dragón')}
   <label class="opt">⭐ Ganar con <select id="op_target"><option value="10" ${o.target===10?'selected':''}>10 puntos</option><option value="7" ${o.target===7?'selected':''}>7 (rápida)</option></select></label>
   <label class="opt">⏳ Turno <select id="op_timer">${[0,60,90,120].map(t=>`<option value="${t}" ${o.timer===t?'selected':''}>${t?t+' s':'sin límite'}</option>`).join('')}</select></label>${typeof mapOptHTML==='function'?mapOptHTML():''}</div>
-  <div class="row"><button class="btn pri" data-act="start">▶ Empezar</button><button class="btn" data-act="qr">📱 QR para unirse</button><button class="btn" data-act="tut">🎓 Tutorial</button><button class="btn" data-act="padmode">📱 Soy jugador</button>${saved?'<button class="btn" data-act="continue">↩ Continuar</button>':''}${G?'<button class="btn" data-act="close">Cancelar</button>':''}</div></div>`;
+  <div class="row"><button class="btn pri" data-act="start">▶ Empezar</button><button class="btn" data-act="qr">📱 QR para unirse</button><button class="btn" data-act="tut">🎓 Tutorial</button>${STANDALONE?'':'<button class="btn" data-act="padmode">📱 Soy jugador</button>'}${saved?'<button class="btn" data-act="continue">↩ Continuar</button>':''}${G?'<button class="btn" data-act="close">Cancelar</button>':''}</div></div>`;
 }
 function readNames(){
   const m=UI.menu;
@@ -5567,7 +5572,7 @@ function ctlSnap(){
   if(G.phase==='main'){o.sv=p.pieces.settlement>0?settlementSpots(pi):[];o.cv=p.pieces.city>0?citySpots(pi):[];o.se=p.pieces.road>0?roadSpots(pi):[];o.ss=G.mapT==='explore'&&p.pieces.ship>0?shipSpots(pi):[];
     o.can={road:canAfford(p,CST('road')),settlement:canAfford(p,CST('settlement')),city:canAfford(p,CST('city')),ship:G.mapT==='explore'&&canAfford(p,CST('ship')),dev:canAfford(p,CST('dev'))&&G.devDeck.length>0};
     o.ratio=RES.map(r=>ratio(pi,r));o.bank=RES.map(r=>bankHas(r));}
-  if((G.phase==='main'||G.phase==='roll')&&!G.devPlayed){o.kn=p.dev.includes('knight');o.rd=G.phase==='main'&&p.dev.includes('road');}
+  if((G.phase==='main'||G.phase==='roll')&&!G.devPlayed){o.kn=p.dev.includes('knight');o.rd=G.phase==='main'&&p.dev.includes('road');o.pl=G.phase==='main'&&p.dev.includes('plenty');o.mo=G.phase==='main'&&p.dev.includes('monopoly');o.bank=o.bank||RES.map(r=>bankHas(r));}
   if(G.phase==='roadbuilding')o.se=roadSpots(pi);
   if(G.phase==='robber')o.hx=G.hexes.filter(h=>h.id!==G.robber&&isLand(h)).map(h=>h.id);
   if(G.phase==='steal')o.vic=G.victims.slice();
@@ -5587,6 +5592,8 @@ function remoteCmd(seat,c){
     case 'buy':if(G.phase==='main')buyDev();break;
     case 'knight':if(G.phase==='main'||G.phase==='roll')playDev('knight');break;
     case 'rdev':if(G.phase==='main')playDev('road');break;
+    case 'plenty':{if(G.phase!=='main'||G.devPlayed||!cur().dev.includes('plenty'))break;const rs=[c.a,c.b].filter(r=>RES.includes(r));if(rs.length!==2)break;const p=cur();playDev('plenty');rs.forEach(r=>{if(bankHas(r)>0)p.res[r]++;});log(`🎁 ${p.name} toma ${rs.map(r=>RI[r].e).join('')}`);UI.plenty=[];UI.modal=null;renderAll();break;}
+    case 'mono':{if(G.phase!=='main'||G.devPlayed||!cur().dev.includes('monopoly')||!RES.includes(c.r))break;const p=cur();playDev('monopoly');let tot=0;G.players.forEach((q,i)=>{if(i!==G.current){tot+=q.res[c.r];p.res[c.r]+=q.res[c.r];q.res[c.r]=0;}});log(`💰 ${p.name} se lleva ${tot} ${RI[c.r].e}`);toast(`💰 ${p.name} se lleva ${tot} ${RI[c.r].e}`);UI.modal=null;renderAll();break;}
     case 'bank':{if(G.phase!=='main')break;const p=cur(),g=c.g,t=c.t;if(!RES.includes(g)||!RES.includes(t)||g===t)break;const k=ratio(G.current,g);if(p.res[g]<k||bankHas(t)<1)break;p.res[g]-=k;p.res[t]++;sfx('coin');log(`🏦 ${p.name} cambia ${k} ${RI[g].e} por 1 ${RI[t].e}`);toast(`🏦 ${p.name} cambia ${k} ${RI[g].e} por 1 ${RI[t].e}`);renderAll();break;}
   }}catch(e){softFail(e,'remote');}
   try{if(typeof aiSchedule==='function'&&G&&G.phase!=='over')aiSchedule();}catch(e){}
@@ -5619,11 +5626,13 @@ function padCtlHTML(S){
   else if(C.ph==='main'){
     const m=MINI.mode;
     if(m==='v'||m==='e'){h+=tip({road:'Toca dónde va la carretera',settlement:'Toca dónde va el poblado',city:'Toca el poblado que mejoras',ship:'Toca dónde va el barco'}[MINI.k])+miniHTML(S,m)+'<button class="btn big" data-act="mback">← Volver</button>';}
+    else if(m==='plenty'){const sel=MINI.pl||[];h+=`<b>🎁 Año de abundancia</b><p class="ptip">Elige 2 recursos del banco (${sel.length}/2) ${sel.map(r=>RI[r].e).join(' ')}</p><div class="pbk">${RES.map((r,i)=>`<button class="btn" data-act="mpl" data-r="${r}" ${sel.length<2&&C.bank[i]-sel.filter(x=>x===r).length>0?'':'disabled'}>${RI[r].e}</button>`).join('')}</div><button class="btn pri big" data-act="mpldo" ${sel.length===2?'':'disabled'}>Tomar</button><button class="btn big" data-act="mback">← Volver</button>`;}
+    else if(m==='mono'){h+=`<b>💰 Monopolio</b><p class="ptip">Todos te dan todas sus cartas de:</p><div class="pbk">${RES.map(r=>`<button class="btn" data-act="mmo" data-r="${r}">${RI[r].e}<small>${RI[r].n}</small></button>`).join('')}</div><button class="btn big" data-act="mback">← Volver</button>`;}
     else if(m==='bank'){
       h+=`<b>🏦 Banco</b><p class="ptip">Das:</p><div class="pbk">${RES.map((r,i)=>`<button class="btn ${MINI.g===r?'on':''}" data-act="mbg" data-r="${r}" ${S.hands[PAD.seat].r[i]>=C.ratio[i]?'':'disabled'}>${RI[r].e}<small>${C.ratio[i]}:1</small></button>`).join('')}</div><p class="ptip">Recibes 1:</p><div class="pbk">${RES.map((r,i)=>`<button class="btn ${MINI.t===r?'on':''}" data-act="mbt" data-r="${r}" ${MINI.g&&MINI.g!==r&&C.bank[i]>0?'':'disabled'}>${RI[r].e}</button>`).join('')}</div><button class="btn pri big" data-act="mbdo" ${MINI.g&&MINI.t?'':'disabled'}>Cambiar</button><button class="btn big" data-act="mback">← Volver</button>`;}
     else{
       const b=(k,ic,l,ok,n)=>`<button class="btn big" data-act="mmode" data-k="${k}" ${ok&&n?'':'disabled'}>${ic} ${l}</button>`;
-      h+=`<div class="pgrid">${b('road','🛣️','Carretera',C.can.road,C.se.length)}${b('settlement','🏠','Poblado',C.can.settlement,C.sv.length)}${b('city','🏙️','Ciudad',C.can.city,C.cv.length)}${C.can.ship||C.ss.length?b('ship','⛵','Barco',C.can.ship,C.ss.length):''}<button class="btn big" data-act="mrc" data-c="buy" ${C.can.dev?'':'disabled'}>🃏 Comprar carta</button><button class="btn big" data-act="mbank">🏦 Banco</button>${C.kn?'<button class="btn big" data-act="mrc" data-c="knight">⚔️ Caballero</button>':''}${C.rd?'<button class="btn big" data-act="mrc" data-c="rdev">🛣️ 2 carreteras gratis</button>':''}</div><button class="btn pri big" data-act="mrc" data-c="end" style="margin-top:10px">✅ Terminar turno</button>`;}
+      h+=`<div class="pgrid">${b('road','🛣️','Carretera',C.can.road,C.se.length)}${b('settlement','🏠','Poblado',C.can.settlement,C.sv.length)}${b('city','🏙️','Ciudad',C.can.city,C.cv.length)}${C.can.ship||C.ss.length?b('ship','⛵','Barco',C.can.ship,C.ss.length):''}<button class="btn big" data-act="mrc" data-c="buy" ${C.can.dev?'':'disabled'}>🃏 Comprar carta</button><button class="btn big" data-act="mbank">🏦 Banco</button>${C.kn?'<button class="btn big" data-act="mrc" data-c="knight">⚔️ Caballero</button>':''}${C.rd?'<button class="btn big" data-act="mrc" data-c="rdev">🛣️ 2 carreteras gratis</button>':''}${C.pl?'<button class="btn big" data-act="mplenty">🎁 Abundancia</button>':''}${C.mo?'<button class="btn big" data-act="mmono">💰 Monopolio</button>':''}</div><button class="btn pri big" data-act="mrc" data-c="end" style="margin-top:10px">✅ Terminar turno</button>`;}
   }
   return h+'</div>';
 }
