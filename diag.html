@@ -1,0 +1,55 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>diag</title></head><body style="font:14px monospace;background:#111;color:#eee"><pre id="o"></pre><script>
+const o=document.getElementById('o');const log=(...a)=>{o.textContent+=new Date().toISOString().slice(14,23)+' '+a.join(' ')+'\n';};
+const NET={};
+const B64U={enc:u=>{let s='';u.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');},
+  dec:s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}};
+function rndId(n){const a='abcdefghijkmnpqrstuvwxyz23456789';const u=new Uint8Array(n);try{crypto.getRandomValues(u);}catch(e){u.forEach((x,i)=>u[i]=Math.random()*256);}let s='';u.forEach(x=>s+=a[x%a.length]);return s;}
+/* sala de la tele: estable entre recargas, así los móviles vuelven solos */
+function netRoom(){let r=null;try{r=JSON.parse(localStorage.getItem('colonos-sala')||'null');}catch(e){}
+  if(!r||!r.id||!r.k){const k=new Uint8Array(16);try{crypto.getRandomValues(k);}catch(e){k.forEach((x,i)=>k[i]=Math.random()*256);}r={id:rndId(10),k:B64U.enc(k)};try{localStorage.setItem('colonos-sala',JSON.stringify(r));}catch(e){}}
+  return r;}
+/* ---- cliente MQTT 3.1.1 mínimo (QoS 0) con reconexión ---- */
+function mqttLink(url,onMsg,onState){
+  const te=new TextEncoder(),cid='col'+rndId(14);let ws=null,buf=new Uint8Array(0),ping=null,alive=false,closed=false,subs=[],cto=null,pid=1,back=1500;
+  const str=s=>{const b=te.encode(s);const o=new Uint8Array(2+b.length);o[0]=b.length>>8;o[1]=b.length&255;o.set(b,2);return o;};
+  const len=n=>{const o=[];do{let d=n%128;n=Math.floor(n/128);if(n>0)d|=128;o.push(d);}while(n>0);return o;};
+  const pkt=(h,parts)=>{let n=0;parts.forEach(p=>n+=p.length);const L=len(n);const o=new Uint8Array(1+L.length+n);o[0]=h;o.set(L,1);let i=1+L.length;parts.forEach(p=>{o.set(p,i);i+=p.length;});return o;};
+  const raw=u=>{try{if(ws&&ws.readyState===1){ws.send(u);return true;}}catch(e){}return false;};
+  const subP=t=>pkt(0x82,[new Uint8Array([0,(pid++%250)+1]),str(t),new Uint8Array([0])]);
+  const parse=()=>{for(;;){if(buf.length<2)return;let m=1,v=0,i=1,b;do{if(i>=buf.length)return;b=buf[i++];v+=(b&127)*m;m*=128;}while(b&128&&i<6);
+      if(buf.length<i+v)return;const h=buf[0],body=buf.subarray(i,i+v);buf=buf.slice(i+v);const ty=h>>4;
+      if(ty===2){if(body[1]===0){alive=true;back=1500;clearTimeout(cto);subs.forEach(t=>raw(subP(t)));onState('up');}else{onState('refused');try{ws.close();}catch(e){}}}
+      else if(ty===3){const tl=(body[0]<<8)|body[1];const topic=new TextDecoder().decode(body.subarray(2,2+tl));let p=2+tl;if((h>>1)&3)p+=2;try{onMsg(topic,body.slice(p));}catch(e){}}}};
+  const open=()=>{if(closed)return;buf=new Uint8Array(0);try{ws=new WebSocket(url,'mqtt');}catch(e){onState('down');setTimeout(open,back=Math.min(20000,back*1.7));return;}ws.binaryType='arraybuffer';
+    cto=setTimeout(()=>{if(!alive){try{ws.close();}catch(e){}}},8000);
+    ws.onopen=()=>{raw(pkt(0x10,[str('MQTT'),new Uint8Array([4,2,0,40]),str(cid)]));};
+    ws.onmessage=e=>{const u=new Uint8Array(e.data);const n=new Uint8Array(buf.length+u.length);n.set(buf);n.set(u,buf.length);buf=n;parse();};
+    ws.onclose=ev=>{const was=alive;alive=false;clearInterval(ping);clearTimeout(cto);if(closed)return;onState(was?'lost':'down'+(ev&&ev.code||''));if(!was)back=Math.min(20000,back*1.7);setTimeout(open,was?700:back);};
+    ws.onerror=()=>{};clearInterval(ping);ping=setInterval(()=>raw(new Uint8Array([0xC0,0])),25000);};
+  open();
+  return {name:'mqtt',ok:()=>alive,sub(t){subs.push(t);if(alive)raw(subP(t));},send(addr,u){return alive&&raw(pkt(0x30,[str(addr),u]));},close(){closed=true;clearInterval(ping);try{ws&&ws.close();}catch(e){}}};
+}
+/* ---- servidor de PeerJS usado solo como repetidor de mensajes (puerto 443, pasa casi cualquier red) ---- */
+function pjsLink(url,myId,onMsg,onState){
+  let ws=null,alive=false,closed=false,hb=null,back=2000;
+  const open=()=>{if(closed)return;try{ws=new WebSocket(url+'?key=peerjs&id='+encodeURIComponent(myId)+'&token='+rndId(10)+'&version=1.5.5');}catch(e){onState('down');setTimeout(open,back=Math.min(20000,back*1.7));return;}
+    ws.onmessage=e=>{let m;try{m=JSON.parse(e.data);}catch(x){return;}
+      if(m.type==='OPEN'){alive=true;back=2000;onState('up');}
+      else if(m.type==='ID-TAKEN'){onState('taken');try{ws.close();}catch(x){}}
+      else if(m.type==='ERROR'){onState('err:'+String(m.payload&&m.payload.msg||'').slice(0,40));}
+      else if(m.payload&&m.payload.c==='colonos'&&typeof m.payload.d==='string'&&m.src){try{onMsg(m.src,B64U.dec(m.payload.d));}catch(x){}}};
+    ws.onclose=ev=>{const was=alive;alive=false;clearInterval(hb);if(closed)return;onState(was?'lost':'down'+(ev&&ev.code||''));if(!was)back=Math.min(20000,back*1.7);setTimeout(open,was?1000:back);};
+    ws.onerror=()=>{};clearInterval(hb);hb=setInterval(()=>{try{ws.readyState===1&&ws.send('{"type":"HEARTBEAT"}');}catch(e){}},5000);};
+  open();
+  return {name:'pjs',ok:()=>alive,sub(){},send(addr,u){if(!alive)return false;try{ws.send(JSON.stringify({type:'ANSWER',dst:addr,payload:{c:'colonos',d:B64U.enc(u)}}));return true;}catch(e){return false;}},close(){closed=true;clearInterval(hb);try{ws&&ws.close();}catch(e){}}};
+}
+
+const id='diag'+rndId(6);const enc=s=>new TextEncoder().encode(s),dec=u=>new TextDecoder().decode(u);
+// MQTT brokers
+['wss://mqtt.eclipseprojects.io/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081'].forEach(u=>{const t='colonosisla/diag/'+id;
+  const l=mqttLink(u,(tp,m)=>log('MQTT recv',u,dec(m)),s=>{log('MQTT',u,s);if(s==='up')setTimeout(()=>log('MQTT pub',u,l.send(t,enc('hola'))),500);});l.sub(t);});
+// PeerJS relay
+const A=pjsLink('wss://0.peerjs.com/peerjs',id+'-a',(src,m)=>log('PJS A recv from',src,dec(m)),s=>log('PJS A',s));
+const B=pjsLink('wss://0.peerjs.com/peerjs',id+'-b',(src,m)=>{log('PJS B recv from',src,dec(m));B.send(src,enc('pong'));},s=>log('PJS B',s));
+setInterval(()=>{if(A.ok()&&B.ok())log('PJS A send',A.send(id+'-b',enc('ping '+Date.now())));},3000);
+</script></body></html>
