@@ -2469,9 +2469,9 @@ var qrcode = function() {
 }));
 
 </script>
-<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=a448fb3b"><\/script><script src="fx.js?v=a448fb3b"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
-<script type="application/json" id="smp" data-src="smp.json?v=a448fb3b"></script>
-<script type="application/json" id="nar" data-src="nar.json?v=a448fb3b"></script>
+<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=f666742a"><\/script><script src="fx.js?v=f666742a"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
+<script type="application/json" id="smp" data-src="smp.json?v=f666742a"></script>
+<script type="application/json" id="nar" data-src="nar.json?v=f666742a"></script>
 <script type="application/json" id="narl">{
 "intro1": "Escuchad, colonos. Más allá del mar, una isla aguarda a quienes se atrevan a reclamarla. Que comience la leyenda.",
 "intro2": "Hubo un tiempo en que esta isla no tenía dueño. Hoy, eso va a cambiar.",
@@ -4173,6 +4173,7 @@ function hostPeers(ch){
   const key=PADS.map(p=>p.presence.seat).join(',');
   const changed=key!==padKey;padKey=key;
   if(G&&changed)renderAll();
+  if(!G&&changed&&ROOM&&ROOM.lobbyAll)ROOM.lobbyAll();
   PADS.forEach(p=>{const d=p.presence.disc;if(!d)return;const k=p.peer+':'+d.id;if(seenDisc.has(k))return;seenDisc.add(k);applyRemoteDiscard(d);});
   PADS.forEach(p=>{const r=p.presence.react;if(r&&r.id){const k=p.peer+':'+r.id;if(!seenReact.has(k)){seenReact.add(k);if(G)showReact(r.e,p.presence.seat);}}});
   if(G)PADS.forEach(p=>{const c=p.presence.cmd;if(c&&c.u){const k=p.peer+':'+c.u;if(!seenCmd.has(k)){seenCmd.add(k);remoteCmd(p.presence.seat,c);}}});
@@ -4189,7 +4190,7 @@ function padRender(){
   const S=PAD.state;let h='';
   if(ROOMST==='none')h=`<div class="pbox"><h2>📱 Sin conexión</h2><p>No se pudo conectar con la partida. Para ver tu mano aquí necesitas: <br>1) iniciar sesión en Claude (vale la cuenta gratuita) y <br>2) que quien lleva la tele te invite desde <b>Compartir</b> en este artefacto. <br>Después vuelve a escanear el QR.</p></div>`;
   else if(!S&&STANDALONE&&!/^#j=/.test(location.hash))h=`<div class="pbox"><h2>📱 Escanea el QR de la tele</h2><p>Abre la partida en la tele, pulsa <b>📱 QR</b> y escanéalo con la cámara de este móvil.</p></div>`;
-  else if(!S&&STANDALONE&&PAD.lobby){const L=PAD.lobby;h=`<div class="pbox"><h2>✅ Conectado a la tele</h2><p>${PAD.seat>=0&&PAD.seat<L.names.length?`Eres <b style="color:${L.colors[PAD.seat]}">${esc(L.names[PAD.seat])}</b>. En cuanto la tele pulse <b>Empezar</b>, aquí aparecerán tus cartas y tus botones.`:'Elige tu jugador mientras la tele prepara la partida:'}</p>${L.names.map((n,i)=>L.ai&&L.ai[i]?'':`<button class="btn big ${PAD.seat===i?'on':''}" style="margin:6px 0;border-color:${L.colors[i]}" data-act="pseat" data-i="${i}"><i class="dot" style="--pc:${L.colors[i]}"></i> ${esc(n)}</button>`).join('')}</div>`;}
+  else if(!S&&STANDALONE&&PAD.lobby){const L=PAD.lobby;h=`<div class="pbox"><h2>✅ Conectado a la tele</h2><p>${PAD.seat>=0&&PAD.seat<L.names.length?`Eres <b style="color:${L.colors[PAD.seat]}">${esc(L.names[PAD.seat])}</b>. En cuanto la tele pulse <b>Empezar</b>, aquí aparecerán tus cartas y tus botones.`:'Elige tu jugador mientras la tele prepara la partida:'}</p>${L.names.map((n,i)=>L.ai&&L.ai[i]?'':`<button class="btn big ${PAD.seat===i?'on':''}" style="margin:6px 0;border-color:${L.colors[i]}${PAD.seat!==i&&(L.taken||[]).includes(i)?';opacity:.45':''}" data-act="pseat" data-i="${i}"><i class="dot" style="--pc:${L.colors[i]}"></i> ${esc(n)}${PAD.seat===i?' ✔️':(L.taken||[]).includes(i)?' · ya elegido':''}</button>`).join('')}</div>`;}
   else if(!S)h=`<div class="pbox"><h2>${NET.err?'📡 Buscando la tele…':'📱 Conectando…'}</h2><p>${STANDALONE?(NET.err==='nocrypto'?'Este navegador es demasiado antiguo para la conexión cifrada. Prueba con Chrome o Safari actualizados.':NET.err?'Todavía no responde la tele. Comprueba que la partida sigue abierta en la tele (con su pantalla encendida) y que este móvil tiene internet. Sigo intentándolo solo.':'Conectando con la tele…'):'Esperando a la partida de la tele. Tiene que estar en marcha en el otro móvil.'}</p>${STANDALONE&&NET.err&&NET.err!=='nocrypto'?'<button class="btn pri big" data-act="pretry">↻ Reintentar ahora</button>':''}${STANDALONE?`<p style="font-size:12px;opacity:.6">Enlace: ${NET.links?NET.links.map(x=>x==='up'?'🟢':x==='…'?'⚪':'🔴').join(' '):'…'} <small style="opacity:.6">${(NET.ls||[]).map(x=>esc(x||'·')).join(' ')}</small></p>`:''}</div>`;
   else if(PAD.seat<0||PAD.seat>=S.names.length)h=`<div class="pbox"><h2>¿Quién eres?</h2>${S.names.map((n,i)=>`<button class="btn big" style="margin:6px 0;border-color:${S.colors[i]}" data-act="pseat" data-i="${i}"><i class="dot" style="--pc:${S.colors[i]}"></i> ${esc(n)}</button>`).join('')}</div>`;
   else{
@@ -4812,7 +4813,10 @@ function aiStep(){
 
 /* ---- menú con opciones ---- */
 const MO=UI.menu;MO.ai=MO.ai||[0,0,0,0,0,0];MO.opts=MO.opts||{events:true,heroes:true,dragon:true,target:10,timer:0};
-function menuHTML(){
+function menuHTML(){const h=menuHTML1();if(!STANDALONE||PAD.on)return h;
+  return `<div style="display:flex;gap:18px;align-items:center;justify-content:center">${h}<div class="panel" style="width:250px;padding:16px;text-align:center"><b style="font-size:17px">📱 Uníos con el móvil</b><div style="width:200px;height:200px;margin:10px auto;border-radius:12px;overflow:hidden;box-shadow:0 0 0 5px #fff;background:#fff">${qrSVG()}</div><div style="font-size:13px;opacity:.85;line-height:1.4">Escanead y elegid jugador.<br>Vuestras cartas, solo en vuestro móvil.</div><div id="qrmini" style="margin-top:8px;font-size:14px;font-weight:800;color:#7dffb0">${qrMiniTxt()}</div></div></div>`;}
+function qrMiniTxt(){const n=NET.phones||0;const up=(NET.links||[]).some(x=>x==='up');return !up?'<span style="color:#ffd23a">⏳ Conectando…</span>':n?`✅ ${n} móvil${n>1?'es':''} conectado${n>1?'s':''}`:'Esperando móviles…';}
+function menuHTML1(){
   const m=UI.menu;let rows='';
   for(let i=0;i<m.n;i++)rows+=`<label class="nrow"><i class="dot" style="--pc:${COLORS[i]}"></i><input id="nm${i}" maxlength="12" value="${esc(m.names[i])}"><select id="ai${i}">${AIN.map((a,k)=>`<option value="${k}" ${m.ai[i]===k?'selected':''}>${k?'🤖 ':'👤 '}${a}</option>`).join('')}</select></label>`;
   const o=m.opts,saved=loadSave()!==null,ck=(k,l)=>`<label class="opt"><input type="checkbox" id="op_${k}" ${o[k]?'checked':''}> ${l}</label>`;
@@ -5429,7 +5433,7 @@ async function handView(){
 const STANDALONE=!(window.claude&&window.claude.use);
 const NET={id:null,ok:false,err:null};
 /* ===== ENLACE TELE-MÓVILES: varios repetidores públicos a la vez (MQTT por WebSocket seguro), cifrado AES-GCM ===== */
-const BROKERS=(window.__MQTT||['wss://mqtt.eclipseprojects.io/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081']);
+const BROKERS=(window.__MQTT||['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081']);
 const PJS=window.__PJS||null;
 const B64U={enc:u=>{let s='';u.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');},
   dec:s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}};
@@ -5487,10 +5491,10 @@ function relayRoom(isHost,roomId,keyStr){
   let pidMe=null;if(!isHost){try{pidMe=sessionStorage.getItem('colonos-pid');}catch(e){}if(!pidMe){pidMe=rndId(12);try{sessionStorage.setItem('colonos-pid',pidMe);}catch(e){}}}
   const fire=(t,d,peer)=>(st.h[t]||[]).forEach(f=>{try{f({topic:t,data:d,isMe:false,peer:peer||'tv',kind:'viewer'});}catch(e){}});
   const peersChange=(joined,left)=>{const peers=[{peer:'tv',isMe:true,kind:'viewer',presence:st.pres}].concat(Object.keys(st.others).map(k=>({peer:k,isMe:false,kind:'viewer',presence:st.others[k].p||{}})));
-    NET.phones=Object.keys(st.others).length;st.ph.forEach(f=>{try{f({peers,joined:joined||[],left:left||[],updated:[]});}catch(e){}});if(isHost&&UI.modal==='qr')renderModal();};
+    NET.phones=Object.keys(st.others).length;try{const e=document.getElementById('qrmini');if(e)e.innerHTML=qrMiniTxt();}catch(x){}st.ph.forEach(f=>{try{f({peers,joined:joined||[],left:left||[],updated:[]});}catch(e){}});if(isHost&&UI.modal==='qr')renderModal();};
   const L=[];let cur=-1;
   const sendTo=async(li,addr,obj)=>{const l=L[li];if(!l||!l.ok())return false;const u=await seal(key,obj);return l.send(addr,u);};
-  const linkState=()=>{NET.links=L.map(l=>l?(l.ok()?'up':'down'):'…');NET.ok=L.some(l=>l&&l.ok());if(isHost&&UI.modal==='qr')renderModal();if(!isHost&&!PAD.state)padRender();};
+  const linkState=()=>{NET.links=L.map(l=>l?(l.ok()?'up':'down'):'…');NET.ok=L.some(l=>l&&l.ok());try{const e=document.getElementById('qrmini');if(e)e.innerHTML=qrMiniTxt();}catch(x){}if(isHost&&UI.modal==='qr')renderModal();if(!isHost&&!PAD.state)padRender();};
   /* --- tele --- */
   const hostMsg=async(li,from,u)=>{const m=await unseal(key,u);if(!m||typeof m!=='object'||typeof m.pid!=='string'||m.pid.length>40)return;
     let o=st.others[m.pid];if(m.k==='bye'){if(o){delete st.others[m.pid];peersChange([],[m.pid]);}return;}
@@ -5533,13 +5537,14 @@ function relayRoom(isHost,roomId,keyStr){
     presence:async(patch)=>{Object.assign(st.pres,patch);Object.keys(st.pres).forEach(k=>{if(st.pres[k]===null)delete st.pres[k];});if(!isHost){if(ready)padSendRaw({k:'pres',p:st.pres});else q.push(()=>padSendRaw({k:'pres',p:st.pres}));}},
     onPeers:(f)=>{st.ph.push(f);return()=>{};},
     needBoard:()=>padSendRaw({k:'needboard',p:st.pres}),
+    lobbyAll:()=>{if(isHost)Object.keys(st.others).forEach(sendLobby);},
     retry:()=>{NET.err=null;NET.t0=Date.now();NET.lastTv=0;cur=-1;padSendRaw({k:'hi',p:st.pres});padRender();}
   };
   start();return room;
 }
 /* datos del menú para que los móviles elijan jugador antes de empezar */
 function lobbySnap(){const m=UI.menu;try{if(document.getElementById('nm0')&&typeof readNames==='function')readNames();}catch(e){}
-  return {names:m.names.slice(0,m.n),colors:COLORS.slice(0,m.n),ai:(m.ai||[]).slice(0,m.n)};}
+  let tk=[];try{tk=PADS.map(p=>p.presence&&p.presence.seat).filter(x=>x!=null&&x>=0);}catch(e){}return {names:m.names.slice(0,m.n),colors:COLORS.slice(0,m.n),ai:(m.ai||[]).slice(0,m.n),taken:tk};}
 
 /* cada móvil recibe solo su propia mano y sus controles */
 function personal(S,seat){

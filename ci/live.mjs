@@ -1,7 +1,7 @@
 // Prueba en vivo: tele + móvil reales contra los repetidores públicos
 import { chromium } from 'playwright';
 const URL='https://fnha.github.io/Colonos/?ci='+Date.now();
-const BROKERS=['wss://mqtt.eclipseprojects.io/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081'];
+const BROKERS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081'];
 const b=await chromium.launch();
 async function pair(list,label){
   const init=list?`window.__MQTT=${JSON.stringify(list)};`:'';
