@@ -2469,9 +2469,9 @@ var qrcode = function() {
 }));
 
 </script>
-<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=6d2f4162"><\/script><script src="fx.js?v=6d2f4162"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
-<script type="application/json" id="smp" data-src="smp.json?v=6d2f4162"></script>
-<script type="application/json" id="nar" data-src="nar.json?v=6d2f4162"></script>
+<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=3c60785c"><\/script><script src="fx.js?v=3c60785c"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
+<script type="application/json" id="smp" data-src="smp.json?v=3c60785c"></script>
+<script type="application/json" id="nar" data-src="nar.json?v=3c60785c"></script>
 <script type="application/json" id="narl">{
 "intro1": "Escuchad, colonos. Más allá del mar, una isla aguarda a quienes se atrevan a reclamarla. Que comience la leyenda.",
 "intro2": "Hubo un tiempo en que esta isla no tenía dueño. Hoy, eso va a cambiar.",
@@ -4190,7 +4190,7 @@ function padRender(){
   if(ROOMST==='none')h=`<div class="pbox"><h2>📱 Sin conexión</h2><p>No se pudo conectar con la partida. Para ver tu mano aquí necesitas: <br>1) iniciar sesión en Claude (vale la cuenta gratuita) y <br>2) que quien lleva la tele te invite desde <b>Compartir</b> en este artefacto. <br>Después vuelve a escanear el QR.</p></div>`;
   else if(!S&&STANDALONE&&!/^#j=/.test(location.hash))h=`<div class="pbox"><h2>📱 Escanea el QR de la tele</h2><p>Abre la partida en la tele, pulsa <b>📱 QR</b> y escanéalo con la cámara de este móvil.</p></div>`;
   else if(!S&&STANDALONE&&PAD.lobby){const L=PAD.lobby;h=`<div class="pbox"><h2>✅ Conectado a la tele</h2><p>${PAD.seat>=0&&PAD.seat<L.names.length?`Eres <b style="color:${L.colors[PAD.seat]}">${esc(L.names[PAD.seat])}</b>. En cuanto la tele pulse <b>Empezar</b>, aquí aparecerán tus cartas y tus botones.`:'Elige tu jugador mientras la tele prepara la partida:'}</p>${L.names.map((n,i)=>L.ai&&L.ai[i]?'':`<button class="btn big ${PAD.seat===i?'on':''}" style="margin:6px 0;border-color:${L.colors[i]}" data-act="pseat" data-i="${i}"><i class="dot" style="--pc:${L.colors[i]}"></i> ${esc(n)}</button>`).join('')}</div>`;}
-  else if(!S)h=`<div class="pbox"><h2>${NET.err?'📡 Buscando la tele…':'📱 Conectando…'}</h2><p>${STANDALONE?(NET.err==='nocrypto'?'Este navegador es demasiado antiguo para la conexión cifrada. Prueba con Chrome o Safari actualizados.':NET.err?'Todavía no responde la tele. Comprueba que la partida sigue abierta en la tele (con su pantalla encendida) y que este móvil tiene internet. Sigo intentándolo solo.':'Conectando con la tele…'):'Esperando a la partida de la tele. Tiene que estar en marcha en el otro móvil.'}</p>${STANDALONE&&NET.err&&NET.err!=='nocrypto'?'<button class="btn pri big" data-act="pretry">↻ Reintentar ahora</button>':''}${STANDALONE?`<p style="font-size:12px;opacity:.6">Enlace: ${NET.links?NET.links.map(x=>x==='up'?'🟢':x==='…'?'⚪':'🔴').join(' '):'…'}</p>`:''}</div>`;
+  else if(!S)h=`<div class="pbox"><h2>${NET.err?'📡 Buscando la tele…':'📱 Conectando…'}</h2><p>${STANDALONE?(NET.err==='nocrypto'?'Este navegador es demasiado antiguo para la conexión cifrada. Prueba con Chrome o Safari actualizados.':NET.err?'Todavía no responde la tele. Comprueba que la partida sigue abierta en la tele (con su pantalla encendida) y que este móvil tiene internet. Sigo intentándolo solo.':'Conectando con la tele…'):'Esperando a la partida de la tele. Tiene que estar en marcha en el otro móvil.'}</p>${STANDALONE&&NET.err&&NET.err!=='nocrypto'?'<button class="btn pri big" data-act="pretry">↻ Reintentar ahora</button>':''}${STANDALONE?`<p style="font-size:12px;opacity:.6">Enlace: ${NET.links?NET.links.map(x=>x==='up'?'🟢':x==='…'?'⚪':'🔴').join(' '):'…'} <small style="opacity:.6">${(NET.ls||[]).map(x=>esc(x||'·')).join(' ')}</small></p>`:''}</div>`;
   else if(PAD.seat<0||PAD.seat>=S.names.length)h=`<div class="pbox"><h2>¿Quién eres?</h2>${S.names.map((n,i)=>`<button class="btn big" style="margin:6px 0;border-color:${S.colors[i]}" data-act="pseat" data-i="${i}"><i class="dot" style="--pc:${S.colors[i]}"></i> ${esc(n)}</button>`).join('')}</div>`;
   else{
     const hd=S.hands[PAD.seat],col=S.colors[PAD.seat],mine=S.cur===PAD.seat,total=S.pub[PAD.seat]+hd.vp;
@@ -5454,7 +5454,7 @@ function mqttLink(url,onMsg,onState){
     cto=setTimeout(()=>{if(!alive){try{ws.close();}catch(e){}}},8000);
     ws.onopen=()=>{raw(pkt(0x10,[str('MQTT'),new Uint8Array([4,2,0,40]),str(cid)]));};
     ws.onmessage=e=>{const u=new Uint8Array(e.data);const n=new Uint8Array(buf.length+u.length);n.set(buf);n.set(u,buf.length);buf=n;parse();};
-    ws.onclose=()=>{const was=alive;alive=false;clearInterval(ping);clearTimeout(cto);if(closed)return;onState(was?'lost':'down');if(!was)back=Math.min(20000,back*1.7);setTimeout(open,was?700:back);};
+    ws.onclose=ev=>{const was=alive;alive=false;clearInterval(ping);clearTimeout(cto);if(closed)return;onState(was?'lost':'down'+(ev&&ev.code||''));if(!was)back=Math.min(20000,back*1.7);setTimeout(open,was?700:back);};
     ws.onerror=()=>{};clearInterval(ping);ping=setInterval(()=>raw(new Uint8Array([0xC0,0])),25000);};
   open();
   return {name:'mqtt',ok:()=>alive,sub(t){subs.push(t);if(alive)raw(subP(t));},send(addr,u){return alive&&raw(pkt(0x30,[str(addr),u]));},close(){closed=true;clearInterval(ping);try{ws&&ws.close();}catch(e){}}};
@@ -5466,8 +5466,9 @@ function pjsLink(url,myId,onMsg,onState){
     ws.onmessage=e=>{let m;try{m=JSON.parse(e.data);}catch(x){return;}
       if(m.type==='OPEN'){alive=true;back=2000;onState('up');}
       else if(m.type==='ID-TAKEN'){onState('taken');try{ws.close();}catch(x){}}
+      else if(m.type==='ERROR'){onState('err:'+String(m.payload&&m.payload.msg||'').slice(0,40));}
       else if(m.payload&&m.payload.c==='colonos'&&typeof m.payload.d==='string'&&m.src){try{onMsg(m.src,B64U.dec(m.payload.d));}catch(x){}}};
-    ws.onclose=()=>{const was=alive;alive=false;clearInterval(hb);if(closed)return;onState(was?'lost':'down');if(!was)back=Math.min(20000,back*1.7);setTimeout(open,was?1000:back);};
+    ws.onclose=ev=>{const was=alive;alive=false;clearInterval(hb);if(closed)return;onState(was?'lost':'down'+(ev&&ev.code||''));if(!was)back=Math.min(20000,back*1.7);setTimeout(open,was?1000:back);};
     ws.onerror=()=>{};clearInterval(hb);hb=setInterval(()=>{try{ws.readyState===1&&ws.send('{"type":"HEARTBEAT"}');}catch(e){}},5000);};
   open();
   return {name:'pjs',ok:()=>alive,sub(){},send(addr,u){if(!alive)return false;try{ws.send(JSON.stringify({type:'ANSWER',dst:addr,payload:{c:'colonos',d:B64U.enc(u)}}));return true;}catch(e){return false;}},close(){closed=true;clearInterval(hb);try{ws&&ws.close();}catch(e){}}};
@@ -5512,7 +5513,7 @@ function relayRoom(isHost,roomId,keyStr){
   const start=async()=>{key=await relayKey(keyStr);
     if(keyStr&&!key&&!isHost)NET.err='nocrypto';
     const onM=li=>(addr,u)=>isHost?hostMsg(li,addr,u):padMsg(li,u);
-    const onS=li=>s=>{linkState();if(s==='up'&&!isHost)padSendRaw({k:'hi',p:st.pres});if(s!=='up'&&li===cur)cur=-1;};
+    const onS=li=>s=>{(NET.ls=NET.ls||[])[li]=s;linkState();if(s==='up'&&!isHost)padSendRaw({k:'hi',p:st.pres});if(s!=='up'&&li===cur)cur=-1;};
     BROKERS.forEach((url,i)=>{const l=mqttLink(url,onM(i),onS(i));L[i]=l;l.sub(isHost?base+'/tv':base+'/p/'+pidMe);});
     if(PJS){const i=L.length;const myId=isHost?tvPeer:tvPeer+'-'+pidMe;const l=pjsLink(PJS,myId,(src,u)=>isHost?hostMsg(i,src,u):padMsg(i,u),onS(i));L[i]=l;}
     linkState();ready=true;q.splice(0).forEach(f=>f());
