@@ -1,0 +1,13 @@
+{
+ "grass": "aerial_grass_rock",
+ "forest": "forest_floor",
+ "wheat": "burned_ground_01",
+ "clay": "red_laterite_soil_stones",
+ "rock": "aerial_rocks_02",
+ "sand": "aerial_beach_01",
+ "snow": "snow_02",
+ "bark": "bark_willow",
+ "hdri_belfast_sunset_puresky": "belfast_sunset_puresky",
+ "hdri_kloofendal_48d_partly_cloudy_puresky": "kloofendal_48d_partly_cloudy_puresky",
+ "hdri_qwantani_sunset_puresky": "qwantani_sunset_puresky"
+}
