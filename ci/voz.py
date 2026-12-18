@@ -14,7 +14,7 @@ if mode=='muestras':
     subprocess.run(['ffmpeg','-v','error','-y','-i',f,'-b:a','96k',f[:-4]+'.mp3']);os.remove(f);print('ok',s,flush=True)
 else:
   spk_,_,only=mode.partition('|');only=[x for x in only.split(',') if x]
-  if only==['@video']:L=json.load(open('ci/video_lines.json'));only=[]
+  if only and only[0]=='@video':L=json.load(open('ci/video_lines.json'));only=only[1:]
   for k,t in L.items():
     if only and k not in only:continue
     f=f'out/{k}.wav';tts.tts_to_file(text=t,speaker=spk_,language='es',file_path=f,temperature=0.55,repetition_penalty=8.0)
