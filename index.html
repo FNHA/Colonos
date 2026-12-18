@@ -2469,9 +2469,10 @@ var qrcode = function() {
 }));
 
 </script>
-<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=5b11f3f8"><\/script><script src="fx.js?v=5b11f3f8"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
-<script type="application/json" id="smp" data-src="smp.json?v=5b11f3f8"></script>
-<script type="application/json" id="nar" data-src="nar.json?v=5b11f3f8"></script>
+<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=5a1a9520"><\/script><script src="fx.js?v=5a1a9520"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
+<script type="application/json" id="ptex" data-src="ptex.json?v=5a1a9520"></script>
+<script type="application/json" id="smp" data-src="smp.json?v=5a1a9520"></script>
+<script type="application/json" id="nar" data-src="nar.json?v=5a1a9520"></script>
 <script type="application/json" id="narl">{
 "intro1": "Escuchad, colonos. Más allá del mar, una isla aguarda a quienes se atrevan a reclamarla. Que comience la leyenda.",
 "intro2": "Hubo un tiempo en que esta isla no tenía dueño. Hoy, eso va a cambiar.",
@@ -3753,7 +3754,7 @@ function setupPost(){
     const ren=R3.ren,w2=ren.capabilities.isWebGL2,hf=w2||ren.extensions.has('OES_texture_half_float');
     const o={format:THREE.RGBAFormat,type:hf?THREE.HalfFloatType:THREE.UnsignedByteType,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter};
     let rt;if(w2&&THREE.WebGLMultisampleRenderTarget){rt=new THREE.WebGLMultisampleRenderTarget(R3.W,R3.H,o);rt.samples=4;}else rt=new THREE.WebGLRenderTarget(R3.W,R3.H,o);
-    const comp=new THREE.EffectComposer(ren,rt);comp.addPass(new THREE.RenderPass(R3.sc,R3.cam));R3.paint=new THREE.ShaderPass(PAINT);R3.paint.enabled=R3.q>=2;comp.addPass(R3.paint);
+    const comp=new THREE.EffectComposer(ren,rt);comp.addPass(new THREE.RenderPass(R3.sc,R3.cam));R3.paint=new THREE.ShaderPass(PAINT);R3.paint.enabled=false;comp.addPass(R3.paint);
     R3.bloom=new THREE.UnrealBloomPass(new THREE.Vector2(R3.W,R3.H),.22,.42,1.05);comp.addPass(R3.bloom);
     R3.grade=new THREE.ShaderPass(GRADE);comp.addPass(R3.grade);R3.comp=comp;
   }catch(e){R3.comp=null;}
@@ -3761,7 +3762,7 @@ function setupPost(){
 function setQuality(q,user){
   R3.q=q;if(user){R3.qUser=true;try{localStorage.setItem('colonos-q',q);}catch(e){}}
   const sh=QL[q].sh;if(R3.sun){R3.sun.shadow.mapSize.set(sh,sh);if(R3.sun.shadow.map){R3.sun.shadow.map.dispose();R3.sun.shadow.map=null;}}
-  if(QL[q].post)setupPost();if(R3.paint)R3.paint.enabled=q>=2;
+  if(QL[q].post)setupPost();if(R3.paint)R3.paint.enabled=false;
   R3.sig=null;buildClouds();R3.resize();
   const b=$('#qbtn');if(b)b.textContent=QL[q].b;
   if(G&&R3.on)renderBoard();
@@ -3934,7 +3935,7 @@ function build3D(){
     if(h.terrain==='sea')return;if(h.terrain==='fog'){fogTile(h,st);return;}
     rnd=rng(h.id*131+7);const t=h.terrain,X=h.x,Z=h.y,HH=R3.hh[h.id]=terrainH(t,h.id*13+5),Y=(x,z)=>TY+HH(x,z);
     const sand=new THREE.Mesh(g.sand,m3('#e3cf98',{roughness:.95}));sand.position.set(X,0,Z);sand.receiveShadow=true;sand.castShadow=true;st.add(sand);
-    const T=groundTex(t,h.id),top=new THREE.MeshStandardMaterial({color:col3({sheep:'#d6c48e',wood:'#b8b28e',wheat:'#ffe2b6',brick:'#f0b090',ore:'#c4c4d8',desert:'#ffe2c0'}[t]||'#ffffff'),map:T,bumpMap:T,bumpScale:.55,vertexColors:true,roughness:.92,metalness:0,envMapIntensity:.6});
+    const pk=PTX.ok&&PTMAP[t];const T=pk?null:groundTex(t,h.id),top=pk?new THREE.MeshStandardMaterial({color:col3(PTTINT[pk]||'#ffffff'),map:PTX.tex[pk+'_c'],normalMap:PTX.tex[pk+'_n'],normalScale:new THREE.Vector2(1.5,1.5),vertexColors:true,roughness:{sand:.96,rock:.82,clay:.9,wheat:.9}[pk]||.94,metalness:0,envMap:R3.hdrEnv||null,envMapIntensity:.5}):new THREE.MeshStandardMaterial({color:col3({sheep:'#d6c48e',wood:'#b8b28e',wheat:'#ffe2b6',brick:'#f0b090',ore:'#c4c4d8',desert:'#ffe2c0'}[t]||'#ffffff'),map:T,bumpMap:T,bumpScale:.55,vertexColors:true,roughness:.92,metalness:0,envMapIntensity:.6});
     const base=new THREE.Mesh(g.tile,[m3(shade(TC[t][1],-.1)),m3(shade(TC[t][1],-.15))]);base.position.set(X,0,Z);base.castShadow=true;base.receiveShadow=true;st.add(base);
     const tg=R3.topGeo[h.id]=hexTopGeo(Q.td,46.3,HH),tm=new THREE.Mesh(tg,top);tm.position.set(X,TY+.15,Z);tm.receiveShadow=true;tm.castShadow=true;tm.userData.tex=T;tm.userData.geo=tg;st.add(tm);R3.tiles[h.id]=top;
     const walker=(kind,sc,r,amp,sp,gz,gait)=>{const o=animalGroup(kind,sc);st.add(o);R3.anim.push({k:'walk',o,head:o.userData.head,cx:X,cz:Z,hf:HH,r,a0:rnd()*6.283,amp,sp,gait:gait||7,bob:.55,gz:gz||.9,ph:rnd()*6,yaw:0});};
@@ -5155,12 +5156,20 @@ const PICK=a=>a[Math.floor(Math.random()*a.length)];
 const SMP={buf:{},ok:false,loading:false};
 const NOTEI={C:0,Cs:1,D:2,Ds:3,E:4,F:5,Fs:6,G:7,Gs:8,A:9,As:10,B:11};
 const midiOf=n=>{const m=/^([A-G]s?)(\d)$/.exec(n);return 12*(+m[2]+1)+NOTEI[m[1]];};
+/* ===== realismo: texturas PBR por terreno y luz real de un cielo HDR ===== */
+const PTX={ok:false,tex:{},busy:false};
+const PTMAP={sheep:'grass',wood:'forest',wheat:'wheat',brick:'clay',ore:'rock',desert:'sand'};
+const PTTINT={grass:'#d9d9d9',forest:'#e6e6e6',wheat:'#dedede',clay:'#e0e0e0',rock:'#e8e8e8',sand:'#e2e2e2'};
+function ptexInit(){if(PTX.busy||PTX.ok||typeof THREE==='undefined'||!R3.ren||!THREE.TextureLoader)return;const tx=assetGet('ptex',ptexInit);if(!tx)return;PTX.busy=true;let D;try{D=JSON.parse(tx);}catch(e){return;}
+  const ld=new THREE.TextureLoader(),names=Object.keys(D).filter(k=>k!=='hdr');let left=names.length;let an=8;try{an=Math.min(8,R3.ren.capabilities.getMaxAnisotropy());}catch(e){}
+  names.forEach(k=>ld.load(D[k],t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1.6,1.6);t.anisotropy=an;if(/_c$/.test(k))t.encoding=THREE.sRGBEncoding;PTX.tex[k]=t;if(--left===0){PTX.ok=true;R3.sig=null;try{if(G&&R3.on)renderBoard();}catch(e){}}},undefined,()=>{left--;}));
+  if(D.hdr&&THREE.EXRLoader){try{new THREE.EXRLoader().load(D.hdr,t=>{try{const pm=new THREE.PMREMGenerator(R3.ren);R3.hdrEnv=pm.fromEquirectangular(t).texture;t.dispose();pm.dispose();R3.sig=null;try{if(G&&R3.on)renderBoard();}catch(e){}}catch(e){}});}catch(e){}}}
 /* recursos pesados: en la web se descargan aparte y solo en la tele */
 const ASSET={};
 function assetGet(id,cb){const el=document.getElementById(id);if(!el)return null;if(el.textContent.length>2)return el.textContent;const src=el.dataset&&el.dataset.src;if(!src)return null;
   if(!ASSET[id])ASSET[id]=fetch(src).then(r=>{if(!r.ok)throw 0;return r.text();}).then(t=>{el.textContent=t;return t;}).catch(()=>{ASSET[id]=null;return null;});
   if(cb)ASSET[id].then(t=>{if(t)cb();});return null;}
-function assetPrefetch(){if(PAD.on||/^#(j|h)=/.test(location.hash))return;setTimeout(()=>{assetGet('smp');assetGet('nar');},1500);}
+function assetPrefetch(){if(PAD.on||/^#(j|h)=/.test(location.hash))return;setTimeout(()=>{ptexInit();assetGet('smp');assetGet('nar');},300);}
 function loadSamples(){
   if(SMP.loading||!SND.ctx)return;SMP.loading=true;
   const tx=assetGet('smp',()=>{SMP.loading=false;loadSamples();});if(!tx){SMP.loading=false;return;}
