@@ -1,0 +1,14 @@
+name: cielo
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  cielo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q opencv-python-headless numpy && python ci/sky.py
+      - run: |
+          mkdir -p /tmp/o && cp out/* /tmp/o/
+          git config user.name ci && git config user.email ci@users.noreply.github.com
+          git checkout --orphan cielo && git rm -rfq . && rm -rf out t.hdr && cp /tmp/o/* . && git add . && git commit -qm cielo && git push -f origin cielo
