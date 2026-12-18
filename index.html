@@ -2469,10 +2469,11 @@ var qrcode = function() {
 }));
 
 </script>
-<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=5a1a9520"><\/script><script src="fx.js?v=5a1a9520"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
-<script type="application/json" id="ptex" data-src="ptex.json?v=5a1a9520"></script>
-<script type="application/json" id="smp" data-src="smp.json?v=5a1a9520"></script>
-<script type="application/json" id="nar" data-src="nar.json?v=5a1a9520"></script>
+<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=d8edb45a"><\/script><script src="fx.js?v=d8edb45a"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
+<script type="application/json" id="ptex" data-src="ptex.json?v=d8edb45a"></script>
+<script type="application/json" id="pmod" data-src="pmod.json?v=d8edb45a"></script>
+<script type="application/json" id="smp" data-src="smp.json?v=d8edb45a"></script>
+<script type="application/json" id="nar" data-src="nar.json?v=d8edb45a"></script>
 <script type="application/json" id="narl">{
 "intro1": "Escuchad, colonos. Más allá del mar, una isla aguarda a quienes se atrevan a reclamarla. Que comience la leyenda.",
 "intro2": "Hubo un tiempo en que esta isla no tenía dueño. Hoy, eso va a cambiar.",
@@ -3926,7 +3927,7 @@ function build3D(){
   const st=R3.stat,Q=QL[R3.q];
   for(let i=st.children.length-1;i>=0;i--){const c=st.children[i];st.remove(c);if(c.userData&&c.userData.tex)c.userData.tex.dispose();if(c.userData&&c.userData.geo)c.userData.geo.dispose();}
   const g=geos();R3.tokens=[];R3.tiles={};R3.anim=[];R3.hh={};R3.topGeo={};
-  const L={trunk:[],tA:[],tB:[],tC:[],tcol:[],oak:[],ocol:[],otr:[],body:[],head:[],wheat:[],wcol:[],hump:[],hcol:[],brick:[],bcol:[],rock:[],dune:[],grass:[],gcol:[],flow:[],fcol:[]};
+  const L={pt:[],okt:[],rk:[],trunk:[],tA:[],tB:[],tC:[],tcol:[],oak:[],ocol:[],otr:[],body:[],head:[],wheat:[],wcol:[],hump:[],hcol:[],brick:[],bcol:[],rock:[],dune:[],grass:[],gcol:[],flow:[],fcol:[]};
   const green=['#173f2a','#1d4a30','#123626','#24543a','#1a4536','#2b5a3a'],oakc=['#d9822b','#c4521f','#e8a33a','#b83a1c','#f0b84a','#9a6a2a','#7a8a2c'],gold=['#e8c64a','#d6a92a','#f0d868','#dcb43a'],clay=['#c9794e','#b8683c','#d4855c','#a9562c'],brk=['#c25a2e','#d26a3a','#b24d24'],grs=['#7d8a32','#9a9238','#5f7a2a','#b09a3e'],flw=['#ffe066','#ffffff','#c9a7ff','#ff9db0'];
   const mesh=(geo,mat,x,y,z,sx,sy,sz,ry,cast)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);if(ry)m.rotation.y=ry;m.castShadow=cast!==false;m.receiveShadow=true;return m;};
   const D=n=>Math.max(1,Math.round(n*Q.dens));let rnd;
@@ -3940,11 +3941,11 @@ function build3D(){
     const tg=R3.topGeo[h.id]=hexTopGeo(Q.td,46.3,HH),tm=new THREE.Mesh(tg,top);tm.position.set(X,TY+.15,Z);tm.receiveShadow=true;tm.castShadow=true;tm.userData.tex=T;tm.userData.geo=tg;st.add(tm);R3.tiles[h.id]=top;
     const walker=(kind,sc,r,amp,sp,gz,gait)=>{const o=animalGroup(kind,sc);st.add(o);R3.anim.push({k:'walk',o,head:o.userData.head,cx:X,cz:Z,hf:HH,r,a0:rnd()*6.283,amp,sp,gait:gait||7,bob:.55,gz:gz||.9,ph:rnd()*6,yaw:0});};
     const flyer=(kind,cx,cz,r,y,sp,fr,fa,bank)=>{const o=birdGroup(kind);st.add(o);R3.anim.push({k:'orbit',o,cx,cz,r,y,sp,a0:rnd()*6.283,ph:rnd()*6,bobY:3,fr,fa,bank:bank==null?.3:bank});};
-    const oak=(x,z,s)=>{const y=Y(x,z),c=oakc[Math.floor(rnd()*oakc.length)];L.otr.push(MX(X+x,y+3.5*s,Z+z,1.3*s,7*s,1.3*s,0));
+    const oak=(x,z,s)=>{const y=Y(x,z),c=oakc[Math.floor(rnd()*oakc.length)];L.okt.push({x:X+x,y,z:Z+z,s,ry:rnd()*6.283});L.otr.push(MX(X+x,y+3.5*s,Z+z,1.3*s,7*s,1.3*s,0));
       [[0,9,0,5.2],[2.8,7.8,1.4,3.8],[-2.6,8.2,-1.2,4],[.6,11.6,-.8,3.6],[-1,7.4,2.6,3.4]].forEach(b=>{L.oak.push(MX(X+x+b[0]*s,y+b[1]*s,Z+z+b[2]*s,b[3]*s,b[3]*s*.85,b[3]*s,rnd()*6));L.ocol.push(c);});};
     if(t==='wood'){
       SC(D(24),7.6,6).forEach(p=>{const s=.75+rnd()*.7,c=green[Math.floor(rnd()*green.length)],ry=rnd()*6,y=Y(p.x,p.y);
-        L.trunk.push(MX(X+p.x,y+2*s,Z+p.y,s*1.2,s,s*1.2,ry));L.tA.push(MX(X+p.x,y+7.5*s,Z+p.y,s,s,s,ry));L.tB.push(MX(X+p.x,y+12*s,Z+p.y,s,s,s,ry));L.tC.push(MX(X+p.x,y+16*s,Z+p.y,s,s,s,ry));L.tcol.push(c);});
+        L.pt.push({x:X+p.x,y,z:Z+p.y,s,ry});        L.trunk.push(MX(X+p.x,y+2*s,Z+p.y,s*1.2,s,s*1.2,ry));L.tA.push(MX(X+p.x,y+7.5*s,Z+p.y,s,s,s,ry));L.tB.push(MX(X+p.x,y+12*s,Z+p.y,s,s,s,ry));L.tC.push(MX(X+p.x,y+16*s,Z+p.y,s,s,s,ry));L.tcol.push(c);});
       SC(D(9),11,8,true,21).forEach(p=>oak(p.x,p.y,.8+rnd()*.3));
       SC(D(20),4,4).forEach(p=>{L.grass.push(MX(X+p.x,Y(p.x,p.y)+.8,Z+p.y,1.6,1.4,1.6,rnd()*6));L.gcol.push('#2d5a22');});
       walker('deer',.8,25+rnd()*5,.7,.13,1.0);walker('deer',.7,28+rnd()*4,.6,.1,1.0);walker('wolf',.9,31,.8,.16,.6,9);
@@ -3993,10 +3994,11 @@ function build3D(){
       flyer('eagle',X,Z,36,TY+50,.32,3.2,.28,.35);
     }else if(t==='ore'){
       const mt=mountainGeo(h.id*7+3,{peaks:[[0,-27,66,40],[-30,9,40,30],[30,11,36,28],[-10,-14,30,22],[17,-21,36,26],[-21,-19,26,20],[4,32,20,16]],rot:rnd()*6.283,clr:[16,26],pal:PAL_MT,N:R3.q>=2?64:R3.q?48:36});
-      const mm=new THREE.Mesh(mt.geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.9,metalness:0,envMapIntensity:.7,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));
+      let mtx={};if(PTX.ok&&PTX.tex.rock_c){const pa=mt.geo.attributes.position;if(!mt.geo.attributes.uv){const uv=new Float32Array(pa.count*2);for(let i=0;i<pa.count;i++){uv[2*i]=pa.getX(i)/34;uv[2*i+1]=(pa.getZ(i)+pa.getY(i)*.35)/34;}mt.geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));}mtx={map:PTX.tex.rock_c,normalMap:PTX.tex.rock_n,normalScale:new THREE.Vector2(2,2),envMap:R3.hdrEnv||null};}
+      const mm=new THREE.Mesh(mt.geo,new THREE.MeshStandardMaterial(Object.assign({vertexColors:true,roughness:.9,metalness:0,envMapIntensity:.7,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2},mtx)));
       mm.position.set(X,TY,Z);mm.castShadow=true;mm.receiveShadow=true;mm.userData.geo=mt.geo;st.add(mm);
       if(R3.cloudT)mt.pk.slice(0,2).forEach((p,i)=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:R3.cloudT,transparent:true,depthWrite:false,opacity:.38}));sp.scale.set(46,20,1);sp.position.set(X+p[0]*.6+(i?6:-6),TY+p[2]*.55,Z+p[1]*.6);st.add(sp);});
-      SC(8,8,9,true).forEach(p=>{if(mt.hf(p.x,p.y)>2)return;const s=1.6+rnd()*1.8;L.rock.push(MX(X+p.x,Y(p.x,p.y)+s*.5,Z+p.y,s*1.3,s,s,rnd()*3));});
+      SC(8,8,9,true).forEach(p=>{if(mt.hf(p.x,p.y)>2)return;const s=1.6+rnd()*1.8;L.rk.push({x:X+p.x,y:Y(p.x,p.y),z:Z+p.y,s,ry:rnd()*6.283});L.rock.push(MX(X+p.x,Y(p.x,p.y)+s*.5,Z+p.y,s*1.3,s,s,rnd()*3));});
       for(let k=0;k<2;k++){let ang=rnd()*6.283,found=null;for(let a2=0;a2<12&&!found;a2++,ang+=.5)for(let rr=19;rr<36;rr+=1.5){const x=Math.cos(ang)*rr,z=Math.sin(ang)*rr,hh=mt.hf(x,z);if(hh>7&&hh<14){found=[x,z,hh];break;}}
         if(found){const o=animalGroup('goat',.85);o.position.set(X+found[0],TY+found[2],Z+found[1]);o.rotation.y=rnd()*6.28;st.add(o);R3.anim.push({k:'still',o,head:o.userData.head,gz:.8,ph:rnd()*6});}}
       const pp=mt.pk[0];flyer('eagle',X+pp[0],Z+pp[1],34,TY+74,.4,3.4,.3,.4);flyer('eagle',X+pp[0],Z+pp[1],48,TY+62,-.3,3,.3,.4);
@@ -4009,7 +4011,7 @@ function build3D(){
         const h1=new THREE.Mesh(g.cyl,mc);h1.rotation.z=Math.PI/2;h1.position.set(-2.2*c[2],4.5*c[2],0);h1.scale.set(1.5*c[2],4.4*c[2],1.5*c[2]);
         const h2=h1.clone();h2.position.set(2.2*c[2],3*c[2],0);
         [tr,a1,a2,h1,h2].forEach(m=>{m.castShadow=true;cg.add(m);});st.add(cg);});
-      SC(5,10,9,true).forEach(p=>{const s=1.4+rnd()*1.4;L.rock.push(MX(X+p.x,Y(p.x,p.y)+s*.5,Z+p.y,s*1.3,s,s,rnd()*3));});
+      SC(5,10,9,true).forEach(p=>{const s=1.4+rnd()*1.4;L.rk.push({x:X+p.x,y:Y(p.x,p.y),z:Z+p.y,s,ry:rnd()*6.283});L.rock.push(MX(X+p.x,Y(p.x,p.y)+s*.5,Z+p.y,s*1.3,s,s,rnd()*3));});
       const ru=SC(1,0,16,true,25)[0];
       if(ru){const rg=new THREE.Group();rg.position.set(X+ru.x,Y(ru.x,ru.y)-.6,Z+ru.y);rg.rotation.y=rnd()*6.28;const sn=m3('#c9b685',{roughness:1,flatShading:true});
         rg.add(mesh(g.box,sn,-6,9,0,3.4,18,3.4,0),mesh(g.box,sn,6,7,0,3.4,14,3.4,0),mesh(g.box,sn,-.4,17.6,0,17,3,3.8,0,true),mesh(g.box,sn,12,2.4,3,3.6,4.8,3.6,.4),mesh(g.cone4,sn,18,5,0,2.4,11,2.4,0));st.add(rg);}
@@ -4026,11 +4028,17 @@ function build3D(){
     }
   });
   const W=m3('#ffffff');
-  [inst(g.trunk,m3('#5a3a1f'),L.trunk),inst(g.cA,W,L.tA,L.tcol),inst(g.cB,W,L.tB,L.tcol),inst(g.cC,W,L.tC,L.tcol),
-   inst(g.cyl,m3('#5b4128'),L.otr),inst(g.oak,m3('#ffffff',{flatShading:true,roughness:.85}),L.oak,L.ocol),
+  const RM=MOD.ok;if(RM){const pm=[MOD.m.fir,MOD.m.pine].filter(Boolean),om=[MOD.m.oak,MOD.m.oak2].filter(Boolean),rm=[MOD.m.rock,MOD.m.rock2].filter(Boolean);
+    if(pm.length)pm.forEach((md,j)=>instModel(md,L.pt.filter((t,i)=>i%pm.length===j).map(t=>Object.assign({},t,{s:t.s*21/md.h}))).forEach(m=>st.add(m)));
+    if(om.length)om.forEach((md,j)=>instModel(md,L.okt.filter((t,i)=>i%om.length===j).map(t=>Object.assign({},t,{s:t.s*15/md.h}))).forEach(m=>st.add(m)));
+    if(rm.length)rm.forEach((md,j)=>instModel(md,L.rk.filter((t,i)=>i%rm.length===j).map(t=>Object.assign({},t,{y:t.y-t.s*.3,s:t.s*2.6/md.w}))).forEach(m=>st.add(m)));}
+  const TXL=PTX.ok&&PTX.tex.leaf_c,FOL=TXL?(R3.folM||(R3.folM=new THREE.MeshStandardMaterial({color:new THREE.Color(1.9,1.9,1.9),map:PTX.tex.leaf_c,normalMap:PTX.tex.leaf_n,normalScale:new THREE.Vector2(1.6,1.6),roughness:.88,metalness:0,envMap:R3.hdrEnv||null,envMapIntensity:.45}))):null,
+    BRK=TXL&&PTX.tex.bark_c?(R3.brkM||(R3.brkM=new THREE.MeshStandardMaterial({map:PTX.tex.bark_c,normalMap:PTX.tex.bark_n,normalScale:new THREE.Vector2(1.5,1.5),roughness:.95,metalness:0}))):null;
+  [RM&&MOD.m.fir?null:inst(g.trunk,BRK||m3('#5a3a1f'),L.trunk),RM&&MOD.m.fir?null:inst(g.cA,FOL||W,L.tA,L.tcol),RM&&MOD.m.fir?null:inst(g.cB,FOL||W,L.tB,L.tcol),RM&&MOD.m.fir?null:inst(g.cC,FOL||W,L.tC,L.tcol),
+   RM&&MOD.m.oak?null:inst(g.cyl,BRK||m3('#5b4128'),L.otr),RM&&MOD.m.oak?null:inst(g.oak,FOL||m3('#ffffff',{flatShading:true,roughness:.85}),L.oak,L.ocol),
    inst(g.cone,W,L.grass,L.gcol),inst(g.sph,m3('#ffffff',{roughness:.6}),L.flow,L.fcol),
    inst(g.sph,m3('#f3f3ec',{roughness:1}),L.body),inst(g.sph,m3('#262626'),L.head),inst(g.box,W,L.wheat,L.wcol),
-   inst(g.hump,W,L.hump,L.hcol),inst(g.box,W,L.brick,L.bcol),inst(g.rock,m3('#8a93a6',{flatShading:true}),L.rock)].forEach(m=>m&&st.add(m));
+   inst(g.hump,W,L.hump,L.hcol),inst(g.box,W,L.brick,L.bcol),RM&&MOD.m.rock?null:inst(g.rock,m3('#8a93a6',{flatShading:true}),L.rock)].forEach(m=>m&&st.add(m));
   G.ports.forEach(p=>{
     const a=G.verts[p.a],b=G.verts[p.b];
     [a,b].forEach(v=>{const dx=p.x-v.x,dz=p.y-v.y,len=Math.hypot(dx,dz),pm=new THREE.Mesh(g.box,m3('#a9794a'));pm.scale.set(len,1.8,4.4);pm.position.set((v.x+p.x)/2,1.2,(v.y+p.y)/2);pm.rotation.y=-Math.atan2(dz,dx);pm.castShadow=true;pm.receiveShadow=true;st.add(pm);});
@@ -5159,17 +5167,29 @@ const midiOf=n=>{const m=/^([A-G]s?)(\d)$/.exec(n);return 12*(+m[2]+1)+NOTEI[m[1
 /* ===== realismo: texturas PBR por terreno y luz real de un cielo HDR ===== */
 const PTX={ok:false,tex:{},busy:false};
 const PTMAP={sheep:'grass',wood:'forest',wheat:'wheat',brick:'clay',ore:'rock',desert:'sand'};
-const PTTINT={grass:'#d9d9d9',forest:'#e6e6e6',wheat:'#dedede',clay:'#e0e0e0',rock:'#e8e8e8',sand:'#e2e2e2'};
+const PTTINT={grass:'#ffffff',forest:'#ffffff',wheat:'#dedede',clay:'#ffffff',rock:'#ffffff',sand:'#ffffff'};
 function ptexInit(){if(PTX.busy||PTX.ok||typeof THREE==='undefined'||!R3.ren||!THREE.TextureLoader)return;const tx=assetGet('ptex',ptexInit);if(!tx)return;PTX.busy=true;let D;try{D=JSON.parse(tx);}catch(e){return;}
   const ld=new THREE.TextureLoader(),names=Object.keys(D).filter(k=>k!=='hdr');let left=names.length;let an=8;try{an=Math.min(8,R3.ren.capabilities.getMaxAnisotropy());}catch(e){}
-  names.forEach(k=>ld.load(D[k],t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1.6,1.6);t.anisotropy=an;if(/_c$/.test(k))t.encoding=THREE.sRGBEncoding;PTX.tex[k]=t;if(--left===0){PTX.ok=true;R3.sig=null;try{if(G&&R3.on)renderBoard();}catch(e){}}},undefined,()=>{left--;}));
+  names.forEach(k=>ld.load(D[k],t=>{t.wrapS=t.wrapT=/^wheat/.test(k)?THREE.MirroredRepeatWrapping:THREE.RepeatWrapping;t.repeat.set(/^(leaf|bark)/.test(k)?3:1.6,/^(leaf|bark)/.test(k)?3:1.6);t.anisotropy=an;if(/_c$/.test(k))t.encoding=THREE.sRGBEncoding;PTX.tex[k]=t;if(--left===0){PTX.ok=true;R3.sig=null;try{if(G&&R3.on)renderBoard();}catch(e){}}},undefined,()=>{left--;}));
   if(D.hdr&&THREE.EXRLoader){try{new THREE.EXRLoader().load(D.hdr,t=>{try{const pm=new THREE.PMREMGenerator(R3.ren);R3.hdrEnv=pm.fromEquirectangular(t).texture;t.dispose();pm.dispose();R3.sig=null;try{if(G&&R3.on)renderBoard();}catch(e){}}catch(e){}});}catch(e){}}}
+/* ===== modelos 3D escaneados (árboles, rocas) ===== */
+const MOD={ok:false,busy:false,m:{}};
+function b64buf(d){const b=atob(d.slice(d.indexOf(',')+1)),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer;}
+function prepModel(root){root.updateMatrixWorld(true);const box=new THREE.Box3().setFromObject(root),parts=[];
+  root.traverse(o=>{if(!o.isMesh)return;const g=o.geometry.clone();g.applyMatrix4(o.matrixWorld);g.translate(-(box.min.x+box.max.x)/2,-box.min.y,-(box.min.z+box.max.z)/2);
+    const m=o.material;[m.map,m.normalMap].forEach(t=>{if(t)t.anisotropy=4;});m.envMap=R3.hdrEnv||null;m.envMapIntensity=.6;if(m.alphaTest>0||m.transparent){m.transparent=false;m.alphaTest=Math.max(.45,m.alphaTest||0);m.side=THREE.DoubleSide;}
+    parts.push({g,m,leaf:m.alphaTest>0});});
+  return {parts,h:Math.max(.01,box.max.y-box.min.y),w:Math.max(.01,box.max.x-box.min.x,box.max.z-box.min.z)};}
+function instModel(md,list){if(!list.length)return [];return md.parts.map(p=>{const im=new THREE.InstancedMesh(p.g,p.m,list.length);list.forEach((t,i)=>im.setMatrixAt(i,MX(t.x,t.y,t.z,t.s,t.s,t.s,t.ry||0)));im.instanceMatrix.needsUpdate=true;im.castShadow=!p.leaf;im.receiveShadow=true;im.frustumCulled=false;return im;});}
+function modInit(){if(MOD.busy||MOD.ok||typeof THREE==='undefined'||!THREE.GLTFLoader||!R3.ren)return;const tx=assetGet('pmod',modInit);if(!tx)return;MOD.busy=true;let D;try{D=JSON.parse(tx);}catch(e){return;}
+  const ld=new THREE.GLTFLoader(),ks=Object.keys(D);let left=ks.length;const done=()=>{if(--left===0){MOD.ok=Object.keys(MOD.m).length>0;R3.sig=null;try{if(G&&R3.on)renderBoard();}catch(e){}}};
+  ks.forEach(k=>{try{ld.parse(b64buf(D[k]),'',g=>{try{MOD.m[k]=prepModel(g.scene);}catch(e){}done();},()=>done());}catch(e){done();}});}
 /* recursos pesados: en la web se descargan aparte y solo en la tele */
 const ASSET={};
 function assetGet(id,cb){const el=document.getElementById(id);if(!el)return null;if(el.textContent.length>2)return el.textContent;const src=el.dataset&&el.dataset.src;if(!src)return null;
   if(!ASSET[id])ASSET[id]=fetch(src).then(r=>{if(!r.ok)throw 0;return r.text();}).then(t=>{el.textContent=t;return t;}).catch(()=>{ASSET[id]=null;return null;});
   if(cb)ASSET[id].then(t=>{if(t)cb();});return null;}
-function assetPrefetch(){if(PAD.on||/^#(j|h)=/.test(location.hash))return;setTimeout(()=>{ptexInit();assetGet('smp');assetGet('nar');},300);}
+function assetPrefetch(){if(PAD.on||/^#(j|h)=/.test(location.hash))return;setTimeout(()=>{ptexInit();modInit();assetGet('smp');assetGet('nar');},300);}
 function loadSamples(){
   if(SMP.loading||!SND.ctx)return;SMP.loading=true;
   const tx=assetGet('smp',()=>{SMP.loading=false;loadSamples();});if(!tx){SMP.loading=false;return;}
