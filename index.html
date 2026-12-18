@@ -157,7 +157,10 @@ body.padmode #wrap,body.padmode #rot{display:none!important}
 .conf{position:absolute;top:-30px;font-size:26px;animation:fall 3.4s linear infinite;pointer-events:none}
 @keyframes fall{to{transform:translateY(640px) rotate(540deg)}}
 </style>
-</head>
+<style id="tvfullcss">.tvfull #left,.tvfull #right,.tvfull #foot{display:none!important}.tvfull #boardwrap{left:8px!important;top:52px!important;width:1008px!important;height:518px!important}
+#sbar{position:absolute;left:16px;right:16px;top:528px;height:36px;display:none;gap:8px;justify-content:center;align-items:center;z-index:30;pointer-events:none}
+#sbar .tvs{position:static;display:flex;align-items:center;gap:6px;background:rgba(8,14,28,.8);border:2px solid rgba(255,255,255,.14);border-radius:12px;padding:4px 10px;font:700 15px system-ui,sans-serif;color:#fff;white-space:nowrap}
+#sbar .tvs.on{border-color:var(--pc);box-shadow:0 0 16px var(--pc)}#sbar .tvs span{opacity:.9}#sbar em{font-style:normal;color:#ffd36e;font-size:13px}</style></head>
 <body><div id="loading"><div class="lt">COLONOS</div><div class="lb"><i></i></div><div class="ls">Preparando la isla…</div></div>
 <div id="rot"><div style="font-size:64px">📱↻</div><div>Gira el teléfono en horizontal<br>para jugar y proyectarlo en la tele</div></div>
 <div id="pad"></div>
@@ -2469,11 +2472,11 @@ var qrcode = function() {
 }));
 
 </script>
-<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=6672068a"><\/script><script src="fx.js?v=6672068a"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
-<script type="application/json" id="ptex" data-src="ptex.json?v=6672068a"></script>
-<script type="application/json" id="pmod" data-src="pmod.json?v=6672068a"></script>
-<script type="application/json" id="smp" data-src="smp.json?v=6672068a"></script>
-<script type="application/json" id="nar" data-src="nar.json?v=6672068a"></script>
+<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=70c96d7a"><\/script><script src="fx.js?v=70c96d7a"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
+<script type="application/json" id="ptex" data-src="ptex.json?v=70c96d7a"></script>
+<script type="application/json" id="pmod" data-src="pmod.json?v=70c96d7a"></script>
+<script type="application/json" id="smp" data-src="smp.json?v=70c96d7a"></script>
+<script type="application/json" id="nar" data-src="nar.json?v=70c96d7a"></script>
 <script type="application/json" id="narl">{
 "intro1": "Escuchad, colonos. Más allá del mar, una isla aguarda a quienes se atrevan a reclamarla. Que comience la leyenda.",
 "intro2": "Hubo un tiempo en que esta isla no tenía dueño. Hoy, eso va a cambiar.",
@@ -3168,9 +3171,16 @@ function renderModal(){
 }
 function save(){try{if(G&&G.phase!=='over')localStorage.setItem(KEY,JSON.stringify(G));else localStorage.removeItem(KEY);}catch(e){}}
 function loadSave(){try{const s=localStorage.getItem(KEY);return s?JSON.parse(s):null;}catch(e){return null;}}
+/* modo tele a pantalla completa: con móviles conectados, los paneles sobran */
+function tvFull(){const on=!!(STANDALONE&&G&&!PAD.on&&(NET.phones||0)>0&&UI.full!==false);if(document.body.classList.contains('tvfull')!==on){document.body.classList.toggle('tvfull',on);R3.W=on?1008:568;R3.H=on?518:456;try{R3.resize&&R3.resize();}catch(e){}}
+  const vc=document.getElementById('vctl');if(vc){let fb=document.getElementById('fbtn');const show=STANDALONE&&G&&(NET.phones||0)>0;if(show&&!fb){fb=document.createElement('button');fb.id='fbtn';fb.className='ib';fb.dataset.act='tvfull';fb.title='Pantalla completa';vc.appendChild(fb);}if(fb){fb.style.display=show?'':'none';fb.textContent=on?'☰':'⛶';}}
+  let b=document.getElementById('sbar');if(!on){if(b)b.style.display='none';return;}
+  if(!b){b=document.createElement('div');b.id='sbar';const w=document.getElementById('boardwrap');w.parentNode.appendChild(b);}
+  b.style.display='flex';const cur=G.current;
+  b.innerHTML=G.players.map((p,i)=>{const n=RES.reduce((a,r)=>a+(p.res[r]||0),0);return `<div class="tvs${i===cur?' on':''}" style="--pc:${p.color}"><i class="dot" style="--pc:${p.color}"></i><b>${esc(p.name)}</b><span>⭐${pubVP(i)}</span><span>🎴${n}</span>${i===cur?'<em>▶ juega</em>':''}</div>`;}).join('');}
 function renderAll(){
   if(!G){renderModal();return;}
-  checkAch();renderHdr();renderLeft();renderBoard();renderRight();renderFoot();renderModal();flushFx();if(UI.fly&&UI.fly.length){flyRes(UI.fly);UI.fly=[];}save();pushState();timerSync();aiSchedule();coach();UI.lastIn=performance.now();
+  checkAch();renderHdr();renderLeft();renderBoard();renderRight();renderFoot();renderModal();tvFull();flushFx();if(UI.fly&&UI.fly.length){flyRes(UI.fly);UI.fly=[];}save();pushState();timerSync();aiSchedule();coach();UI.lastIn=performance.now();
 }
 function flushFx(){
   if(R3.on){UI.fxq.forEach((f,i)=>fx3(f.x,f.y,f.t,i));UI.fxq=[];UI.glow.forEach(id=>{R3.glow[id]=performance.now();});UI.glow=[];return;}
@@ -3274,6 +3284,7 @@ function act0(a,d){
     case 'start':{unlockAudio();readNames();newGame(UI.menu.names.slice(0,UI.menu.n));renderAll();if(VOX.voice==='locutor')narPlay([PICK(['intro1','intro2'])],1);else say(PICK(['Bienvenidos a la isla, colonos. Que comience la aventura.','Una nueva tierra os espera. Que comience la leyenda.']),1);return;}
     case 'continue':{unlockAudio();const s=loadSave();if(s){G=s;ensureExtras();fitBoard();R3.hc=null;UI.modal=null;UI.mode=null;UI.sig=null;R3.sig=null;renderAll();}return;}
     case 'menu':UI.modal='menu';renderModal();return;
+    case 'tvfull':UI.full=UI.full===false?true:false;tvFull();return;
     case 'qr':if(UI.modal==='menu'&&document.getElementById('nm0'))try{readNames();}catch(x){}UI.qrBack=UI.modal==='menu'?'menu':null;UI.modal='qr';renderModal();return;
     case 'close':if(!G){UI.modal='menu';renderModal();return;}if(G&&G.phase!=='over'){UI.modal=null;UI.trade=null;UI.bank=null;renderAll();}return;
     case 'rules':case 'log':case 'newq':UI.modal=a;renderModal();return;
@@ -4191,12 +4202,26 @@ function hostPeers(ch){
   if(G)PADS.forEach(p=>{const c=p.presence.cmd;if(c&&c.u){const k=p.peer+':'+c.u;if(!seenCmd.has(k)){seenCmd.add(k);remoteCmd(p.presence.seat,c);}}});
   if(G)PADS.forEach(p=>{const o=p.presence.offer;if(o&&o.id){const k=p.peer+':'+o.id;if(!seenOff.has(k)){seenOff.add(k);if(o.from===p.presence.seat)takeOffer({id:k,from:o.from,to:o.to,give:o.give,get:o.get});}}const r=p.presence.resp;if(r&&r.id){const k='r'+r.id+':'+r.ok;if(!seenOff.has(k)){seenOff.add(k);const of=UI.offers.find(x=>x.id===r.id);if(of&&of.to===p.presence.seat)answerOffer(r.id,!!r.ok);}}});
 }
+/* avisos en el móvil: vibración + sonido + aviso en pantalla */
+let PADAC=null;addEventListener('pointerdown',()=>{if(PAD.on&&!PADAC){try{PADAC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}},{passive:true});
+function padTone(fr,ms,t0){if(!PADAC)return;try{const o=PADAC.createOscillator(),g=PADAC.createGain(),t=PADAC.currentTime+(t0||0);o.type='sine';o.frequency.value=fr;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+ms/1000);o.connect(g).connect(PADAC.destination);o.start(t);o.stop(t+ms/1000+.05);}catch(e){}}
+function padAlert(k){const A={turn:[[120,60,120],[[660,140,0],[880,220,.15]],'🎲 ¡Te toca!'],rob:[[300],[[220,350,0]],'🦹 ¡Te han robado una carta!'],offer:[[80,50,80,50,80],[[740,120,0],[740,120,.18]],'🤝 Tienes una oferta de comercio'],discard:[[200,80,200],[[330,200,0],[260,250,.22]],'🃏 Tienes que descartar']}[k];if(!A)return;
+  try{navigator.vibrate&&navigator.vibrate(A[0]);}catch(e){}A[1].forEach(t=>padTone(t[0],t[1],t[2]));
+  let b=document.getElementById('palert');if(!b){b=document.createElement('div');b.id='palert';b.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99;background:#1c2b4a;border:2px solid #ffd36e;color:#fff;font:800 18px system-ui,sans-serif;padding:12px 18px;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.5);transition:opacity .3s';document.body.appendChild(b);}
+  b.textContent=A[2];b.style.opacity='1';clearTimeout(b._t);b._t=setTimeout(()=>{b.style.opacity='0';},2600);}
 function enterPad(){
   try{const sv=sessionStorage.getItem('colonos-seat');if(sv!==null&&PAD.seat<0)PAD.seat=+sv;PAD.nm=sessionStorage.getItem('colonos-nm')||'';}catch(e){}
   PAD.on=true;document.body.classList.add('padmode');
   if(ROOM)ROOM.presence(PAD.seat>=0?{role:'pad',seat:PAD.seat}:{role:'pad'}).catch(()=>{});
   padRender();
 }
+const GUIDE=[['⭐','El objetivo','Gana quien llegue primero a <b>10 puntos</b>. Cada poblado vale 1 punto y cada ciudad, 2.'],
+ ['🌲🧱🐑🌾⛰️','Los recursos','Bosque da madera, colinas ladrillo, prados lana, campos trigo y montañas mineral. El desierto no da nada.'],
+ ['🎲','Los dados','En tu turno tiras. Las casillas con ese número dan una carta a cada poblado que las toque (dos si es ciudad). ¡Cobra todo el mundo!'],
+ ['🔨','Construir','🛣️ Carretera: madera + ladrillo<br>🏠 Poblado: madera + ladrillo + lana + trigo<br>🏙️ Ciudad: 2 trigo + 3 mineral<br>🃏 Carta: lana + trigo + mineral'],
+ ['🤝','Comerciar','Ofrece cambios a los demás desde tu móvil, o cambia con el banco 4 cartas iguales por 1 (mejor si tienes puerto).'],
+ ['🦹','El siete','Si sale un 7 nadie cobra, quien tenga más de 7 cartas descarta la mitad y quien lo sacó mueve al ladrón y roba una carta.'],
+ ['🏆','Premios','Camino más largo (5+ carreteras seguidas) y ejército más grande (3+ caballeros) dan 2 puntos cada uno.']];
 function padRender(){
   if(!PAD.on)return;
   const S=PAD.state;let h='';
@@ -4223,6 +4248,8 @@ function padRender(){
     h+=padReactHTML();h+=padTradeHTML(S);
     h+=`<div class="pdev">${chips||'<span class="chip">Sin cartas de desarrollo</span>'}</div><div class="row"><button class="btn" data-act="pchg">Cambiar de jugador</button></div><p style="text-align:center;font-size:13px;color:#9fb3d6"></p>`;
   }
+  if(PAD.guide!=null){const G2=GUIDE[PAD.guide];h=`<div class="pbox"><p style="opacity:.7;margin:0">Cómo se juega · ${PAD.guide+1}/${GUIDE.length}</p><div style="font-size:54px;margin:8px 0">${G2[0]}</div><h2 style="margin:4px 0 8px">${G2[1]}</h2><p style="font-size:18px;line-height:1.45">${G2[2]}</p><div class="row" style="gap:8px;justify-content:center;margin-top:12px">${PAD.guide>0?'<button class="btn big" data-act="gprev">←</button>':''}${PAD.guide<GUIDE.length-1?'<button class="btn pri big" data-act="gnext">Siguiente →</button>':'<button class="btn pri big" data-act="gclose">¡Entendido!</button>'}</div><button class="btn" style="margin-top:10px" data-act="gclose">Cerrar</button></div>`;}
+  else if(STANDALONE&&!(S&&S.ctl))h+=`<div style="text-align:center;margin:10px 0 18px"><button class="btn" data-act="gopen">📖 Cómo se juega</button></div>`;
   $('#pad').innerHTML=h;
 }
 function padAct(a,d){
@@ -4235,7 +4262,12 @@ function padAct(a,d){
     case 'pds':{if(!S||S.dq!==PAD.seat||!PAD.dsc)return;const i=+d.i,dir=+d.d,have=S.hands[PAD.seat].r[i],sel=PAD.dsc.reduce((x,y)=>x+y,0);
       if(dir>0){if(sel<S.need&&PAD.dsc[i]<have)PAD.dsc[i]++;}else if(PAD.dsc[i]>0)PAD.dsc[i]--;
       padRender();return;}
-    case 'mc':{const c=d.c,id=+d.id;if(c==='h')padSend({c:'h',id});else if(c==='v')padSend({c:'v',id,k:MINI.k});else padSend({c:'e',id,k:MINI.k});MINI.mode=null;return;}
+    case 'gopen':PAD.guide=0;padRender();return;
+    case 'gnext':PAD.guide=Math.min(GUIDE.length-1,PAD.guide+1);padRender();return;
+    case 'gprev':PAD.guide=Math.max(0,PAD.guide-1);padRender();return;
+    case 'gclose':PAD.guide=null;padRender();return;
+    case 'mlook':MINI.mode='look';padRender();return;
+    case 'mc':{const c=d.c,id=+d.id;if(MINI.mode==='look'&&c==='h'){padSend({c:'look',id});if(navigator.vibrate)navigator.vibrate(15);return;}if(c==='h')padSend({c:'h',id});else if(c==='v')padSend({c:'v',id,k:MINI.k});else padSend({c:'e',id,k:MINI.k});MINI.mode=null;return;}
     case 'mrc':padSend(d.v!=null?{c:d.c,v:+d.v}:{c:d.c});return;
     case 'mmode':MINI.k=d.k;MINI.mode=(d.k==='road'||d.k==='ship')?'e':'v';padRender();return;
     case 'mback':MINI.mode=null;padRender();return;
@@ -4273,7 +4305,12 @@ async function initRoom(){
       if(S.board)PAD.board=S.board;else if(S.bsame){if(PAD.board)S.board=PAD.board;else if(r.needBoard)r.needBoard();}
       PAD.state=S;
       const mine=PAD.seat>=0&&S.cur===PAD.seat&&S.phase!=='over';
-      if(mine&&!PAD.wasMine){try{navigator.vibrate&&navigator.vibrate([120,60,120]);}catch(e){}}
+      if(mine&&!PAD.wasMine)padAlert('turn');
+      try{const me=PAD.seat;if(me>=0){const h=S.hands[me]||{},n=(h.r||[]).reduce((a,b)=>a+b,0);const offs=(S.offers||[]).filter(o=>o.to===me).map(o=>o.id);
+        if(PAD.prevN!=null&&n<PAD.prevN&&!mine&&S.dq!==me)padAlert('rob');
+        if(offs.some(id=>!(PAD.prevO||[]).includes(id)))padAlert('offer');
+        if(S.dq===me&&PAD.prevDq!==me)padAlert('discard');
+        PAD.prevN=n;PAD.prevO=offs;PAD.prevDq=S.dq;}}catch(e){}
       PAD.wasMine=mine;
       if(S.dq!==PAD.seat)PAD.dsc=null;
       padRender();
@@ -5612,6 +5649,7 @@ function ctlSnap(){
 }
 const seenCmd=new Set();
 function remoteCmd(seat,c){
+  if(G&&c&&c.c==='look'){const hx=G.hexes[c.id];if(hx&&typeof focusCam==='function')focusCam(hx.x,hx.y,6000,.5);return;}
   if(!G||!c||G.phase==='over'||UI.replay||seat!==G.current||isAI(seat)||UI.rolling)return;
   UI.modal=null;
   try{switch(c.c){
@@ -5657,14 +5695,15 @@ function padCtlHTML(S){
   else if(C.ph==='roadbuilding'){MINI.k='road';h+=tip('Carretera gratis: toca un tramo')+miniHTML(S,'e');}
   else if(C.ph==='main'){
     const m=MINI.mode;
-    if(m==='v'||m==='e'){h+=tip({road:'Toca dónde va la carretera',settlement:'Toca dónde va el poblado',city:'Toca el poblado que mejoras',ship:'Toca dónde va el barco'}[MINI.k])+miniHTML(S,m)+'<button class="btn big" data-act="mback">← Volver</button>';}
+    if(m==='look'){h+=tip('🔍 Toca una casilla y la tele se acerca')+miniHTML(S,'h')+'<button class="btn big" data-act="mback">← Volver</button>';}
+    else if(m==='v'||m==='e'){h+=tip({road:'Toca dónde va la carretera',settlement:'Toca dónde va el poblado',city:'Toca el poblado que mejoras',ship:'Toca dónde va el barco'}[MINI.k])+miniHTML(S,m)+'<button class="btn big" data-act="mback">← Volver</button>';}
     else if(m==='plenty'){const sel=MINI.pl||[];h+=`<b>🎁 Año de abundancia</b><p class="ptip">Elige 2 recursos del banco (${sel.length}/2) ${sel.map(r=>RI[r].e).join(' ')}</p><div class="pbk">${RES.map((r,i)=>`<button class="btn" data-act="mpl" data-r="${r}" ${sel.length<2&&C.bank[i]-sel.filter(x=>x===r).length>0?'':'disabled'}>${RI[r].e}</button>`).join('')}</div><button class="btn pri big" data-act="mpldo" ${sel.length===2?'':'disabled'}>Tomar</button><button class="btn big" data-act="mback">← Volver</button>`;}
     else if(m==='mono'){h+=`<b>💰 Monopolio</b><p class="ptip">Todos te dan todas sus cartas de:</p><div class="pbk">${RES.map(r=>`<button class="btn" data-act="mmo" data-r="${r}">${RI[r].e}<small>${RI[r].n}</small></button>`).join('')}</div><button class="btn big" data-act="mback">← Volver</button>`;}
     else if(m==='bank'){
       h+=`<b>🏦 Banco</b><p class="ptip">Das:</p><div class="pbk">${RES.map((r,i)=>`<button class="btn ${MINI.g===r?'on':''}" data-act="mbg" data-r="${r}" ${S.hands[PAD.seat].r[i]>=C.ratio[i]?'':'disabled'}>${RI[r].e}<small>${C.ratio[i]}:1</small></button>`).join('')}</div><p class="ptip">Recibes 1:</p><div class="pbk">${RES.map((r,i)=>`<button class="btn ${MINI.t===r?'on':''}" data-act="mbt" data-r="${r}" ${MINI.g&&MINI.g!==r&&C.bank[i]>0?'':'disabled'}>${RI[r].e}</button>`).join('')}</div><button class="btn pri big" data-act="mbdo" ${MINI.g&&MINI.t?'':'disabled'}>Cambiar</button><button class="btn big" data-act="mback">← Volver</button>`;}
     else{
       const b=(k,ic,l,ok,n)=>`<button class="btn big" data-act="mmode" data-k="${k}" ${ok&&n?'':'disabled'}>${ic} ${l}</button>`;
-      h+=`<div class="pgrid">${b('road','🛣️','Carretera',C.can.road,C.se.length)}${b('settlement','🏠','Poblado',C.can.settlement,C.sv.length)}${b('city','🏙️','Ciudad',C.can.city,C.cv.length)}${C.can.ship||C.ss.length?b('ship','⛵','Barco',C.can.ship,C.ss.length):''}<button class="btn big" data-act="mrc" data-c="buy" ${C.can.dev?'':'disabled'}>🃏 Comprar carta</button><button class="btn big" data-act="mbank">🏦 Banco</button>${C.kn?'<button class="btn big" data-act="mrc" data-c="knight">⚔️ Caballero</button>':''}${C.rd?'<button class="btn big" data-act="mrc" data-c="rdev">🛣️ 2 carreteras gratis</button>':''}${C.pl?'<button class="btn big" data-act="mplenty">🎁 Abundancia</button>':''}${C.mo?'<button class="btn big" data-act="mmono">💰 Monopolio</button>':''}</div><button class="btn pri big" data-act="mrc" data-c="end" style="margin-top:10px">✅ Terminar turno</button>`;}
+      h+=`<div class="pgrid">${b('road','🛣️','Carretera',C.can.road,C.se.length)}${b('settlement','🏠','Poblado',C.can.settlement,C.sv.length)}${b('city','🏙️','Ciudad',C.can.city,C.cv.length)}${C.can.ship||C.ss.length?b('ship','⛵','Barco',C.can.ship,C.ss.length):''}<button class="btn big" data-act="mrc" data-c="buy" ${C.can.dev?'':'disabled'}>🃏 Comprar carta</button><button class="btn big" data-act="mbank">🏦 Banco</button>${C.kn?'<button class="btn big" data-act="mrc" data-c="knight">⚔️ Caballero</button>':''}${C.rd?'<button class="btn big" data-act="mrc" data-c="rdev">🛣️ 2 carreteras gratis</button>':''}${C.pl?'<button class="btn big" data-act="mplenty">🎁 Abundancia</button>':''}<button class="btn big" data-act="mlook">🔍 Mirar en la tele</button>${C.mo?'<button class="btn big" data-act="mmono">💰 Monopolio</button>':''}</div><button class="btn pri big" data-act="mrc" data-c="end" style="margin-top:10px">✅ Terminar turno</button>`;}
   }
   return h+'</div>';
 }
