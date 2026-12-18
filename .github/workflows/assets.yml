@@ -1,0 +1,15 @@
+name: assets
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python ci/assets.py
+      - name: Guardar recursos en una rama aparte
+        run: |
+          mkdir -p /tmp/o && cp -r out/* /tmp/o/
+          git config user.name ci && git config user.email ci@users.noreply.github.com
+          git checkout --orphan assets && git rm -rfq . && cp -r /tmp/o/* . && git add . && git commit -qm assets && git push -f origin assets

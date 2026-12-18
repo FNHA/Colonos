@@ -1,0 +1,24 @@
+name: voz
+on:
+  workflow_dispatch:
+    inputs:
+      modo: {description: 'muestras o nombre del locutor', required: true, default: 'muestras'}
+permissions:
+  contents: write
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q coqui-tts==0.24.2 'transformers<4.46'
+      - run: python ci/voz.py "${{ github.event.inputs.modo }}"
+      - name: Guardar audio en una rama aparte
+        run: |
+          B="voz-$(echo '${{ github.event.inputs.modo }}' | tr ' ' '_' | tr 'A-Z' 'a-z')"
+          mkdir -p /tmp/o && cp out/* /tmp/o/
+          git config user.name ci && git config user.email ci@users.noreply.github.com
+          git checkout --orphan "$B" && git rm -rfq . && cp /tmp/o/* . && git add . && git commit -qm audio && git push -f origin "$B"
