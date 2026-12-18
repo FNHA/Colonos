@@ -2477,11 +2477,11 @@ var qrcode = function() {
 }));
 
 </script>
-<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=1372e4aa"><\/script><script src="fx.js?v=1372e4aa"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
-<script type="application/json" id="ptex" data-src="ptex.json?v=1372e4aa"></script>
-<script type="application/json" id="pmod" data-src="pmod.json?v=1372e4aa"></script>
-<script type="application/json" id="smp" data-src="smp.json?v=1372e4aa"></script>
-<script type="application/json" id="nar" data-src="nar.json?v=1372e4aa"></script>
+<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=92810912"><\/script><script src="fx.js?v=92810912"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
+<script type="application/json" id="ptex" data-src="ptex.json?v=92810912"></script>
+<script type="application/json" id="pmod" data-src="pmod.json?v=92810912"></script>
+<script type="application/json" id="smp" data-src="smp.json?v=92810912"></script>
+<script type="application/json" id="nar" data-src="nar.json?v=92810912"></script>
 <script type="application/json" id="narl">{
 "intro1": "Escuchad, colonos. Más allá del mar, una isla aguarda a quienes se atrevan a reclamarla. Que comience la leyenda.",
 "intro2": "Hubo un tiempo en que esta isla no tenía dueño. Hoy, eso va a cambiar.",
@@ -3179,7 +3179,7 @@ function save(){try{if(G&&G.phase!=='over')localStorage.setItem(KEY,JSON.stringi
 function loadSave(){try{const s=localStorage.getItem(KEY);return s?JSON.parse(s):null;}catch(e){return null;}}
 /* modo tele a pantalla completa: con móviles conectados, los paneles sobran */
 function tvFull(){const on=!!(STANDALONE&&G&&!PAD.on&&(NET.phones||0)>0&&UI.full!==false);if(document.body.classList.contains('tvfull')!==on){document.body.classList.toggle('tvfull',on);R3.W=on?1008:568;R3.H=on?518:456;try{R3.resize&&R3.resize();}catch(e){}}
-  const vc=document.getElementById('vctl');if(vc&&!document.getElementById('nbtn')&&!PAD.on){const nb=document.createElement('button');nb.id='nbtn';nb.className='ib';nb.dataset.act='nightui';nb.title='Modo nocturno';nb.textContent='🌙';vc.appendChild(nb);if(LS.get('colonos-night',0))document.body.classList.add('nightui');}
+  const vc=document.getElementById('vctl');if(vc&&!document.getElementById('nbtn')&&!PAD.on){const cb=document.createElement('button');cb.id='cbtn';cb.className='ib';cb.dataset.act='clrui';cb.title='Colores claros / realista';cb.textContent=CLR.on?'🎨':'📷';vc.appendChild(cb);const nb=document.createElement('button');nb.id='nbtn';nb.className='ib';nb.dataset.act='nightui';nb.title='Modo nocturno';nb.textContent='🌙';vc.appendChild(nb);if(LS.get('colonos-night',0))document.body.classList.add('nightui');}
   if(vc){let fb=document.getElementById('fbtn');const show=STANDALONE&&G&&(NET.phones||0)>0;if(show&&!fb){fb=document.createElement('button');fb.id='fbtn';fb.className='ib';fb.dataset.act='tvfull';fb.title='Pantalla completa';vc.appendChild(fb);}if(fb){fb.style.display=show?'':'none';fb.textContent=on?'☰':'⛶';}}
   let b=document.getElementById('sbar');if(!on){if(b)b.style.display='none';return;}
   if(!b){b=document.createElement('div');b.id='sbar';const w=document.getElementById('boardwrap');w.parentNode.appendChild(b);}
@@ -3291,6 +3291,7 @@ function act0(a,d){
     case 'start':{unlockAudio();readNames();newGame(UI.menu.names.slice(0,UI.menu.n));renderAll();if(VOX.voice==='locutor')narPlay([PICK(['intro1','intro2'])],1);else say(PICK(['Bienvenidos a la isla, colonos. Que comience la aventura.','Una nueva tierra os espera. Que comience la leyenda.']),1);return;}
     case 'continue':{unlockAudio();const s=loadSave();if(s){G=s;ensureExtras();fitBoard();R3.hc=null;UI.modal=null;UI.mode=null;UI.sig=null;R3.sig=null;renderAll();}return;}
     case 'menu':UI.modal='menu';renderModal();return;
+    case 'clrui':CLR.on=!CLR.on;LS.set('colonos-clr',CLR.on?1:0);for(const k in numTexC)delete numTexC[k];R3.sig=null;R3.hc=null;try{if(G&&R3.on)renderBoard();}catch(x){}{const b=document.getElementById('cbtn');if(b)b.textContent=CLR.on?'🎨':'📷';}toast(CLR.on?'🎨 Colores claros: cada recurso con su color':'📷 Modo realista');return;
     case 'nightui':{const on=!document.body.classList.contains('nightui');document.body.classList.toggle('nightui',on);LS.set('colonos-night',on?1:0);toast(on?'🌙 Modo nocturno: menos brillo':'☀️ Brillo normal');try{if(SND&&SND.mg)SND.mg.gain.value=on?.5:1;}catch(x){}return;}
     case 'tvfull':UI.full=UI.full===false?true:false;tvFull();return;
     case 'qr':if(UI.modal==='menu'&&document.getElementById('nm0'))try{readNames();}catch(x){}UI.qrBack=UI.modal==='menu'?'menu':null;UI.modal='qr';renderModal();return;
@@ -3423,15 +3424,17 @@ function groundTex(t,seed){
   const T=tex(c);T.repeat.set(1/96,1/96);T.offset.set(.5,.5);return T;
 }
 const numTexC={};
-function numTex(n){
-  if(numTexC[n])return numTexC[n];
+function numTex(n,terr){
+  const ico=CLR.on&&terr&&RI[terr]?RI[terr].e:'';const key=n+(ico?'_'+terr:'');
+  if(numTexC[key])return numTexC[key];
   const N=256,c=cvs(N),g=c.getContext('2d'),red=n===6||n===8,ink=red?'#c4101f':'#3a2f1b';
   const gr=g.createRadialGradient(N*.38,N*.32,10,N/2,N/2,N*.55);gr.addColorStop(0,'#fffaf0');gr.addColorStop(.7,'#f1e3ba');gr.addColorStop(1,'#d3ba80');
   g.fillStyle=gr;g.beginPath();g.arc(N/2,N/2,N/2,0,6.283);g.fill();
   g.strokeStyle='rgba(120,95,40,.45)';g.lineWidth=4;g.beginPath();g.arc(N/2,N/2,N/2-20,0,6.283);g.stroke();
-  g.fillStyle=ink;g.textAlign='center';g.textBaseline='middle';g.font='bold 140px Georgia,serif';g.fillText(String(n),N/2,N/2-16);
-  const dots=6-Math.abs(7-n);for(let i=0;i<dots;i++){g.beginPath();g.arc(N/2+(i-(dots-1)/2)*20,N/2+68,6,0,6.283);g.fill();}
-  return numTexC[n]=tex(c);
+  const dy=ico?18:0;if(ico){g.font='52px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(ico,N/2,N*.17);}
+  g.fillStyle=ink;g.textAlign='center';g.textBaseline='middle';g.font=`bold ${ico?118:140}px Georgia,serif`;g.fillText(String(n),N/2,N/2-16+dy);
+  const dots=6-Math.abs(7-n);for(let i=0;i<dots;i++){g.beginPath();g.arc(N/2+(i-(dots-1)/2)*20,N/2+68+dy*.4,6,0,6.283);g.fill();}
+  return numTexC[key]=tex(c);
 }
 const portTexC={};
 function portTex(type){
@@ -3955,7 +3958,7 @@ function build3D(){
     if(h.terrain==='sea')return;if(h.terrain==='fog'){fogTile(h,st);return;}
     rnd=rng(h.id*131+7);const t=h.terrain,X=h.x,Z=h.y,HH=R3.hh[h.id]=terrainH(t,h.id*13+5),Y=(x,z)=>TY+HH(x,z);
     const sand=new THREE.Mesh(g.sand,m3('#e3cf98',{roughness:.95}));sand.position.set(X,0,Z);sand.receiveShadow=true;sand.castShadow=true;st.add(sand);
-    const pk=PTX.ok&&PTMAP[t];const T=pk?null:groundTex(t,h.id),top=pk?new THREE.MeshStandardMaterial({color:themeTint(col3(PTTINT[pk]||'#ffffff')),map:PTX.tex[pk+'_c'],normalMap:PTX.tex[pk+'_n'],normalScale:new THREE.Vector2(1.5,1.5),vertexColors:true,roughness:{sand:.96,rock:.82,clay:.9,wheat:.9}[pk]||.94,metalness:0,envMap:R3.hdrEnv||null,envMapIntensity:.5}):new THREE.MeshStandardMaterial({color:col3({sheep:'#d6c48e',wood:'#b8b28e',wheat:'#ffe2b6',brick:'#f0b090',ore:'#c4c4d8',desert:'#ffe2c0'}[t]||'#ffffff'),map:T,bumpMap:T,bumpScale:.55,vertexColors:true,roughness:.92,metalness:0,envMapIntensity:.6});
+    const pk=PTX.ok&&(CLR.on&&CLR.tex[t]?CLR.tex[t]:PTMAP[t]);const T=pk?null:groundTex(t,h.id),top=pk?clrMat(t,{color:themeTint(col3(CLR.on?'#ffffff':(PTTINT[pk]||'#ffffff'))),map:PTX.tex[pk+'_c'],normalMap:PTX.tex[pk+'_n'],normalScale:new THREE.Vector2(1.5,1.5),vertexColors:true,roughness:{sand:.96,rock:.82,clay:.9,wheat:.9}[pk]||.94,metalness:0,envMap:R3.hdrEnv||null,envMapIntensity:.5}):new THREE.MeshStandardMaterial({color:col3({sheep:'#d6c48e',wood:'#b8b28e',wheat:'#ffe2b6',brick:'#f0b090',ore:'#c4c4d8',desert:'#ffe2c0'}[t]||'#ffffff'),map:T,bumpMap:T,bumpScale:.55,vertexColors:true,roughness:.92,metalness:0,envMapIntensity:.6});
     const base=new THREE.Mesh(g.tile,[m3(shade(TC[t][1],-.1)),m3(shade(TC[t][1],-.15))]);base.position.set(X,0,Z);base.castShadow=true;base.receiveShadow=true;st.add(base);
     const tg=R3.topGeo[h.id]=hexTopGeo(Q.td,46.3,HH),tm=new THREE.Mesh(tg,top);tm.position.set(X,TY+.15,Z);tm.receiveShadow=true;tm.castShadow=true;tm.userData.tex=T;tm.userData.geo=tg;st.add(tm);R3.tiles[h.id]=top;
     const walker=(kind,sc,r,amp,sp,gz,gait)=>{const o=animalGroup(kind,sc);st.add(o);R3.anim.push({k:'walk',o,head:o.userData.head,cx:X,cz:Z,hf:HH,r,a0:rnd()*6.283,amp,sp,gait:gait||7,bob:.55,gz:gz||.9,ph:rnd()*6,yaw:0});};
@@ -4041,7 +4044,7 @@ function build3D(){
     if(t!=='desert'){
       const tk=new THREE.Group();tk.position.set(X,TY,Z);
       const disc=new THREE.Mesh(new THREE.CylinderGeometry(14.6,15.2,2.6,40),m3('#e5d4a2',{roughness:.5}));disc.position.y=1.3;disc.castShadow=true;disc.receiveShadow=true;
-      const nt=numTex(h.num),fm=new THREE.MeshStandardMaterial({map:nt,color:0xa8a8a8,emissiveMap:nt,emissive:new THREE.Color(.3,.29,.27),roughness:.6,transparent:true,envMapIntensity:.4});
+      const nt=numTex(h.num,h.terrain),fm=new THREE.MeshStandardMaterial({map:nt,color:0xa8a8a8,emissiveMap:nt,emissive:new THREE.Color(.3,.29,.27),roughness:.6,transparent:true,envMapIntensity:.4});
       const face=new THREE.Mesh(new THREE.CircleGeometry(13.8,40),fm);face.rotation.x=-Math.PI/2;face.position.y=2.65;
       tk.add(disc,face);st.add(tk);R3.tokens.push({g:tk,face,disc,id:h.id});
     }
@@ -4898,7 +4901,7 @@ function menuHTML1(){
   return `<div class="panel menu" style="width:660px"><div class="mtitle">COLONOS</div><div class="msub">Construye, comercia y conquista la isla.</div>
   <div class="row" style="margin:0 0 8px">Jugadores: ${ns}</div>${rows}
   <div class="opts">${ck('events','📜 Eventos')}${ck('heroes','🧙 Personajes')}${ck('dragon','🐉 Dragón')}
-  <label class="opt">⭐ Ganar con <select id="op_target"><option value="10" ${o.target===10?'selected':''}>10 puntos</option><option value="7" ${o.target===7?'selected':''}>7 (rápida)</option></select></label><label class="opt">🎮 Modo <select id="op_mode"><option value="">Normal</option><option value="quick" ${o.quick?'selected':''}>⚡ Rápida 30 min</option><option value="teams" ${o.teams?'selected':''}>👥 Equipos 2 contra 2</option></select></label><label class="opt">🗺️ Isla <select id="op_theme">${Object.entries(THEMES).map(([k,t])=>`<option value="${k}" ${(o.theme||'normal')===k?'selected':''}>${t.n}</option>`).join('')}</select></label><label class="opt"><input type="checkbox" id="op_mis" ${o.missions!==false?'checked':''}> 🎯 Misiones</label>
+  <label class="opt">⭐ Ganar con <select id="op_target"><option value="10" ${o.target===10?'selected':''}>10 puntos</option><option value="7" ${o.target===7?'selected':''}>7 (rápida)</option></select></label><label class="opt">🎮 Modo <select id="op_mode"><option value="">Normal</option><option value="quick" ${o.quick?'selected':''}>⚡ Rápida 30 min</option><option value="long" ${o.long?'selected':''}>🏝️ Partida larga (islas por descubrir)</option><option value="teams" ${o.teams?'selected':''}>👥 Equipos 2 contra 2</option></select></label><label class="opt">🗺️ Isla <select id="op_theme">${Object.entries(THEMES).map(([k,t])=>`<option value="${k}" ${(o.theme||'normal')===k?'selected':''}>${t.n}</option>`).join('')}</select></label><label class="opt"><input type="checkbox" id="op_mis" ${o.missions!==false?'checked':''}> 🎯 Misiones</label>
   <label class="opt">⏳ Turno <select id="op_timer">${[0,60,90,120].map(t=>`<option value="${t}" ${o.timer===t?'selected':''}>${t?t+' s':'sin límite'}</option>`).join('')}</select></label>${typeof mapOptHTML==='function'?mapOptHTML():''}</div>
   <div class="row"><button class="btn pri" data-act="start">▶ Empezar</button><button class="btn" data-act="qr">📱 QR para unirse</button><button class="btn" data-act="tut">🎓 Tutorial</button>${STANDALONE?'':'<button class="btn" data-act="padmode">📱 Soy jugador</button>'}${saved?'<button class="btn" data-act="continue">↩ Continuar</button>':''}${G?'<button class="btn" data-act="close">Cancelar</button>':''}</div></div>`;
 }
@@ -4906,7 +4909,7 @@ function readNames(){
   const m=UI.menu;
   for(let i=0;i<m.n;i++){const e=document.getElementById('nm'+i);if(e)m.names[i]=e.value.trim()||('Jugador '+(i+1));const a=document.getElementById('ai'+i);if(a)m.ai[i]=+a.value;}
   ['events','heroes','dragon'].forEach(k=>{const e=document.getElementById('op_'+k);if(e)m.opts[k]=e.checked;});
-  const t=document.getElementById('op_target');if(t)m.opts.target=+t.value;const md=document.getElementById('op_mode');if(md){m.opts.quick=md.value==='quick';m.opts.teams=md.value==='teams';}const th=document.getElementById('op_theme');if(th)m.opts.theme=th.value;const mi=document.getElementById('op_mis');if(mi)m.opts.missions=mi.checked;const tm=document.getElementById('op_timer');if(tm)m.opts.timer=+tm.value;
+  const t=document.getElementById('op_target');if(t)m.opts.target=+t.value;const md=document.getElementById('op_mode');if(md){m.opts.quick=md.value==='quick';m.opts.teams=md.value==='teams';m.opts.long=md.value==='long';}const th=document.getElementById('op_theme');if(th)m.opts.theme=th.value;const mi=document.getElementById('op_mis');if(mi)m.opts.missions=mi.checked;const tm=document.getElementById('op_timer');if(tm)m.opts.timer=+tm.value;
   if(typeof readMapOpts==='function')readMapOpts();
 }
 function setupRules(){
@@ -4929,7 +4932,7 @@ TC.sea=['#2f7fb5','#1b4f75'];TC.fog=['#dfe6ee','#9aa8b8'];
 const MAPN={auto:'Automático',classic:'Clásico',large:'Grande',explore:'Islas por descubrir'};
 function mapOptHTML(){const o=UI.menu.opts;return `<label class="opt">🗺️ Mapa <select id="op_map">${Object.keys(MAPN).map(k=>`<option value="${k}" ${o.map===k?'selected':''}>${MAPN[k]}</option>`).join('')}</select></label>`;}
 function readMapOpts(){const e=document.getElementById('op_map');if(e)UI.menu.opts.map=e.value;}
-function mapTypeFor(){const m=UI.menu.opts.map||'auto';return m==='auto'?(UI.menu.n>4?'large':'classic'):m;}
+function mapTypeFor(){const m=UI.menu.opts.map||'auto';if(UI.menu.opts.long&&m==='auto')return 'explore';return m==='auto'?(UI.menu.n>4?'large':'classic'):m;}
 const isLand=h=>h.terrain!=='sea'&&h.terrain!=='fog';
 const landEdge=e=>e.hexes.some(h=>isLand(G.hexes[h]));
 const waterEdge=e=>e.hexes.length===1&&!isLand(G.hexes[e.hexes[0]])||e.hexes.some(h=>!isLand(G.hexes[h]));
@@ -5275,6 +5278,12 @@ function lampsStep(){if(!G||!R3.sc||!THREE.SpriteMaterial)return;const key=G.ver
     G.verts.forEach(v=>{if(v.owner===null)return;const s=new THREE.Sprite(R3.lampM);const big=v.type==='c';s.scale.set(big?34:24,big?34:24,1);s.position.set(v.x,TY+(big?16:11),v.y);g.add(s);});}
   const n=Math.max(0,Math.min(1,((R3.wN||0)-.25)*1.6));if(R3.lampM)R3.lampM.opacity=n*(.82+.08*Math.sin(performance.now()/260));}
 
+/* ===== colores claros por recurso (se distinguen de un vistazo) ===== */
+const CLR={on:LS.get('colonos-clr',1)!==0,tex:{wood:'grass',sheep:'grass',wheat:'wheat',brick:'clay',ore:'rock',desert:'sand'},
+  col:{wood:'#2f6b2a',sheep:'#8fe05a',wheat:'#ffd23a',brick:'#e0602e',ore:'#9aa3b4',desert:'#e8d39a'},s:{wood:.78,sheep:.72,wheat:.72,brick:.8,ore:.7,desert:.55}};
+function clrMat(t,o){const m=new THREE.MeshStandardMaterial(o);if(!CLR.on||!CLR.col[t])return m;const tc=new THREE.Color(CLR.col[t]).convertSRGBToLinear(),ts=CLR.s[t];
+  m.onBeforeCompile=sh=>{sh.uniforms.tintC={value:tc};sh.uniforms.tintS={value:ts};sh.fragmentShader='uniform vec3 tintC;uniform float tintS;\n'+sh.fragmentShader.replace('#include <map_fragment>','#ifdef USE_MAP\nvec4 texelColor=texture2D(map,vUv);texelColor=mapTexelToLinear(texelColor);float lu=dot(texelColor.rgb,vec3(.299,.587,.114));texelColor.rgb=mix(texelColor.rgb,tintC*(.45+1.6*lu),tintS);diffuseColor*=texelColor;\n#endif');};
+  m.customProgramCacheKey=()=>'clr'+t;return m;}
 /* ===== realismo: texturas PBR por terreno y luz real de un cielo HDR ===== */
 const PTX={ok:false,tex:{},busy:false};
 const PTMAP={sheep:'grass',wood:'forest',wheat:'wheat',brick:'clay',ore:'rock',desert:'sand'};
@@ -5809,7 +5818,7 @@ initRoom();
 log=(f=>m=>{f(m);try{epicHook(m);}catch(e){}})(log);
 steal=(f=>vi=>{const p=cur(),v=G.players[vi];if(G&&G.weather==='fog'){const a=Object.assign({},p.res),b=Object.assign({},v.res);f(vi);Object.assign(p.res,a);Object.assign(v.res,b);log('🌫️ La niebla impide robar');toast('🌫️ La niebla impide robar');return;}const b0=RES.reduce((a,r)=>a+p.res[r],0);f(vi);if(RES.reduce((a,r)=>a+p.res[r],0)>b0){try{rivalNote(p.name,v.name);}catch(e){}if(p.persona)personaSay(G.current);}})(steal);
 checkWin=(f=>()=>{try{misCheck();}catch(e){}if(G&&G.teams&&G.phase!=='over'){const i=G.current,j=(i+2)%4,t=totalVP(i)+totalVP(j);if(t>=Math.round((G.target||10)*1.5)){G.phase='over';G.winner=i;log(`🏆 El equipo de ${cur().name} y ${G.players[j].name} gana con ${t} puntos`);sfx('win');}}else f();if(G&&G.phase==='over')try{histAdd();}catch(e){}})(checkWin);
-setupRules=(f=>()=>{f();const o=G.opts||{};if(o.quick){G.target=8;if(!o.timer)G.opts.timer=90;G.players.forEach(p=>{['wood','brick','sheep','wheat'].forEach(r=>p.res[r]=(p.res[r]||0)+1);});}
+setupRules=(f=>()=>{f();const o=G.opts||{};if(o.long){G.target=G.players.length>4?14:13;}if(o.quick){G.target=8;if(!o.timer)G.opts.timer=90;G.players.forEach(p=>{['wood','brick','sheep','wheat'].forEach(r=>p.res[r]=(p.res[r]||0)+1);});}
   if(o.missions!==false)misAssign();G.teams=o.teams&&G.players.length===4?1:0;
   let k=0;const per=shuffle(PERSONAS.map((x,i)=>i+1));G.players.forEach(p=>{if(p.ai&&/^Bot \d/.test(p.name)){p.persona=per[k++%per.length];p.name=PERSONAS[p.persona-1].n;}});
   try{const th=THEMES[o.theme||'normal'];if(R3.sc)R3.sc.traverse(m=>{if(m.isMesh&&m.geometry&&m.geometry.parameters&&m.geometry.parameters.width===8000)m.material.color.set(th.sea||'#0f3247');});}catch(e){}})(setupRules);
