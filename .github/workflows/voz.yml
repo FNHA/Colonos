@@ -18,7 +18,7 @@ jobs:
       - run: python ci/voz.py "${{ github.event.inputs.modo }}"
       - name: Guardar audio en una rama aparte
         run: |
-          B="voz-$(echo '${{ github.event.inputs.modo }}' | tr ' ' '_' | tr 'A-Z' 'a-z')"
+          B="voz-$(echo '${{ github.event.inputs.modo }}' | cut -d'|' -f1 | tr ' ' '_' | tr 'A-Z' 'a-z')-$(date +%H%M)"
           mkdir -p /tmp/o && cp out/* /tmp/o/
           git config user.name ci && git config user.email ci@users.noreply.github.com
           git checkout --orphan "$B" && git rm -rfq . && cp /tmp/o/* . && git add . && git commit -qm audio && git push -f origin "$B"

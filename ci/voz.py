@@ -13,6 +13,8 @@ if mode=='muestras':
     f='out/'+s.replace(' ','_')+'.wav';tts.tts_to_file(text=txt,speaker=s,language='es',file_path=f)
     subprocess.run(['ffmpeg','-v','error','-y','-i',f,'-b:a','96k',f[:-4]+'.mp3']);os.remove(f);print('ok',s,flush=True)
 else:
+  spk_,_,only=mode.partition('|');only=[x for x in only.split(',') if x]
   for k,t in L.items():
-    f=f'out/{k}.wav';tts.tts_to_file(text=t,speaker=mode,language='es',file_path=f)
+    if only and k not in only:continue
+    f=f'out/{k}.wav';tts.tts_to_file(text=t,speaker=spk_,language='es',file_path=f,temperature=0.55,repetition_penalty=8.0)
     subprocess.run(['ffmpeg','-v','error','-y','-i',f,'-c:a','flac',f[:-4]+'.flac']);os.remove(f);print('ok',k,flush=True)
