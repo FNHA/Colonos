@@ -2477,11 +2477,11 @@ var qrcode = function() {
 }));
 
 </script>
-<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=92810912"><\/script><script src="fx.js?v=92810912"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
-<script type="application/json" id="ptex" data-src="ptex.json?v=92810912"></script>
-<script type="application/json" id="pmod" data-src="pmod.json?v=92810912"></script>
-<script type="application/json" id="smp" data-src="smp.json?v=92810912"></script>
-<script type="application/json" id="nar" data-src="nar.json?v=92810912"></script>
+<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=b697fef8"><\/script><script src="fx.js?v=b697fef8"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
+<script type="application/json" id="ptex" data-src="ptex.json?v=b697fef8"></script>
+<script type="application/json" id="pmod" data-src="pmod.json?v=b697fef8"></script>
+<script type="application/json" id="smp" data-src="smp.json?v=b697fef8"></script>
+<script type="application/json" id="nar" data-src="nar.json?v=b697fef8"></script>
 <script type="application/json" id="narl">{
 "intro1": "Escuchad, colonos. Más allá del mar, una isla aguarda a quienes se atrevan a reclamarla. Que comience la leyenda.",
 "intro2": "Hubo un tiempo en que esta isla no tenía dueño. Hoy, eso va a cambiar.",
@@ -4016,7 +4016,7 @@ function build3D(){
       flyer('eagle',X,Z,36,TY+50,.32,3.2,.28,.35);
     }else if(t==='ore'){
       const mt=mountainGeo(h.id*7+3,{peaks:[[0,-27,52,40],[-30,9,31,30],[30,11,28,28],[-10,-14,23,22],[17,-21,28,26],[-21,-19,20,20],[4,32,15,16]],rot:rnd()*6.283,clr:[16,26],pal:PAL_MT,N:R3.q>=2?64:R3.q?48:36});
-      let mtx={};if(PTX.ok&&PTX.tex.rock_c){const pa=mt.geo.attributes.position;if(!mt.geo.attributes.uv){const uv=new Float32Array(pa.count*2);for(let i=0;i<pa.count;i++){uv[2*i]=pa.getX(i)/34;uv[2*i+1]=(pa.getZ(i)+pa.getY(i)*.35)/34;}mt.geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));}mtx={map:PTX.tex.rock_c,normalMap:PTX.tex.rock_n,normalScale:new THREE.Vector2(2,2),envMap:R3.hdrEnv||null};}
+      let mtx={};if(PTX.ok&&PTX.tex.rock_c){const pa=mt.geo.attributes.position;{const uv=new Float32Array(pa.count*2);for(let i=0;i<pa.count;i++){uv[2*i]=pa.getX(i)/34;uv[2*i+1]=(pa.getZ(i)+pa.getY(i)*.35)/34;}mt.geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));}mtx={map:PTX.tex.rock_c,envMap:R3.hdrEnv||null};}
       const mm=new THREE.Mesh(mt.geo,new THREE.MeshStandardMaterial(Object.assign({vertexColors:true,roughness:.9,metalness:0,envMapIntensity:.7,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2},mtx)));
       mm.position.set(X,TY,Z);mm.castShadow=true;mm.receiveShadow=true;mm.userData.geo=mt.geo;st.add(mm);
       if(R3.cloudT)mt.pk.slice(0,2).forEach((p,i)=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:R3.cloudT,transparent:true,depthWrite:false,opacity:.38}));sp.scale.set(46,20,1);sp.position.set(X+p[0]*.6+(i?6:-6),TY+p[2]*.55,Z+p[1]*.6);st.add(sp);});
@@ -4054,8 +4054,8 @@ function build3D(){
     if(pm.length)pm.forEach((md,j)=>instModel(md,L.pt.filter((t,i)=>i%pm.length===j).map(t=>Object.assign({},t,{s:t.s*21/md.h}))).forEach(m=>st.add(m)));
     if(om.length)om.forEach((md,j)=>instModel(md,L.okt.filter((t,i)=>i%om.length===j).map(t=>Object.assign({},t,{s:t.s*15/md.h}))).forEach(m=>st.add(m)));
     if(rm.length)rm.forEach((md,j)=>instModel(md,L.rk.filter((t,i)=>i%rm.length===j).map(t=>Object.assign({},t,{y:t.y-t.s*.3,s:t.s*2.6/md.w}))).forEach(m=>st.add(m)));}
-  const TXL=PTX.ok&&PTX.tex.leaf_c,FOL=TXL?(R3.folM||(R3.folM=new THREE.MeshStandardMaterial({color:new THREE.Color(1.9,1.9,1.9),map:PTX.tex.leaf_c,normalMap:PTX.tex.leaf_n,normalScale:new THREE.Vector2(1.6,1.6),roughness:.88,metalness:0,envMap:R3.hdrEnv||null,envMapIntensity:.45}))):null,
-    BRK=TXL&&PTX.tex.bark_c?(R3.brkM||(R3.brkM=new THREE.MeshStandardMaterial({map:PTX.tex.bark_c,normalMap:PTX.tex.bark_n,normalScale:new THREE.Vector2(1.5,1.5),roughness:.95,metalness:0}))):null;
+  const TXL=PTX.ok&&PTX.tex.leaf_c,FOL=TXL?(R3.folM||(R3.folM=new THREE.MeshStandardMaterial({color:new THREE.Color(1.9,1.9,1.9),map:PTX.tex.leaf_c,roughness:.88,metalness:0,envMap:R3.hdrEnv||null,envMapIntensity:.45}))):null,
+    BRK=TXL&&PTX.tex.bark_c?(R3.brkM||(R3.brkM=new THREE.MeshStandardMaterial({map:PTX.tex.bark_c,roughness:.95,metalness:0}))):null;
   [RM&&MOD.m.fir?null:inst(g.trunk,BRK||m3('#5a3a1f'),L.trunk),RM&&MOD.m.fir?null:inst(g.cA,FOL||W,L.tA,L.tcol),RM&&MOD.m.fir?null:inst(g.cB,FOL||W,L.tB,L.tcol),RM&&MOD.m.fir?null:inst(g.cC,FOL||W,L.tC,L.tcol),
    RM&&MOD.m.oak?null:inst(g.cyl,BRK||m3('#5b4128'),L.otr),RM&&MOD.m.oak?null:inst(g.oak,FOL||m3('#ffffff',{flatShading:true,roughness:.85}),L.oak,L.ocol),
    inst(g.cone,W,L.grass,L.gcol),inst(g.sph,m3('#ffffff',{roughness:.6}),L.flow,L.fcol),
