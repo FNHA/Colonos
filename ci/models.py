@@ -2,7 +2,7 @@ import json,urllib.request,os
 UA={'User-Agent':'colonos-ci (personal game)'}
 def get(u):return json.load(urllib.request.urlopen(urllib.request.Request(u,headers=UA)))
 def dl(u,f):os.makedirs(os.path.dirname(f),exist_ok=True);open(f,'wb').write(urllib.request.urlopen(urllib.request.Request(u,headers=UA)).read())
-M=['pine_tree_01','fir_tree_01','island_tree_02','tree_small_02','shrub_02','shrub_04','rock_moss_set_01','namaqualand_boulder_02','boulder_01','mountainside','grass_medium_01','pine_sapling_medium']
+M=['fir_tree_01','island_tree_02','tree_small_02','shrub_02','rock_moss_set_01','namaqualand_boulder_02','boulder_01','grass_medium_01']
 for m in M:
   try:
     F=get('https://api.polyhaven.com/files/'+m);g=F['gltf']['1k']['gltf'];dl(g['url'],f'out/{m}/{m}.gltf')
