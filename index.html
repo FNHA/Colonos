@@ -2481,11 +2481,11 @@ var qrcode = function() {
 }));
 
 </script>
-<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=42f617f7"><\/script><script src="fx.js?v=42f617f7"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
-<script type="application/json" id="ptex" data-src="ptex.json?v=42f617f7"></script>
-<script type="application/json" id="pmod" data-src="pmod.json?v=42f617f7"></script>
-<script type="application/json" id="smp" data-src="smp.json?v=42f617f7"></script>
-<script type="application/json" id="nar" data-src="nar.json?v=42f617f7"></script>
+<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=72e4882e"><\/script><script src="fx.js?v=72e4882e"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
+<script type="application/json" id="ptex" data-src="ptex.json?v=72e4882e"></script>
+<script type="application/json" id="pmod" data-src="pmod.json?v=72e4882e"></script>
+<script type="application/json" id="smp" data-src="smp.json?v=72e4882e"></script>
+<script type="application/json" id="nar" data-src="nar.json?v=72e4882e"></script>
 <script type="application/json" id="narl">{
 "intro1": "Escuchad, colonos. Más allá del mar, una isla aguarda a quienes se atrevan a reclamarla. Que comience la leyenda.",
 "intro2": "Hubo un tiempo en que esta isla no tenía dueño. Hoy, eso va a cambiar.",
@@ -3635,8 +3635,8 @@ function birdGroup(kind){
     const wing=[PT(GEO.box,0,0,cf.sp/4,2.8*k+.8,.2,cf.sp/2,cf.w),PT(GEO.box,-.7*k,0,cf.sp*.42,1.6*k+.5,.22,cf.sp*.16,cf.t)];
     a=BG[kind]={b:mergeParts(B),w:mergeParts(wing)};
   }
-  const g=new THREE.Group(),b=new THREE.Mesh(a.b,aMat());b.castShadow=true;g.add(b);
-  const wr=new THREE.Mesh(a.w,wMat()),wl=new THREE.Mesh(a.w,wMat());wl.scale.z=-1;wr.position.z=.6;wl.position.z=-.6;wr.castShadow=wl.castShadow=true;g.add(wr,wl);
+  const g=new THREE.Group(),b=new THREE.Mesh(a.b,aMat());b.castShadow=R3.q>=2;g.add(b);
+  const wr=new THREE.Mesh(a.w,wMat()),wl=new THREE.Mesh(a.w,wMat());wl.scale.z=-1;wr.position.z=.6;wl.position.z=-.6;wr.castShadow=wl.castShadow=R3.q>=2;g.add(wr,wl);
   g.rotation.order='YXZ';g.userData.wr=wr;g.userData.wl=wl;return g;
 }
 function dragonGroup(){
@@ -3970,35 +3970,34 @@ function pick3D(e){
 }
 
 /* Une los objetos fijos del tablero en pocas mallas para que vaya fluido en gráficas integradas */
-function mergeStatic(st){
+function mergeStatic(st,skip0){
   if(window.__noMerge)return 0;st.updateMatrixWorld(true);
-  const skip=new Set();(R3.anim||[]).forEach(a=>a.o&&skip.add(a.o));(R3.tokens||[]).forEach(k=>skip.add(k.g));
+  const skip=skip0||new Set();if(!skip0){(R3.anim||[]).forEach(a=>a.o&&skip.add(a.o));(R3.tokens||[]).forEach(k=>skip.add(k.g));}
   const inv=new THREE.Matrix4().copy(st.matrixWorld).invert(),M=new THREE.Matrix4(),NM=new THREE.Matrix3();
   const bins=new Map(),victims=[];
   const walk=o=>{if(skip.has(o))return;
     if(o.isMesh&&!o.isInstancedMesh&&!o.isSkinnedMesh&&o.visible&&!Array.isArray(o.material)&&o.geometry&&o.geometry.attributes.position&&o.geometry.attributes.normal&&!(o.userData&&(o.userData.act!=null||o.userData.keep))){
       const m=o.material;if(m.isMeshStandardMaterial&&!m.transparent&&!m.onBeforeCompile.toString().includes('tint')&&!o.morphTargetInfluences){
-        const simple=!m.map&&!m.vertexColors&&!m.emissiveMap&&!m.normalMap&&!m.alphaMap;
+        const simple=!m.map&&!m.vertexColors&&!m.emissiveMap&&!m.normalMap&&!m.alphaMap&&m!==R3.winMat&&!(m.userData&&m.userData.live);
         const key=simple?['S',m.roughness,m.metalness,m.flatShading,m.emissive.getHex(),m.emissiveIntensity,m.side,m.envMapIntensity,m.polygonOffset,o.castShadow,o.receiveShadow].join('|'):['U',m.uuid,o.castShadow,o.receiveShadow].join('|');
         let b=bins.get(key);if(!b){b={simple,mat:m,list:[],cast:o.castShadow,rec:o.receiveShadow};bins.set(key,b);}b.list.push(o);}}
     o.children.forEach(walk);};
   st.children.forEach(walk);
   let removed=0;
   bins.forEach(b=>{if(b.list.length<2)return;
-    const needUV=!b.simple&&b.list.every(o=>o.geometry.attributes.uv);const P=[],N=[],C=[],U=[];
+    const needUV=!b.simple&&!!b.mat.map&&b.list.every(o=>o.geometry.attributes.uv);if(!b.simple&&b.mat.map&&!needUV)return;const P=[],N=[],C=[],U=[];
     b.list.forEach(o=>{let g=o.geometry;g=g.index?g.toNonIndexed():g;M.multiplyMatrices(inv,o.matrixWorld);NM.getNormalMatrix(M);
       const pa=g.attributes.position,na=g.attributes.normal,ua=g.attributes.uv,c=o.material.color,v=new THREE.Vector3();
       for(let i=0;i<pa.count;i++){v.fromBufferAttribute(pa,i).applyMatrix4(M);P.push(v.x,v.y,v.z);v.fromBufferAttribute(na,i).applyMatrix3(NM).normalize();N.push(v.x,v.y,v.z);if(b.simple)C.push(c.r,c.g,c.b);if(needUV)U.push(ua.getX(i),ua.getY(i));}
       if(g!==o.geometry)g.dispose();victims.push(o);});
     const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(P,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));
     if(b.simple)geo.setAttribute('color',new THREE.Float32BufferAttribute(C,3));if(needUV)geo.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));
-    if(!needUV&&!b.simple)return;
     let mat=b.mat;if(b.simple){const m=b.mat;mat=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:m.roughness,metalness:m.metalness,flatShading:m.flatShading,emissive:m.emissive.clone(),emissiveIntensity:m.emissiveIntensity,side:m.side,envMapIntensity:m.envMapIntensity,envMap:m.envMap,polygonOffset:m.polygonOffset,polygonOffsetFactor:m.polygonOffsetFactor,polygonOffsetUnits:m.polygonOffsetUnits});}
-    const mm=new THREE.Mesh(geo,mat);mm.castShadow=b.cast;mm.receiveShadow=b.rec;mm.userData.geo=geo;if(b.simple)mm.userData.mat=mat;st.add(mm);removed+=b.list.length-1;
+    const mm=new THREE.Mesh(geo,mat);mm.castShadow=b.cast;mm.receiveShadow=b.rec;mm.userData.geo=geo;mm.userData.mOut=1;if(b.simple)mm.userData.mat=mat;st.add(mm);removed+=b.list.length-1;
     b.list.forEach(o=>{o.visible=false;o.userData.merged=1;});});
   // quita del árbol lo que ya está unido y los grupos que se han quedado vacíos
   const prune=o=>{for(let i=o.children.length-1;i>=0;i--){const c=o.children[i];if(skip.has(c))continue;prune(c);if(c.userData&&c.userData.merged){o.remove(c);}else if(c.isGroup&&!c.children.length){o.remove(c);}}};
-  prune(st);R3.merged=removed;return removed;
+  prune(st);if(!skip0)R3.merged=removed;return removed;
 }
 function build3D(){
   const st=R3.stat,Q=QL[R3.q];
@@ -4157,12 +4156,14 @@ function hitObj(geo,act,id,x,y,z){const m=new THREE.Mesh(geo,R3.mHit);m.layers.s
 function sync3D(){
   const sig=G.hexes.map(h=>h.terrain+h.num).join('')+G.ports.map(p=>p.type).join('');
   if(R3.sig!==sig){R3.sig=sig;build3D();}
-  const dyn=R3.dyn;for(let i=dyn.children.length-1;i>=0;i--)dyn.remove(dyn.children[i]);
+  const dyn=R3.dyn;for(let i=dyn.children.length-1;i>=0;i--){const c=dyn.children[i];dyn.remove(c);c.traverse(o=>{if(o.userData&&o.userData.mOut){o.geometry.dispose();if(o.userData.mat)o.userData.mat.dispose();}});}
   R3.hits=[];R3.pulse=[];R3.smk=[];const now=performance.now(),g=geos();
   R3.tokens.forEach(k=>{const bl=G.robber===k.id;k.face.material.opacity=bl?.4:1;});
   const popIf=(o,cond)=>{if(cond){o.scale.setScalar(.01);R3.pops.push({o,t:now});}};
-  G.edges.forEach(e=>{if(e.owner!==null){const m=roadMesh(e);popIf(m,UI.pop&&UI.pop.k==='e'&&UI.pop.id===e.id);dyn.add(m);}});
-  G.verts.forEach(v=>{if(v.owner!==null){const m=buildMesh(v);popIf(m,UI.pop&&UI.pop.k==='v'&&UI.pop.id===v.id);dyn.add(m);if(v.type==='c')addSmoke(dyn,v.x-9,TY+19,v.y-3);else addSmoke(dyn,v.x+3.6,TY+15.5,v.y-2);}});
+  const pcs=new THREE.Group(),pskip=new Set();dyn.add(pcs);
+  G.edges.forEach(e=>{if(e.owner!==null){const m=roadMesh(e);popIf(m,UI.pop&&UI.pop.k==='e'&&UI.pop.id===e.id);if(m.scale.x<.5)pskip.add(m);pcs.add(m);}});
+  G.verts.forEach(v=>{if(v.owner!==null){const m=buildMesh(v);popIf(m,UI.pop&&UI.pop.k==='v'&&UI.pop.id===v.id);if(m.scale.x<.5)pskip.add(m);pcs.add(m);if(v.type==='c')addSmoke(dyn,v.x-9,TY+19,v.y-3);else addSmoke(dyn,v.x+3.6,TY+15.5,v.y-2);}});
+  try{mergeStatic(pcs,pskip);}catch(e){console.warn('merge2',e);}
   const ls=lifeSig();if(R3.lifeS!==ls){R3.lifeS=ls;buildLife();}
   const rh=G.hexes[G.robber],rb=robberMesh();rb.position.set(rh.x+18,TY+(R3.hh&&R3.hh[rh.id]?R3.hh[rh.id](18,9):0),rh.y+9);popIf(rb,UI.pop&&UI.pop.k==='r');dyn.add(rb);
   let hv=[],he=[],hh=[];const ph=G.phase,pi=G.current;
