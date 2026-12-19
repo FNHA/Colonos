@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8F%9D%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Colonos de la Isla</title>
@@ -2481,11 +2482,11 @@ var qrcode = function() {
 }));
 
 </script>
-<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=d8b7131e"><\/script><script src="fx.js?v=d8b7131e"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
-<script type="application/json" id="ptex" data-src="ptex.json?v=d8b7131e"></script>
-<script type="application/json" id="pmod" data-src="pmod.json?v=d8b7131e"></script>
-<script type="application/json" id="smp" data-src="smp.json?v=d8b7131e"></script>
-<script type="application/json" id="nar" data-src="nar.json?v=d8b7131e"></script>
+<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=2e7d1318"><\/script><script src="fx.js?v=2e7d1318"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
+<script type="application/json" id="ptex" data-src="ptex.json?v=2e7d1318"></script>
+<script type="application/json" id="pmod" data-src="pmod.json?v=2e7d1318"></script>
+<script type="application/json" id="smp" data-src="smp.json?v=2e7d1318"></script>
+<script type="application/json" id="nar" data-src="nar.json?v=2e7d1318"></script>
 <script type="application/json" id="narl">{
 "intro1": "Escuchad, colonos. Más allá del mar, una isla aguarda a quienes se atrevan a reclamarla. Que comience la leyenda.",
 "intro2": "Hubo un tiempo en que esta isla no tenía dueño. Hoy, eso va a cambiar.",
@@ -5367,11 +5368,12 @@ const PTTINT={grass:'#ffffff',forest:'#ffffff',wheat:'#dedede',clay:'#ffffff',ro
 function ptexInit(){if(PTX.busy||PTX.ok||typeof THREE==='undefined'||!R3.ren||!THREE.TextureLoader)return;const tx=assetGet('ptex',ptexInit);if(!tx)return;PTX.busy=true;let D;try{D=JSON.parse(tx);}catch(e){return;}
   if(D.sky)new THREE.TextureLoader().load(D.sky,t=>{try{t.encoding=THREE.sRGBEncoding;t.wrapS=THREE.RepeatWrapping;t.repeat.x=-1;R3.photoSky=new THREE.MeshBasicMaterial({map:t,side:THREE.BackSide,depthWrite:false,fog:false});
     const e=t.clone();e.repeat.x=1;e.mapping=THREE.EquirectangularReflectionMapping;e.needsUpdate=true;const pm=new THREE.PMREMGenerator(R3.ren);R3.hdrEnv=pm.fromEquirectangular(e).texture;pm.dispose();R3.sig=null;try{if(G&&R3.on)renderBoard();}catch(x){}}catch(x){}});
-  const ld=new THREE.TextureLoader(),names=Object.keys(D).filter(k=>k!=='hdr'&&k!=='sky');let left=names.length;let an=8;try{an=Math.min(8,R3.ren.capabilities.getMaxAnisotropy());}catch(e){}
-  names.forEach(k=>ld.load(D[k],t=>{t.wrapS=t.wrapT=/^wheat/.test(k)?THREE.MirroredRepeatWrapping:THREE.RepeatWrapping;t.repeat.set(/^(leaf|bark)/.test(k)?3:1.6,/^(leaf|bark)/.test(k)?3:1.6);t.anisotropy=an;if(/_c$/.test(k))t.encoding=THREE.sRGBEncoding;PTX.tex[k]=t;if(--left===0){PTX.ok=true;R3.sig=null;try{if(G&&R3.on)renderBoard();}catch(e){}}},undefined,()=>{left--;}));
+  const ld=new THREE.TextureLoader(),names=Object.keys(D).filter(k=>k!=='hdr'&&k!=='sky'&&!/^(rock|leaf|bark)_n$/.test(k));let left=names.length;let an=4;try{an=Math.min([2,4,8][R3.q]||4,R3.ren.capabilities.getMaxAnisotropy());}catch(e){}
+  names.forEach(k=>ld.load(D[k],t=>{t.wrapS=t.wrapT=/^wheat/.test(k)?THREE.MirroredRepeatWrapping:THREE.RepeatWrapping;t.repeat.set(/^(leaf|bark)/.test(k)?3:1.6,/^(leaf|bark)/.test(k)?3:1.6);t.anisotropy=an;if(/_c$/.test(k))t.encoding=THREE.sRGBEncoding;PTX.tex[k]=t;if(--left===0){PTX.ok=true;R3.sig=null;try{if(G&&R3.on)renderBoard();}catch(e){}}},undefined,()=>{if(--left===0&&Object.keys(PTX.tex).length){PTX.ok=true;R3.sig=null;try{if(G&&R3.on)renderBoard();}catch(e){}}}));
   if(D.hdr&&!D.sky&&THREE.EXRLoader){try{new THREE.EXRLoader().load(D.hdr,t=>{try{const pm=new THREE.PMREMGenerator(R3.ren);R3.hdrEnv=pm.fromEquirectangular(t).texture;t.dispose();pm.dispose();R3.sig=null;try{if(G&&R3.on)renderBoard();}catch(e){}}catch(e){}});}catch(e){}}}
 /* ===== modelos 3D escaneados (árboles, rocas) ===== */
 const MOD={ok:false,busy:false,m:{}};
+function binOf(v){if(typeof v==='string'&&/^a\//.test(v))return fetch(v).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();});try{return Promise.resolve(b64buf(v));}catch(e){return Promise.reject(e);}}
 function b64buf(d){const b=atob(d.slice(d.indexOf(',')+1)),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer;}
 function prepModel(root){root.updateMatrixWorld(true);const box=new THREE.Box3().setFromObject(root),parts=[];
   root.traverse(o=>{if(!o.isMesh)return;const g=o.geometry.clone();g.applyMatrix4(o.matrixWorld);g.translate(-(box.min.x+box.max.x)/2,-box.min.y,-(box.min.z+box.max.z)/2);
@@ -5381,7 +5383,7 @@ function prepModel(root){root.updateMatrixWorld(true);const box=new THREE.Box3()
 function instModel(md,list){if(!list.length)return [];return md.parts.map(p=>{const im=new THREE.InstancedMesh(p.g,p.m,list.length);list.forEach((t,i)=>im.setMatrixAt(i,MX(t.x,t.y,t.z,t.s,t.s,t.s,t.ry||0)));im.instanceMatrix.needsUpdate=true;im.castShadow=!p.leaf;im.receiveShadow=true;im.frustumCulled=false;return im;});}
 function modInit(){if(MOD.busy||MOD.ok||typeof THREE==='undefined'||!THREE.GLTFLoader||!R3.ren)return;const tx=assetGet('pmod',modInit);if(!tx)return;MOD.busy=true;let D;try{D=JSON.parse(tx);}catch(e){return;}
   const ld=new THREE.GLTFLoader(),ks=Object.keys(D);let left=ks.length;const done=()=>{if(--left===0){MOD.ok=Object.keys(MOD.m).length>0;R3.sig=null;try{if(G&&R3.on)renderBoard();}catch(e){}}};
-  ks.forEach(k=>{try{ld.parse(b64buf(D[k]),'',g=>{try{MOD.m[k]=prepModel(g.scene);}catch(e){}done();},()=>done());}catch(e){done();}});}
+  ks.forEach(k=>{binOf(D[k]).then(ab=>{try{ld.parse(ab,'',g=>{try{MOD.m[k]=prepModel(g.scene);}catch(e){}done();},()=>done());}catch(e){done();}}).catch(()=>done());});}
 /* recursos pesados: en la web se descargan aparte y solo en la tele */
 const ASSET={};
 function assetGet(id,cb){const el=document.getElementById(id);if(!el)return null;if(el.textContent.length>2)return el.textContent;const src=el.dataset&&el.dataset.src;if(!src)return null;
@@ -5393,8 +5395,8 @@ function loadSamples(){
   const tx=assetGet('smp',()=>{SMP.loading=false;loadSamples();});if(!tx){SMP.loading=false;return;}
   let raw;try{raw=JSON.parse(tx);}catch(e){return;}
   const jobs=[];
-  Object.keys(raw).forEach(k=>{SMP.buf[k]=[];Object.keys(raw[k]).forEach(n=>{jobs.push(new Promise(res=>{try{const bin=atob(raw[k][n]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
-    SND.ctx.decodeAudioData(u.buffer,b=>{SMP.buf[k].push({m:midiOf(n),b});res();},()=>res());}catch(e){res();}}));});});
+  Object.keys(raw).forEach(k=>{SMP.buf[k]=[];Object.keys(raw[k]).forEach(n=>{jobs.push(new Promise(res=>{binOf(raw[k][n]).then(ab=>{
+    SND.ctx.decodeAudioData(ab,b=>{SMP.buf[k].push({m:midiOf(n),b});res();},()=>res());}).catch(()=>res());}));});});
   Promise.all(jobs).then(()=>{SMP.ok=['bass','cello','harp','violin','horn'].every(k=>SMP.buf[k]&&SMP.buf[k].length);if(SMP.ok)audioPrefs();});
 }
 function smp(k,midi,t,vel,dur,att){
@@ -5558,7 +5560,7 @@ function narRaw(){if(NAR.raw)return NAR.raw;const tx=assetGet('nar');if(!tx)retu
 const normT=s=>cleanSay(s).toLowerCase().replace(/[¡!¿?.,:;«»"]/g,'').replace(/\s+/g,' ').trim();
 function narRev(){if(NAR.rev)return NAR.rev;NAR.rev={};try{const L=JSON.parse(document.getElementById('narl').textContent);Object.keys(L).forEach(k=>{NAR.rev[normT(L[k])]=k;});}catch(e){}return NAR.rev;}
 function narBuf(k){return new Promise(res=>{if(NAR.buf[k])return res(NAR.buf[k]);const r=narRaw()[k];if(!r||!SND.ctx)return res(null);
-  try{const bin=atob(r),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);SND.ctx.decodeAudioData(u.buffer,b=>{NAR.buf[k]=b;res(b);},()=>res(null));}catch(e){res(null);}});}
+  binOf(r).then(ab=>{SND.ctx.decodeAudioData(ab,b=>{NAR.buf[k]=b;res(b);},()=>res(null));}).catch(()=>res(null));});}
 function narPlay(keys,force){
   if(!UI.snd||!UI.voz||window.__fast||!keys||!keys.length)return false;
   const raw=narRaw();if(!keys.every(k=>raw[k]))return false;if(!audio())return false;
