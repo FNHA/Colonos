@@ -160,7 +160,8 @@ body.padmode #wrap,body.padmode #rot{display:none!important}
 <style id="tvfullcss">.tvfull #left,.tvfull #right,.tvfull #foot{display:none!important}.tvfull #boardwrap{left:8px!important;top:52px!important;width:1008px!important;height:518px!important}
 #sbar{position:absolute;left:16px;right:16px;top:528px;height:36px;display:none;gap:8px;justify-content:center;align-items:center;z-index:30;pointer-events:none}
 #sbar .tvs{position:static;display:flex;align-items:center;gap:6px;background:rgba(8,14,28,.8);border:2px solid rgba(255,255,255,.14);border-radius:12px;padding:4px 10px;font:700 15px system-ui,sans-serif;color:#fff;white-space:nowrap}
-#sbar .tvs.on{border-color:var(--pc);box-shadow:0 0 16px var(--pc)}#sbar .tvs span{opacity:.9}#sbar em{font-style:normal;color:#ffd36e;font-size:13px}</style><style id="ideascss">#sayb{position:fixed;left:50%;bottom:13%;transform:translate(-50%,16px);z-index:79;opacity:0;pointer-events:none;transition:opacity .3s,transform .35s;font:700 22px system-ui,sans-serif;color:#fff;background:rgba(8,12,24,.85);padding:10px 20px;border-radius:999px;border:2px solid var(--pc,#ffd36e);box-shadow:0 0 18px var(--pc,#ffd36e);max-width:80vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#sayb.show{opacity:1;transform:translate(-50%,0)}#sayb .dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--pc)}
+#sbar .tvs.on{border-color:var(--pc);box-shadow:0 0 16px var(--pc)}#sbar .tvs span{opacity:.9}#sbar em{font-style:normal;color:#ffd36e;font-size:13px}</style><style id="ideascss">.proll{margin:8px auto 0;max-width:94%;text-align:center;font:600 15px/1.35 system-ui,sans-serif;color:#dfe8ff;background:rgba(255,255,255,.06);border-radius:12px;padding:7px 10px}
+#sayb{position:fixed;left:50%;bottom:13%;transform:translate(-50%,16px);z-index:79;opacity:0;pointer-events:none;transition:opacity .3s,transform .35s;font:700 22px system-ui,sans-serif;color:#fff;background:rgba(8,12,24,.85);padding:10px 20px;border-radius:999px;border:2px solid var(--pc,#ffd36e);box-shadow:0 0 18px var(--pc,#ffd36e);max-width:80vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#sayb.show{opacity:1;transform:translate(-50%,0)}#sayb .dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--pc)}
 .evbar{height:5px;border-radius:3px;background:linear-gradient(90deg,#ffd36e,#ff9a3c);margin:10px auto 4px;width:70%;transform-origin:left;animation:evb var(--d,6.5s) linear forwards}@keyframes evb{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 .pc .nm.ln{font-size:.8em;white-space:normal;line-height:1.05;overflow:visible;text-overflow:clip}
 #epicb{position:fixed;left:50%;top:18%;transform:translate(-50%,-20px) scale(.9);z-index:80;text-align:center;opacity:0;pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,1.4,.4,1)}
@@ -2480,11 +2481,11 @@ var qrcode = function() {
 }));
 
 </script>
-<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=4fd1340e"><\/script><script src="fx.js?v=4fd1340e"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
-<script type="application/json" id="ptex" data-src="ptex.json?v=4fd1340e"></script>
-<script type="application/json" id="pmod" data-src="pmod.json?v=4fd1340e"></script>
-<script type="application/json" id="smp" data-src="smp.json?v=4fd1340e"></script>
-<script type="application/json" id="nar" data-src="nar.json?v=4fd1340e"></script>
+<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=3415c3ec"><\/script><script src="fx.js?v=3415c3ec"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
+<script type="application/json" id="ptex" data-src="ptex.json?v=3415c3ec"></script>
+<script type="application/json" id="pmod" data-src="pmod.json?v=3415c3ec"></script>
+<script type="application/json" id="smp" data-src="smp.json?v=3415c3ec"></script>
+<script type="application/json" id="nar" data-src="nar.json?v=3415c3ec"></script>
 <script type="application/json" id="narl">{
 "intro1": "Escuchad, colonos. Más allá del mar, una isla aguarda a quienes se atrevan a reclamarla. Que comience la leyenda.",
 "intro2": "Hubo un tiempo en que esta isla no tenía dueño. Hoy, eso va a cambiar.",
@@ -4220,7 +4221,7 @@ function snapshot(){
   const dq=G.phase==='discard'?G.discardQueue[0]:-1;
   return {v:1,board:boardSnap(),vo:G.verts.map(v=>v.owner===null?'.':v.owner+(v.type==='c'?'c':'s')),eo:G.edges.map(e=>e.owner===null?'.':String(e.owner)),rb:G.robber,ctl:ctlSnap(),names:G.players.map(p=>p.name),colors:G.players.map(p=>p.color),cur:G.current,phase:G.phase,dq,
     need:dq>=0?Math.floor(cardCount(G.players[dq])/2):0,
-    pub:G.players.map((p,i)=>pubVP(i)),round:G.round||0,teams:G.teams||0,mis:G.players.map(p=>p.mis&&MIS[p.mis.k]?{t:MIS[p.mis.k].t,d:p.mis.done}:null),
+    pub:G.players.map((p,i)=>pubVP(i)),round:G.round||0,rl:(()=>{const o=[];for(let i=G.log.length-1;i>=0&&o.length<2&&i>G.log.length-14;i--){const l=G.log[i];if(typeof l==='string'&&l.startsWith('🎲'))o.unshift(l.replace(/^🎲\s*/,''));}return o;})(),teams:G.teams||0,mis:G.players.map(p=>p.mis&&MIS[p.mis.k]?{t:MIS[p.mis.k].t,d:p.mis.done}:null),
     offers:(UI.offers||[]).map(o=>({id:o.id,from:o.from,to:o.to,give:RES.map(r=>o.g[r]),get:RES.map(r=>o.t[r])})),
     hands:G.players.map(p=>{const d=[0,0,0,0];p.dev.forEach(t=>{const k=DEVK.indexOf(t);if(k>=0)d[k]++;});return {r:RES.map(k=>p.res[k]),d,n:p.newDev.length,vp:p.vpCards};})};
 }
@@ -4286,7 +4287,7 @@ function padRender(){
     const hd=S.hands[PAD.seat],col=S.colors[PAD.seat],mine=S.cur===PAD.seat,total=S.pub[PAD.seat]+hd.vp;
     const ph={setup:'Preparación',roll:'Tira los dados',main:'Construye y comercia',discard:'Se descartan cartas',robber:'Se mueve el ladrón',steal:'Se roba una carta',roadbuilding:'Carreteras gratis',over:'Fin de la partida'}[S.phase]||'';
     h=`<div class="pbox" style="margin:4px auto 0"><div style="font-size:24px;font-weight:800"><i class="dot" style="--pc:${col}"></i> ${esc(S.names[PAD.seat])} <span style="color:#ffd86b">⭐${total}</span></div></div>
-    <div class="pturn ${mine?'mine':''}">${mine?'¡Es tu turno!':'Turno de '+esc(S.names[S.cur])}<br><small style="font-weight:400">${ph}</small></div>`;
+    <div class="pturn ${mine?'mine':''}">${mine?'¡Es tu turno!':'Turno de '+esc(S.names[S.cur])}<br><small style="font-weight:400">${ph}</small></div>${S.rl&&S.rl.length&&S.phase!=='setup'?`<div class="proll">🎲 ${S.rl.map(esc).join('<br>')}</div>`:''}`;
     if(!mine||!S.ctl||S.ctl.ph!=='main'){MINI.mode=null;MINI.g=null;MINI.t=null;}
     h+=mine?padCtlHTML(S):'';
     const showDisc=S.dq===PAD.seat;
@@ -4301,10 +4302,10 @@ function padRender(){
     h+=`<div class="pdev">${chips||'<span class="chip">Sin cartas de desarrollo</span>'}</div><div class="row"><button class="btn" data-act="pchg">Cambiar de jugador</button></div><p style="text-align:center;font-size:13px;color:#9fb3d6"></p>`;
   }
   if(PAD.seat===-2&&S){h=`<div class="pbox"><h2>👀 Modo espectador</h2>${S.names.map((n,i)=>`<div class="srow" style="font-size:20px;margin:6px 0"><i class="dot" style="--pc:${S.colors[i]}"></i> ${esc(n)} · ⭐ ${(S.pub||[])[i]||0}${S.cur===i?' ◀ juega':''}</div>`).join('')}</div>`+padReactHTML();}
-  else if(S&&PAD.seat>=0&&STANDALONE){let x='';if((S.round||0)<=2&&PAD.bet==null&&S.phase!=='over')x+=`<div class="pbox"><b>🎯 Apuesta secreta</b><p style="margin:4px 0 8px">¿Quién crees que ganará? Se revela al final.</p>${S.names.map((n,i)=>`<button class="btn" style="margin:3px;border-color:${S.colors[i]}" data-act="pbet" data-i="${i}">${esc(n)}</button>`).join('')}</div>`;
+  else if(S&&PAD.seat>=0&&STANDALONE){let x='';if((S.round||0)<=2&&PAD.bet==null&&S.phase!=='over')x+=`<div class="pbox"><b>🎯 Apuesta secreta</b><p style="margin:4px 0 8px">¿Quién crees que ganará? Se revela al final.</p>${S.names.map((n,i)=>`<button class="btn" style="margin:3px;border-color:${S.colors[i]}" data-act="pbet" data-i="${i}">${esc(n)}</button>`).join('')}<br><button class="btn" style="margin-top:6px;opacity:.75" data-act="pbet" data-i="-1">Ahora no</button></div>`;
     const ms=(S.mis||[])[PAD.seat];if(ms)h+=`<div class="pbox" style="padding:10px"><b>🎯 Tu misión secreta:</b> ${ms.t} ${ms.d?'✅ <b>¡Cumplida! +1</b>':''}</div>`;
     if(S.teams)h+=`<div class="pbox" style="padding:10px">👥 Tu compañero: <b style="color:${S.colors[(PAD.seat+2)%4]}">${esc(S.names[(PAD.seat+2)%4])}</b>${S.ctl&&S.phase==='main'?`<div class="pbk" style="margin-top:6px">${RES.map(r=>`<button class="btn" data-act="pgift" data-r="${r}">🎁${RI[r].e}</button>`).join('')}</div>`:''}</div>`;
-    h=x+h+`<div class="pbox" style="padding:10px"><b>💬 Pullas</b><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px">${TAUNTS.map((t,i)=>`<button class="btn" data-act="ptaunt" data-i="${i}">${t}</button>`).join('')}</div></div>`;}
+    h=h+x+`<div class="pbox" style="padding:10px"><b>💬 Pullas</b><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px">${TAUNTS.map((t,i)=>`<button class="btn" data-act="ptaunt" data-i="${i}">${t}</button>`).join('')}</div></div>`;}
   if(PAD.guide!=null){const G2=GUIDE[PAD.guide];h=`<div class="pbox"><p style="opacity:.7;margin:0">Cómo se juega · ${PAD.guide+1}/${GUIDE.length}</p><div style="font-size:54px;margin:8px 0">${G2[0]}</div><h2 style="margin:4px 0 8px">${G2[1]}</h2><p style="font-size:18px;line-height:1.45">${G2[2]}</p><div class="row" style="gap:8px;justify-content:center;margin-top:12px">${PAD.guide>0?'<button class="btn big" data-act="gprev">←</button>':''}${PAD.guide<GUIDE.length-1?'<button class="btn pri big" data-act="gnext">Siguiente →</button>':'<button class="btn pri big" data-act="gclose">¡Entendido!</button>'}</div><button class="btn" style="margin-top:10px" data-act="gclose">Cerrar</button></div>`;}
   else if(STANDALONE&&!(S&&S.ctl))h+=`<div style="text-align:center;margin:10px 0 18px"><button class="btn" data-act="gopen">📖 Cómo se juega</button></div>`;
   $('#pad').innerHTML=h;
@@ -4319,7 +4320,7 @@ function padAct(a,d){
     case 'pds':{if(!S||S.dq!==PAD.seat||!PAD.dsc)return;const i=+d.i,dir=+d.d,have=S.hands[PAD.seat].r[i],sel=PAD.dsc.reduce((x,y)=>x+y,0);
       if(dir>0){if(sel<S.need&&PAD.dsc[i]<have)PAD.dsc[i]++;}else if(PAD.dsc[i]>0)PAD.dsc[i]--;
       padRender();return;}
-    case 'pbet':PAD.bet=+d.i;if(ROOM)ROOM.presence({bet:PAD.bet}).catch(()=>{});padRender();return;
+    case 'pbet':PAD.bet=+d.i;if(PAD.bet<0){padRender();return;}if(ROOM)ROOM.presence({bet:PAD.bet}).catch(()=>{});padRender();return;
     case 'pgift':padSend({c:'gift',r:d.r});return;
     case 'ptaunt':if(ROOM)ROOM.presence({taunt:{i:+d.i,id:Date.now()}}).catch(()=>{});try{navigator.vibrate&&navigator.vibrate(25);}catch(x){}return;
     case 'pspec':PAD.seat=-2;try{sessionStorage.setItem('colonos-seat',-2);}catch(x){}if(ROOM)ROOM.presence({seat:null,spec:1}).catch(()=>{});padRender();return;
