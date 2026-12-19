@@ -2481,11 +2481,11 @@ var qrcode = function() {
 }));
 
 </script>
-<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=3415c3ec"><\/script><script src="fx.js?v=3415c3ec"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
-<script type="application/json" id="ptex" data-src="ptex.json?v=3415c3ec"></script>
-<script type="application/json" id="pmod" data-src="pmod.json?v=3415c3ec"></script>
-<script type="application/json" id="smp" data-src="smp.json?v=3415c3ec"></script>
-<script type="application/json" id="nar" data-src="nar.json?v=3415c3ec"></script>
+<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=c1bd8764"><\/script><script src="fx.js?v=c1bd8764"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
+<script type="application/json" id="ptex" data-src="ptex.json?v=c1bd8764"></script>
+<script type="application/json" id="pmod" data-src="pmod.json?v=c1bd8764"></script>
+<script type="application/json" id="smp" data-src="smp.json?v=c1bd8764"></script>
+<script type="application/json" id="nar" data-src="nar.json?v=c1bd8764"></script>
 <script type="application/json" id="narl">{
 "intro1": "Escuchad, colonos. Más allá del mar, una isla aguarda a quienes se atrevan a reclamarla. Que comience la leyenda.",
 "intro2": "Hubo un tiempo en que esta isla no tenía dueño. Hoy, eso va a cambiar.",
@@ -5170,14 +5170,14 @@ function sinceAdd(i,r){sinceEnsure();G.since[i].g[r]++;}
 function sinceRob(i,by){sinceEnsure();G.since[i].rob.push(by);}
 function showSince(){
   sinceEnsure();const i=G.current,s=G.since[i];if(!s)return;
-  if(!isAI(i)&&G.phase!=='setup'&&(G.round||0)>=1){
+  if(!isAI(i)&&!padHas(i)&&G.phase!=='setup'&&(G.round||0)>=1){
     const parts=[],gg=RES.filter(r=>s.g[r]).map(r=>`+${s.g[r]}${RI[r].e}`).join(' ');
     if(gg)parts.push(`Has cobrado ${gg}`);
     const rc={};s.rob.forEach(n=>{rc[n]=(rc[n]||0)+1;});Object.keys(rc).forEach(n=>parts.push(`🥷 ${esc(n)} te robó ${rc[n]} carta${rc[n]>1?'s':''}`));
     if(s.lost)parts.push(`Descartaste ${s.lost} cartas por un 7`);
     const by={};(G.hist||[]).slice(s.h).forEach(h=>{if(h.p===i)return;const b=by[h.p]||(by[h.p]={v:0,c:0,e:0});b[h.k]++;});
     Object.keys(by).forEach(pi=>{const b=by[pi],w=[];if(b.v)w.push(`${b.v} poblado${b.v>1?'s':''}`);if(b.c)w.push(`${b.c} ciudad${b.c>1?'es':''}`);if(b.e)w.push(`${b.e} camino${b.e>1?'s':''}`);parts.push(`<i class="dot" style="--pc:${G.players[pi].color}"></i>${esc(G.players[pi].name)} construyó ${w.join(', ')}`);});
-    if(!parts.length)parts.push('Nada nuevo para ti esta ronda');
+    if(!parts.length){G.since[i]={g:zero(),rob:[],lost:0,h:(G.hist||[]).length};return;}
     let el=$('#sumb');if(!el){el=document.createElement('div');el.id='sumb';el.dataset.act='sumx';$('#boardwrap').appendChild(el);}
     el.innerHTML=`<div class="sbh" style="color:${cur().color}">👀 ${esc(cur().name)}, mientras no mirabas…</div>${parts.map(x=>`<div>${x}</div>`).join('')}<small>Toca para cerrar</small>`;el.className='show';
     clearTimeout(showSince.t);showSince.t=setTimeout(()=>{el.className='';},9000);
