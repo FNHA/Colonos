@@ -2482,11 +2482,11 @@ var qrcode = function() {
 }));
 
 </script>
-<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=c46b6125"><\/script><script src="fx.js?v=c46b6125"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
-<script type="application/json" id="ptex" data-src="ptex.json?v=c46b6125"></script>
-<script type="application/json" id="pmod" data-src="pmod.json?v=c46b6125"></script>
-<script type="application/json" id="smp" data-src="smp.json?v=c46b6125"></script>
-<script type="application/json" id="nar" data-src="nar.json?v=c46b6125"></script>
+<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=b62cfbde"><\/script><script src="fx.js?v=b62cfbde"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
+<script type="application/json" id="ptex" data-src="ptex.json?v=b62cfbde"></script>
+<script type="application/json" id="pmod" data-src="pmod.json?v=b62cfbde"></script>
+<script type="application/json" id="smp" data-src="smp.json?v=b62cfbde"></script>
+<script type="application/json" id="nar" data-src="nar.json?v=b62cfbde"></script>
 <script type="application/json" id="narl">{
 "intro1": "Escuchad, colonos. Más allá del mar, una isla aguarda a quienes se atrevan a reclamarla. Que comience la leyenda.",
 "intro2": "Hubo un tiempo en que esta isla no tenía dueño. Hoy, eso va a cambiar.",
@@ -3913,7 +3913,7 @@ function init3D(){
     const cv=document.createElement('canvas');cv.id='cv3';
     const ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
     ren.setClearColor(0x000000,1);ren.outputEncoding=THREE.sRGBEncoding;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=.95;
-    ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;
+    ren.shadowMap.enabled=true;ren.shadowMap.type=R3.q>=2?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;
     const sc=new THREE.Scene();sc.fog=new THREE.Fog(col3('#a8979c'),1150,2500);sc.background=skyTex();
     const cam=new THREE.PerspectiveCamera(36,R3.W/R3.H,10,4000);
     Object.assign(R3,{ren,cv,sc,cam});
@@ -4204,9 +4204,10 @@ function loop0(now){
   if(R3.anim)animStep(R3.anim,t,dt);if(R3.fx)animStep(R3.fx,t,dt);worldStep(dt,t,now);diceStep(now,t);lifeStep(dt,t);
   const _r0=performance.now();if(R3.ren.shadowMap.enabled){const n=(QL[R3.q]&&QL[R3.q].shN)||1;R3.ren.shadowMap.autoUpdate=false;R3.fN=(R3.fN||0)+1;if(R3.fN%n===0||R3.shDirty){R3.ren.shadowMap.needsUpdate=true;R3.shDirty=0;}}if(window.__noRender){}else if(R3.comp&&QL[R3.q].post){R3.grade.uniforms.time.value=t%100;R3.comp.render();}else R3.ren.render(R3.sc,R3.cam);R3.rms=(R3.rms||0)*.95+(performance.now()-_r0)*.05;
   if(!window.__noAdapt&&!R3.throttled&&raw<.25&&!UI.rolling){R3.ema=(R3.ema||.016)*.9+raw*.1;R3.acc=(R3.acc||0)+raw;
-    if(R3.acc>1.2){R3.acc=0;const d=R3.dps||1,lo=R3.q>=2?.7:.6;
-      if(R3.ema>.0235){if(d>lo){R3.dps=Math.max(lo,d-.08);R3.resize();}else if(!R3.qUser&&R3.q>0){setQuality(R3.q-1);R3.dps=.85;R3.resize();toast('Calidad '+QL[R3.q].n+' para que vaya fluido');}R3.ema=.019;}
-      else if(R3.ema<.0178&&d<1){R3.dps=Math.min(1,d+.04);R3.resize();}}}
+    if(R3.acc>1.2){R3.acc=0;const d=R3.dps||1,lo=R3.q>=2?.7:.6,e=R3.ema;
+      if(R3.lastDown){if(e>R3.lastDown*.93){R3.noGain=(R3.noGain||0)+1;if(R3.noGain>=3){R3.capped=true;R3.noGain=0;R3.dps=1;R3.resize();}}else R3.noGain=0;R3.lastDown=0;}
+      if(e<.0178){R3.capped=false;if(d<1){R3.dps=Math.min(1,d+.04);R3.resize();}}
+      else if(e>(R3.capped?.045:.0235)){R3.lastDown=e;if(d>lo){R3.dps=Math.max(lo,d-.08);R3.resize();}else if(!R3.qUser&&R3.q>0){setQuality(R3.q-1);R3.dps=.85;R3.resize();toast('Calidad '+QL[R3.q].n+' para que vaya fluido');}}}}
 }
 function setMode3D(on){
   if(!on&&R3.diceDone){const f=R3.diceDone;R3.diceDone=null;setTimeout(f,0);}
