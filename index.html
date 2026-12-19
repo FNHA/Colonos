@@ -2481,11 +2481,11 @@ var qrcode = function() {
 }));
 
 </script>
-<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=b3fe3f62"><\/script><script src="fx.js?v=b3fe3f62"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
-<script type="application/json" id="ptex" data-src="ptex.json?v=b3fe3f62"></script>
-<script type="application/json" id="pmod" data-src="pmod.json?v=b3fe3f62"></script>
-<script type="application/json" id="smp" data-src="smp.json?v=b3fe3f62"></script>
-<script type="application/json" id="nar" data-src="nar.json?v=b3fe3f62"></script>
+<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=69799930"><\/script><script src="fx.js?v=69799930"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
+<script type="application/json" id="ptex" data-src="ptex.json?v=69799930"></script>
+<script type="application/json" id="pmod" data-src="pmod.json?v=69799930"></script>
+<script type="application/json" id="smp" data-src="smp.json?v=69799930"></script>
+<script type="application/json" id="nar" data-src="nar.json?v=69799930"></script>
 <script type="application/json" id="narl">{
 "intro1": "Escuchad, colonos. Más allá del mar, una isla aguarda a quienes se atrevan a reclamarla. Que comience la leyenda.",
 "intro2": "Hubo un tiempo en que esta isla no tenía dueño. Hoy, eso va a cambiar.",
@@ -5652,7 +5652,7 @@ async function handView(){
 const STANDALONE=!(window.claude&&window.claude.use);
 const NET={id:null,ok:false,err:null};
 /* ===== ENLACE TELE-MÓVILES: varios repetidores públicos a la vez (MQTT por WebSocket seguro), cifrado AES-GCM ===== */
-const BROKERS=(window.__MQTT||['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081']);
+const BROKERS=(window.__MQTT||['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://broker-cn.emqx.io:8084/mqtt']);
 const PJS=window.__PJS||null;
 const B64U={enc:u=>{let s='';u.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');},
   dec:s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}};
