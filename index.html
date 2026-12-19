@@ -2482,11 +2482,11 @@ var qrcode = function() {
 }));
 
 </script>
-<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=2e7d1318"><\/script><script src="fx.js?v=2e7d1318"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
-<script type="application/json" id="ptex" data-src="ptex.json?v=2e7d1318"></script>
-<script type="application/json" id="pmod" data-src="pmod.json?v=2e7d1318"></script>
-<script type="application/json" id="smp" data-src="smp.json?v=2e7d1318"></script>
-<script type="application/json" id="nar" data-src="nar.json?v=2e7d1318"></script>
+<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=c46b6125"><\/script><script src="fx.js?v=c46b6125"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
+<script type="application/json" id="ptex" data-src="ptex.json?v=c46b6125"></script>
+<script type="application/json" id="pmod" data-src="pmod.json?v=c46b6125"></script>
+<script type="application/json" id="smp" data-src="smp.json?v=c46b6125"></script>
+<script type="application/json" id="nar" data-src="nar.json?v=c46b6125"></script>
 <script type="application/json" id="narl">{
 "intro1": "Escuchad, colonos. Más allá del mar, una isla aguarda a quienes se atrevan a reclamarla. Que comience la leyenda.",
 "intro2": "Hubo un tiempo en que esta isla no tenía dueño. Hoy, eso va a cambiar.",
@@ -5389,7 +5389,8 @@ const ASSET={};
 function assetGet(id,cb){const el=document.getElementById(id);if(!el)return null;if(el.textContent.length>2)return el.textContent;const src=el.dataset&&el.dataset.src;if(!src)return null;
   if(!ASSET[id])ASSET[id]=fetch(src).then(r=>{if(!r.ok)throw 0;return r.text();}).then(t=>{el.textContent=t;return t;}).catch(()=>{ASSET[id]=null;return null;});
   if(cb)ASSET[id].then(t=>{if(t)cb();});return null;}
-function assetPrefetch(){if(PAD.on||/^#(j|h)=/.test(location.hash))return;setTimeout(()=>{ptexInit();modInit();assetGet('smp');assetGet('nar');},300);}
+function assetPrefetch(){if(PAD.on||/^#(j|h)=/.test(location.hash))return;setTimeout(()=>{ptexInit();modInit();assetGet('smp');assetGet('nar',narWarm);},300);}
+function narWarm(){setTimeout(async()=>{const R=narRaw(),ks=Object.keys(R).filter(k=>/^a\//.test(R[k]));for(const k of ks){try{await fetch(R[k],{priority:'low'});}catch(e){}await new Promise(r=>setTimeout(r,120));}},15000);}
 function loadSamples(){
   if(SMP.loading||!SND.ctx)return;SMP.loading=true;
   const tx=assetGet('smp',()=>{SMP.loading=false;loadSamples();});if(!tx){SMP.loading=false;return;}
