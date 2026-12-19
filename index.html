@@ -2482,11 +2482,11 @@ var qrcode = function() {
 }));
 
 </script>
-<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=b62cfbde"><\/script><script src="fx.js?v=b62cfbde"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
-<script type="application/json" id="ptex" data-src="ptex.json?v=b62cfbde"></script>
-<script type="application/json" id="pmod" data-src="pmod.json?v=b62cfbde"></script>
-<script type="application/json" id="smp" data-src="smp.json?v=b62cfbde"></script>
-<script type="application/json" id="nar" data-src="nar.json?v=b62cfbde"></script>
+<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=9ec9ca23"><\/script><script src="fx.js?v=9ec9ca23"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
+<script type="application/json" id="ptex" data-src="ptex.json?v=9ec9ca23"></script>
+<script type="application/json" id="pmod" data-src="pmod.json?v=9ec9ca23"></script>
+<script type="application/json" id="smp" data-src="smp.json?v=9ec9ca23"></script>
+<script type="application/json" id="nar" data-src="nar.json?v=9ec9ca23"></script>
 <script type="application/json" id="narl">{
 "intro1": "Escuchad, colonos. Más allá del mar, una isla aguarda a quienes se atrevan a reclamarla. Que comience la leyenda.",
 "intro2": "Hubo un tiempo en que esta isla no tenía dueño. Hoy, eso va a cambiar.",
@@ -4205,9 +4205,9 @@ function loop0(now){
   const _r0=performance.now();if(R3.ren.shadowMap.enabled){const n=(QL[R3.q]&&QL[R3.q].shN)||1;R3.ren.shadowMap.autoUpdate=false;R3.fN=(R3.fN||0)+1;if(R3.fN%n===0||R3.shDirty){R3.ren.shadowMap.needsUpdate=true;R3.shDirty=0;}}if(window.__noRender){}else if(R3.comp&&QL[R3.q].post){R3.grade.uniforms.time.value=t%100;R3.comp.render();}else R3.ren.render(R3.sc,R3.cam);R3.rms=(R3.rms||0)*.95+(performance.now()-_r0)*.05;
   if(!window.__noAdapt&&!R3.throttled&&raw<.25&&!UI.rolling){R3.ema=(R3.ema||.016)*.9+raw*.1;R3.acc=(R3.acc||0)+raw;
     if(R3.acc>1.2){R3.acc=0;const d=R3.dps||1,lo=R3.q>=2?.7:.6,e=R3.ema;
-      if(R3.lastDown){if(e>R3.lastDown*.93){R3.noGain=(R3.noGain||0)+1;if(R3.noGain>=3){R3.capped=true;R3.noGain=0;R3.dps=1;R3.resize();}}else R3.noGain=0;R3.lastDown=0;}
-      if(e<.0178){R3.capped=false;if(d<1){R3.dps=Math.min(1,d+.04);R3.resize();}}
-      else if(e>(R3.capped?.045:.0235)){R3.lastDown=e;if(d>lo){R3.dps=Math.max(lo,d-.08);R3.resize();}else if(!R3.qUser&&R3.q>0){setQuality(R3.q-1);R3.dps=.85;R3.resize();toast('Calidad '+QL[R3.q].n+' para que vaya fluido');}}}}
+      let cap=false;if(R3.lastDown){if(e>R3.lastDown*.93){R3.noGain=(R3.noGain||0)+1;if(R3.noGain>=2){R3.capped=cap=true;R3.noGain=0;R3.dps=1;R3.resize();}}else R3.noGain=0;R3.lastDown=0;}
+      if(cap){}else if(e<.0178){R3.capped=false;if(d<1){R3.dps=Math.min(1,d+.04);R3.resize();}}
+      else if(e>(R3.capped?.045:.0235)){R3.lastDown=e;if(d>lo){R3.dps=Math.max(lo,d-.08);R3.resize();}else if(!R3.qUser&&R3.q>0&&!R3.noGain&&e>.028){setQuality(R3.q-1);R3.dps=.85;R3.resize();toast('Calidad '+QL[R3.q].n+' para que vaya fluido');}}}}
 }
 function setMode3D(on){
   if(!on&&R3.diceDone){const f=R3.diceDone;R3.diceDone=null;setTimeout(f,0);}
