@@ -2481,11 +2481,11 @@ var qrcode = function() {
 }));
 
 </script>
-<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=c1bd8764"><\/script><script src="fx.js?v=c1bd8764"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
-<script type="application/json" id="ptex" data-src="ptex.json?v=c1bd8764"></script>
-<script type="application/json" id="pmod" data-src="pmod.json?v=c1bd8764"></script>
-<script type="application/json" id="smp" data-src="smp.json?v=c1bd8764"></script>
-<script type="application/json" id="nar" data-src="nar.json?v=c1bd8764"></script>
+<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=b3fe3f62"><\/script><script src="fx.js?v=b3fe3f62"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
+<script type="application/json" id="ptex" data-src="ptex.json?v=b3fe3f62"></script>
+<script type="application/json" id="pmod" data-src="pmod.json?v=b3fe3f62"></script>
+<script type="application/json" id="smp" data-src="smp.json?v=b3fe3f62"></script>
+<script type="application/json" id="nar" data-src="nar.json?v=b3fe3f62"></script>
 <script type="application/json" id="narl">{
 "intro1": "Escuchad, colonos. Más allá del mar, una isla aguarda a quienes se atrevan a reclamarla. Que comience la leyenda.",
 "intro2": "Hubo un tiempo en que esta isla no tenía dueño. Hoy, eso va a cambiar.",
@@ -4221,7 +4221,7 @@ function snapshot(){
   const dq=G.phase==='discard'?G.discardQueue[0]:-1;
   return {v:1,board:boardSnap(),vo:G.verts.map(v=>v.owner===null?'.':v.owner+(v.type==='c'?'c':'s')),eo:G.edges.map(e=>e.owner===null?'.':String(e.owner)),rb:G.robber,ctl:ctlSnap(),names:G.players.map(p=>p.name),colors:G.players.map(p=>p.color),cur:G.current,phase:G.phase,dq,
     need:dq>=0?Math.floor(cardCount(G.players[dq])/2):0,
-    pub:G.players.map((p,i)=>pubVP(i)),round:G.round||0,rl:(()=>{const o=[];for(let i=G.log.length-1;i>=0&&o.length<2&&i>G.log.length-14;i--){const l=G.log[i];if(typeof l==='string'&&l.startsWith('🎲'))o.unshift(l.replace(/^🎲\s*/,''));}return o;})(),teams:G.teams||0,mis:G.players.map(p=>p.mis&&MIS[p.mis.k]?{t:MIS[p.mis.k].t,d:p.mis.done}:null),
+    pub:G.players.map((p,i)=>pubVP(i)),round:G.round||0,rl:(()=>{for(let i=G.log.length-1;i>=0&&i>G.log.length-16;i--){const l=G.log[i];if(typeof l==='string'&&/^🎲 .* saca \d+/.test(l)){const o=[l.replace(/^🎲\s*/,'')],n=G.log[i+1];if(typeof n==='string'&&/^🎲 \d+:/.test(n))o.push(n.replace(/^🎲\s*\d+:\s*/,''));return o;}}return [];})(),teams:G.teams||0,mis:G.players.map(p=>p.mis&&MIS[p.mis.k]?{t:MIS[p.mis.k].t,d:p.mis.done}:null),
     offers:(UI.offers||[]).map(o=>({id:o.id,from:o.from,to:o.to,give:RES.map(r=>o.g[r]),get:RES.map(r=>o.t[r])})),
     hands:G.players.map(p=>{const d=[0,0,0,0];p.dev.forEach(t=>{const k=DEVK.indexOf(t);if(k>=0)d[k]++;});return {r:RES.map(k=>p.res[k]),d,n:p.newDev.length,vp:p.vpCards};})};
 }
@@ -4299,13 +4299,13 @@ function padRender(){
     }
     const chips=DEVK.map((k,i)=>hd.d[i]?`<span class="chip">${DEVN[k].e} ${DEVN[k].n} ×${hd.d[i]}</span>`:'').join('')+(hd.n?`<span class="chip">🆕 ${hd.n} nueva${hd.n>1?'s':''} (se juega${hd.n>1?'n':''} el próximo turno)</span>`:'')+(hd.vp?`<span class="chip">🏆 Puntos ocultos ×${hd.vp}</span>`:'');
     h+=padReactHTML();h+=padTradeHTML(S);
-    h+=`<div class="pdev">${chips||'<span class="chip">Sin cartas de desarrollo</span>'}</div><div class="row"><button class="btn" data-act="pchg">Cambiar de jugador</button></div><p style="text-align:center;font-size:13px;color:#9fb3d6"></p>`;
+    h+=`<div class="pdev">${chips||'<span class="chip">Sin cartas de desarrollo</span>'}</div>${STANDALONE?'':'<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" style="font-size:13px;opacity:.7;padding:6px 12px" data-act="pchg">Cambiar de jugador</button></div>'}<p style="text-align:center;font-size:13px;color:#9fb3d6"></p>`;
   }
   if(PAD.seat===-2&&S){h=`<div class="pbox"><h2>👀 Modo espectador</h2>${S.names.map((n,i)=>`<div class="srow" style="font-size:20px;margin:6px 0"><i class="dot" style="--pc:${S.colors[i]}"></i> ${esc(n)} · ⭐ ${(S.pub||[])[i]||0}${S.cur===i?' ◀ juega':''}</div>`).join('')}</div>`+padReactHTML();}
   else if(S&&PAD.seat>=0&&STANDALONE){let x='';if((S.round||0)<=2&&PAD.bet==null&&S.phase!=='over')x+=`<div class="pbox"><b>🎯 Apuesta secreta</b><p style="margin:4px 0 8px">¿Quién crees que ganará? Se revela al final.</p>${S.names.map((n,i)=>`<button class="btn" style="margin:3px;border-color:${S.colors[i]}" data-act="pbet" data-i="${i}">${esc(n)}</button>`).join('')}<br><button class="btn" style="margin-top:6px;opacity:.75" data-act="pbet" data-i="-1">Ahora no</button></div>`;
     const ms=(S.mis||[])[PAD.seat];if(ms)h+=`<div class="pbox" style="padding:10px"><b>🎯 Tu misión secreta:</b> ${ms.t} ${ms.d?'✅ <b>¡Cumplida! +1</b>':''}</div>`;
     if(S.teams)h+=`<div class="pbox" style="padding:10px">👥 Tu compañero: <b style="color:${S.colors[(PAD.seat+2)%4]}">${esc(S.names[(PAD.seat+2)%4])}</b>${S.ctl&&S.phase==='main'?`<div class="pbk" style="margin-top:6px">${RES.map(r=>`<button class="btn" data-act="pgift" data-r="${r}">🎁${RI[r].e}</button>`).join('')}</div>`:''}</div>`;
-    h=h+x+`<div class="pbox" style="padding:10px"><b>💬 Pullas</b><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px">${TAUNTS.map((t,i)=>`<button class="btn" data-act="ptaunt" data-i="${i}">${t}</button>`).join('')}</div></div>`;}
+    h=h+x+`<div class="pbox" style="padding:10px"><b>💬 Pullas</b><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px">${TAUNTS.map((t,i)=>`<button class="btn" data-act="ptaunt" data-i="${i}">${t}</button>`).join('')}</div></div>`;h+=`<div class="row" style="justify-content:center;margin:18px 0 26px"><button class="btn" style="font-size:13px;opacity:.7;padding:6px 12px" data-act="pchg">Cambiar de jugador</button></div>`;}
   if(PAD.guide!=null){const G2=GUIDE[PAD.guide];h=`<div class="pbox"><p style="opacity:.7;margin:0">Cómo se juega · ${PAD.guide+1}/${GUIDE.length}</p><div style="font-size:54px;margin:8px 0">${G2[0]}</div><h2 style="margin:4px 0 8px">${G2[1]}</h2><p style="font-size:18px;line-height:1.45">${G2[2]}</p><div class="row" style="gap:8px;justify-content:center;margin-top:12px">${PAD.guide>0?'<button class="btn big" data-act="gprev">←</button>':''}${PAD.guide<GUIDE.length-1?'<button class="btn pri big" data-act="gnext">Siguiente →</button>':'<button class="btn pri big" data-act="gclose">¡Entendido!</button>'}</div><button class="btn" style="margin-top:10px" data-act="gclose">Cerrar</button></div>`;}
   else if(STANDALONE&&!(S&&S.ctl))h+=`<div style="text-align:center;margin:10px 0 18px"><button class="btn" data-act="gopen">📖 Cómo se juega</button></div>`;
   $('#pad').innerHTML=h;
