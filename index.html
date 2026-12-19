@@ -2482,11 +2482,11 @@ var qrcode = function() {
 }));
 
 </script>
-<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=38746358"><\/script><script src="fx.js?v=38746358"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
-<script type="application/json" id="ptex" data-src="ptex.json?v=38746358"></script>
-<script type="application/json" id="pmod" data-src="pmod.json?v=38746358"></script>
-<script type="application/json" id="smp" data-src="smp.json?v=38746358"></script>
-<script type="application/json" id="nar" data-src="nar.json?v=38746358"></script>
+<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=4a426f3a"><\/script><script src="fx.js?v=4a426f3a"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
+<script type="application/json" id="ptex" data-src="ptex.json?v=4a426f3a"></script>
+<script type="application/json" id="pmod" data-src="pmod.json?v=4a426f3a"></script>
+<script type="application/json" id="smp" data-src="smp.json?v=4a426f3a"></script>
+<script type="application/json" id="nar" data-src="nar.json?v=4a426f3a"></script>
 <script type="application/json" id="narl">{
 "intro1": "Escuchad, colonos. Más allá del mar, una isla aguarda a quienes se atrevan a reclamarla. Que comience la leyenda.",
 "intro2": "Hubo un tiempo en que esta isla no tenía dueño. Hoy, eso va a cambiar.",
@@ -3807,6 +3807,7 @@ function postQ(){if(!R3.comp)return;const Q=QL[R3.q];if(!Q.post)return;
   const m=R3.grade.material;const gr=Q.gr||24,fx=Q.fx?1:0;if(m.defines.GR!==gr||m.defines.FX!==fx){m.defines.GR=gr;m.defines.FX=fx;m.needsUpdate=true;}
   [R3.comp.renderTarget1,R3.comp.renderTarget2].forEach(rt=>{if(rt&&rt.samples!==undefined&&rt.samples!==(Q.aa||0)){rt.samples=Q.aa||0;rt.dispose();}});}
 function setQuality(q,user){
+  dlog('calidad '+QL[q].n+(user?' (a mano)':' (auto)'));
   R3.q=q;if(user){R3.qUser=true;R3.dps=1;R3.capped=false;R3.noGain=0;try{localStorage.setItem('colonos-q',q);}catch(e){}}
   const sh=QL[q].sh;if(R3.sun){R3.sun.shadow.mapSize.set(sh,sh);if(R3.sun.shadow.map){R3.sun.shadow.map.dispose();R3.sun.shadow.map=null;}}
   if(QL[q].post){setupPost();postQ();}if(R3.paint)R3.paint.enabled=false;
@@ -3937,11 +3938,11 @@ function init3D(){
 R3.resize=function(){
   if(!R3.ren)return;
   const k=UI.k||1,dpr=window.devicePixelRatio||1;
-  let pr0=Math.min(QL[R3.q].pr,Math.max(.75,k*dpr));const bud=[.6e6,1.05e6,2.4e6][R3.q]||1e6;if(R3.W*R3.H*pr0*pr0>bud)pr0=Math.sqrt(bud/(R3.W*R3.H));const pr=Math.round(pr0*(R3.dps||1)*100)/100;R3.ren.setPixelRatio(pr);R3.ren.setSize(R3.W,R3.H,false);if(R3.comp){R3.comp.setPixelRatio(pr);R3.comp.setSize(R3.W,R3.H);if(R3.paint)R3.paint.uniforms.px.value.set(1/(R3.W*pr),1/(R3.H*pr));if(R3.grade)R3.grade.uniforms.rpx.value.set(1/(R3.W*pr),1/(R3.H*pr));}
+  let pr0=Math.min(QL[R3.q].pr,Math.max(.75,k*dpr));const bud=[.6e6,1.05e6,2.4e6][R3.q]||1e6;if(R3.W*R3.H*pr0*pr0>bud)pr0=Math.sqrt(bud/(R3.W*R3.H));const pr=Math.round(pr0*(R3.dps||1)*100)/100;if(pr!==R3.lastPR){dlog('resolución '+pr);R3.lastPR=pr;}R3.ren.setPixelRatio(pr);R3.ren.setSize(R3.W,R3.H,false);if(R3.comp){R3.comp.setPixelRatio(pr);R3.comp.setSize(R3.W,R3.H);if(R3.paint)R3.paint.uniforms.px.value.set(1/(R3.W*pr),1/(R3.H*pr));if(R3.grade)R3.grade.uniforms.rpx.value.set(1/(R3.W*pr),1/(R3.H*pr));}
   R3.cam.aspect=R3.W/R3.H;R3.cam.updateProjectionMatrix();
   if(R3.on&&R3.sc&&G&&!window.__noRender){try{if(R3.comp&&QL[R3.q].post)R3.comp.render();else R3.ren.render(R3.sc,R3.cam);}catch(e){}}
 };
-function bindOrbit(cv){cv.addEventListener('webglcontextlost',e=>{e.preventDefault();setMode3D(false);toast('El 3D se ha pausado: seguimos en 2D. Pulsa 3D para volver.');});cv.addEventListener('contextmenu',e=>e.preventDefault());
+function bindOrbit(cv){cv.addEventListener('webglcontextlost',e=>{e.preventDefault();dlog('CONTEXTO WEBGL PERDIDO');setMode3D(false);toast('El 3D se ha pausado: seguimos en 2D. Pulsa 3D para volver.');});cv.addEventListener('contextmenu',e=>e.preventDefault());
   const ptr=new Map();let down=null,pd=0;
   const dist=()=>{const a=[...ptr.values()];return Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);};
   cv.addEventListener('pointerdown',e=>{if(R3.cine){R3.cine=false;const cb=$('#cbtn');if(cb)cb.classList.remove('on');}try{cv.setPointerCapture(e.pointerId);}catch(x){}ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});if(ptr.size===1)down={x:e.clientX,y:e.clientY,moved:false};else{down&&(down.moved=true);pd=dist();}});
@@ -4211,6 +4212,7 @@ function loop0(now){
       else if((R3.fastN=0)||R3.slowN>=2){R3.slowN=0;R3.lastDown=e;if(d>.93){R3.dps=.92;R3.resize();}else if(!R3.qUser&&R3.q>0&&!R3.noGain&&e>.026){setQuality(R3.q-1);R3.dps=1;R3.resize();toast('Calidad '+QL[R3.q].n+' para que vaya fluido');}else if(d>lo){R3.dps=Math.max(lo,d-.05);R3.resize();}}}}
 }
 function setMode3D(on){
+  if(!!on!==!!R3.on)dlog('modo 3D -> '+(on?'sí':'no'));
   if(!on&&R3.diceDone){const f=R3.diceDone;R3.diceDone=null;setTimeout(f,0);}
   R3.on=!!(on&&R3.ok);
   if(R3.cv)R3.cv.style.display=R3.on?'block':'none';if(R3.vig)R3.vig.style.display=R3.on?'block':'none';['#cbtn','#qbtn','#pbtn'].forEach(s=>{const e=$(s);if(e)e.style.display=R3.on?'':'none';});const qb=$('#qbtn');if(qb)qb.textContent=QL[R3.q].b;
@@ -5505,7 +5507,14 @@ function softFail(e,where){
 }
 addEventListener('error',e=>{if(e&&e.target&&e.target!==window)return;softFail(e.error||e.message,'global');});
 addEventListener('unhandledrejection',e=>{try{e.preventDefault();}catch(x){}});
-function guard3D(fn){try{fn();ERR3D=Math.max(0,ERR3D-.02);}catch(e){ERR3D++;console.error(e);if(ERR3D>4){setMode3D(false);toast('El 3D dio problemas: seguimos en 2D');ERR3D=0;}}}
+
+/* diagnóstico: registro de incidencias del 3D (se ve con ?diag) */
+const DIAG=(()=>{try{return JSON.parse(localStorage.getItem('colonos-diag')||'[]');}catch(e){return [];}})();
+function dlog(m){const d=new Date();DIAG.push(d.toTimeString().slice(0,8)+' '+String(m).slice(0,140));while(DIAG.length>40)DIAG.shift();try{localStorage.setItem('colonos-diag',JSON.stringify(DIAG));}catch(e){}}
+if(/[?&]diag/.test(location.search))setInterval(()=>{let b=document.getElementById('diagb');if(!b){b=document.createElement('pre');b.id='diagb';b.style.cssText='position:fixed;left:6px;bottom:6px;z-index:99999;max-width:46vw;max-height:60vh;overflow:hidden;margin:0;padding:8px 10px;background:rgba(0,0,0,.82);color:#9f9;font:12px/1.35 monospace;border-radius:8px;pointer-events:none;white-space:pre-wrap';document.body.appendChild(b);}
+  let gl='';try{const c=R3.ren&&R3.ren.getContext();gl=c&&c.isContextLost()?' CTX-PERDIDO':'';}catch(e){}
+  b.textContent='v'+(document.querySelector('script[src*="three.min.js"]')||{src:'?'}).src.split('v=')[1]+' 3D:'+(R3.on?'sí':'no')+' q:'+R3.q+' dps:'+(R3.dps||1).toFixed(2)+' fps:'+(R3.ema?Math.round(1/R3.ema):'?')+' pr:'+(R3.ren?R3.ren.getPixelRatio():'?')+gl+'\n'+DIAG.slice(-14).join('\n');},700);
+function guard3D(fn){try{fn();ERR3D=Math.max(0,ERR3D-.02);}catch(e){ERR3D++;console.error(e);dlog('ERROR 3D: '+(e&&e.message)+' @'+String(e&&e.stack||'').split('\n')[1]);if(ERR3D>4){dlog('3D apagado por errores');setMode3D(false);toast('El 3D dio problemas: seguimos en 2D');ERR3D=0;}}}
 let WD={sig:'',t:0};
 function watchdog(){
   if(!G||G.phase==='over'||UI.replay)return;
@@ -5530,7 +5539,7 @@ function watchdog(){
 setInterval(()=>{try{watchdog();}catch(e){}},2000);
 
 function act(a,d){try{act0(a,d);}catch(e){softFail(e,'act:'+a);try{renderAll();}catch(x){}}}
-function loop(now){requestAnimationFrame(loop);const _f0=performance.now();guard3D(()=>loop0(now));R3.fms=(R3.fms||0)*.95+(performance.now()-_f0)*.05;}
+function loop(now){requestAnimationFrame(loop);const _f0=performance.now();guard3D(()=>loop0(now));const ft=performance.now()-_f0;R3.fms=(R3.fms||0)*.95+ft*.05;if(ft>150)dlog('imagen lenta '+Math.round(ft)+'ms');}
 
 
 /* ---- desbloqueo de audio (iPhone en silencio, Android, iframes) ---- */
