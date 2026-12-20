@@ -161,7 +161,8 @@ body.padmode #wrap,body.padmode #rot{display:none!important}
 <style id="tvfullcss">.tvfull #left,.tvfull #right,.tvfull #foot{display:none!important}.tvfull #boardwrap{left:8px!important;top:52px!important;width:1008px!important;height:518px!important}
 #sbar{position:absolute;left:16px;right:16px;top:528px;height:36px;display:none;gap:8px;justify-content:center;align-items:center;z-index:30;pointer-events:none}
 #sbar .tvs{position:static;display:flex;align-items:center;gap:6px;background:rgba(8,14,28,.8);border:2px solid rgba(255,255,255,.14);border-radius:12px;padding:4px 10px;font:700 15px system-ui,sans-serif;color:#fff;white-space:nowrap}
-#sbar .tvs.on{border-color:var(--pc);box-shadow:0 0 16px var(--pc)}#sbar .tvs span{opacity:.9}#sbar em{font-style:normal;color:#ffd36e;font-size:13px}</style><style id="ideascss">.ptools{display:flex;gap:8px;justify-content:center;margin:12px auto 6px;max-width:96%}.ptools .tl{flex:1;font-size:15px;padding:10px 6px;border-radius:999px}.ptools .tl.on{background:#2f4f9e;border-color:#8fb0ff}
+#sbar .tvs.on{border-color:var(--pc);box-shadow:0 0 16px var(--pc)}#sbar .tvs span{opacity:.9}#sbar em{font-style:normal;color:#ffd36e;font-size:13px}</style><style id="ideascss">.mini .mlk{stroke:#fff!important;stroke-width:7!important;filter:drop-shadow(0 0 8px #fff)}
+.ptools{display:flex;gap:8px;justify-content:center;margin:12px auto 6px;max-width:96%}.ptools .tl{flex:1;font-size:15px;padding:10px 6px;border-radius:999px}.ptools .tl.on{background:#2f4f9e;border-color:#8fb0ff}
 .pbub{position:relative;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px auto 10px;max-width:92%;padding:10px;background:#1b2950;border:2px solid #8fb0ff;border-radius:22px}.pbub:before{content:'';position:absolute;top:-11px;left:18%;border:10px solid transparent;border-bottom-color:#8fb0ff;border-top:0}.pbub .btn{font-size:24px;padding:6px 9px;min-width:46px}
 .pcost{padding:10px 14px}.pcost .crow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:16px}.pcost .crow:last-child{border-bottom:0}.pcost .crow b{font-size:19px;letter-spacing:1px;text-align:right}
 .proll{margin:8px auto 0;max-width:94%;text-align:center;font:600 15px/1.35 system-ui,sans-serif;color:#dfe8ff;background:rgba(255,255,255,.06);border-radius:12px;padding:7px 10px}
@@ -2485,11 +2486,11 @@ var qrcode = function() {
 }));
 
 </script>
-<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=295c8ed4"><\/script><script src="fx.js?v=295c8ed4"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
-<script type="application/json" id="ptex" data-src="ptex.json?v=295c8ed4"></script>
-<script type="application/json" id="pmod" data-src="pmod.json?v=295c8ed4"></script>
-<script type="application/json" id="smp" data-src="smp.json?v=295c8ed4"></script>
-<script type="application/json" id="nar" data-src="nar.json?v=295c8ed4"></script>
+<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=8937cadb"><\/script><script src="fx.js?v=8937cadb"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
+<script type="application/json" id="ptex" data-src="ptex.json?v=8937cadb"></script>
+<script type="application/json" id="pmod" data-src="pmod.json?v=8937cadb"></script>
+<script type="application/json" id="smp" data-src="smp.json?v=8937cadb"></script>
+<script type="application/json" id="nar" data-src="nar.json?v=8937cadb"></script>
 <script type="application/json" id="narl">{
 "intro1": "Escuchad, colonos. Más allá del mar, una isla aguarda a quienes se atrevan a reclamarla. Que comience la leyenda.",
 "intro2": "Hubo un tiempo en que esta isla no tenía dueño. Hoy, eso va a cambiar.",
@@ -4314,7 +4315,7 @@ function padRender(){
     const ph={setup:'Preparación',roll:'Tira los dados',main:'Construye y comercia',discard:'Se descartan cartas',robber:'Se mueve el ladrón',steal:'Se roba una carta',roadbuilding:'Carreteras gratis',over:'Fin de la partida'}[S.phase]||'';
     h=`<div class="pbox" style="margin:4px auto 0"><div style="font-size:24px;font-weight:800"><i class="dot" style="--pc:${col}"></i> ${esc(S.names[PAD.seat])} <span style="color:#ffd86b">⭐${total}</span></div></div>
     <div class="pturn ${mine?'mine':''}">${mine?'¡Es tu turno!':'Turno de '+esc(S.names[S.cur])}<br><small style="font-weight:400">${ph}</small></div>${S.rl&&S.rl.length&&S.phase!=='setup'?`<div class="proll">🎲 ${S.rl.map(esc).join('<br>')}</div>`:''}`;
-    if(!mine||!S.ctl||S.ctl.ph!=='main'){MINI.mode=null;MINI.g=null;MINI.t=null;}
+    if(!mine||!S.ctl||S.ctl.ph!=='main'){if(MINI.mode!=='look')MINI.mode=null;MINI.g=null;MINI.t=null;}
     h+=mine?padCtlHTML(S):'';
     const showDisc=S.dq===PAD.seat;
     if(showDisc&&!PAD.dsc)PAD.dsc=[0,0,0,0,0];
@@ -4355,7 +4356,7 @@ function padAct(a,d){
     case 'gprev':PAD.guide=Math.max(0,PAD.guide-1);padRender();return;
     case 'gclose':PAD.guide=null;padRender();return;
     case 'mlook':MINI.mode='look';padRender();return;
-    case 'mc':{const c=d.c,id=+d.id;if(MINI.mode==='look'&&c==='h'){padSend({c:'look',id});if(navigator.vibrate)navigator.vibrate(15);return;}if(c==='h')padSend({c:'h',id});else if(c==='v')padSend({c:'v',id,k:MINI.k});else padSend({c:'e',id,k:MINI.k});MINI.mode=null;return;}
+    case 'mc':{const c=d.c,id=+d.id;if(MINI.mode==='look'&&c==='h'){padSend({c:'look',id});MINI.lk=id;if(navigator.vibrate)navigator.vibrate(15);padRender();return;}if(c==='h')padSend({c:'h',id});else if(c==='v')padSend({c:'v',id,k:MINI.k});else padSend({c:'e',id,k:MINI.k});MINI.mode=null;return;}
     case 'mrc':padSend(d.v!=null?{c:d.c,v:+d.v}:{c:d.c});return;
     case 'mmode':MINI.k=d.k;MINI.mode=(d.k==='road'||d.k==='ship')?'e':'v';padRender();return;
     case 'mback':MINI.mode=null;padRender();return;
@@ -4587,7 +4588,8 @@ function diceStep(now,t){
 }
 
 /* ---- cámara de acción ---- */
-function focusCam(x,z,ms,zoom){if(!R3.on||R3.cine||UI.replay)return;R3.foc={x,z,until:performance.now()+(ms||2400),zk:zoom||.72};}
+function focusCam(x,z,ms,zoom){if(!R3.on||R3.cine||UI.replay)return;if(R3.foc&&R3.foc.look&&performance.now()<R3.foc.until)return;R3.foc={x,z,until:performance.now()+(ms||2400),zk:zoom||.72};}
+function lookCam(x,z){if(!R3.on||UI.replay)return;R3.foc={x,z,until:performance.now()+7000,zk:.5,look:true};UI.lastAct=performance.now();}
 function camStep(dt,now){
   const f=R3.foc&&now<R3.foc.until?R3.foc:null,k=Math.min(1,dt*2.6);
   R3.lx=(R3.lx||0)+((f?f.x:R3.pan.x)-(R3.lx||0))*k;R3.lz=(R3.lz==null?6:R3.lz)+((f?f.z:6+R3.pan.z)-(R3.lz==null?6:R3.lz))*k;R3.zk=(R3.zk||1)+((f?f.zk:1)-(R3.zk||1))*k;
@@ -5248,7 +5250,9 @@ function showReact(e,pi){
   d.style.left=(15+Math.random()*70)+'%';document.body.appendChild(d);sfx('land');setTimeout(()=>d.remove(),3200);
 }
 function padReactHTML(){const S=PAD.state;const c=S&&S.cost;const cs=k=>c&&c[k]?RES.map(r=>(RI[r].e).repeat(c[k][r]||0)).join(''):'';
-  let h=`<div class="ptools"><button class="btn tl ${PAD.rx?'on':''}" data-act="prx">💬 …</button><button class="btn tl ${PAD.cst?'on':''}" data-act="pcst">💰 Costes</button><button class="btn tl" data-act="gopen">📖 Reglas</button></div>`;
+  const lkHere=MINI.mode==='look'&&!(S&&S.ctl&&S.ctl.ph==='main');
+  let h=`<div class="ptools"><button class="btn tl ${PAD.rx?'on':''}" data-act="prx">💬 …</button><button class="btn tl ${MINI.mode==='look'?'on':''}" data-act="${MINI.mode==='look'?'mback':'mlook'}">🔍 Mirar</button><button class="btn tl ${PAD.cst?'on':''}" data-act="pcst">💰 Costes</button><button class="btn tl" data-act="gopen">📖 Reglas</button></div>`;
+  if(lkHere&&S&&S.board)h+=`<div class="pbox"><p class="ptip">🔍 Toca una casilla y la tele se acerca</p>${miniHTML(S,'look')}</div>`;
   if(PAD.rx)h+=`<div class="pbub">${REACTS.map(e=>`<button class="btn" data-act="preact" data-e="${e}">${e}</button>`).join('')}</div>`;
   if(PAD.cst&&c)h+=`<div class="pbox pcost">${[['🛣️','Carretera','road'],['🏠','Poblado','settlement'],['🏙️','Ciudad','city'],['🃏','Carta','dev']].concat(c.ship?[['⛵','Barco','ship']]:[]).map(([e,n,k])=>`<div class="crow"><span>${e} ${n}</span><b>${cs(k)}</b></div>`).join('')}<div class="crow" style="opacity:.8"><span>🏦 Banco</span><b>4:1 · puertos 3:1 y 2:1</b></div></div>`;
   return h;}
@@ -5832,7 +5836,7 @@ function ctlSnap(){
 }
 const seenCmd=new Set();
 function remoteCmd(seat,c){
-  if(G&&c&&c.c==='look'){const hx=G.hexes[c.id];if(hx&&typeof focusCam==='function')focusCam(hx.x,hx.y,6000,.5);return;}
+  if(G&&c&&c.c==='look'){const hx=G.hexes[c.id];if(hx)lookCam(hx.x,hx.y);return;}
   if(!G||!c||G.phase==='over'||UI.replay||seat!==G.current||isAI(seat)||UI.rolling)return;
   UI.modal=null;
   try{switch(c.c){
@@ -5859,7 +5863,7 @@ function miniHTML(S,mode){
   const xs=B.hx.map(h=>h[0]),ys=B.hx.map(h=>h[1]),x0=Math.min(...xs)-56,y0=Math.min(...ys)-56,w=Math.max(...xs)+56-x0,hh=Math.max(...ys)+56-y0;
   const hexP=(x,y,s)=>{let p='';for(let i=0;i<6;i++){const a=(60*i-30)*Math.PI/180;p+=`${(x+s*Math.cos(a)).toFixed(1)},${(y+s*Math.sin(a)).toFixed(1)} `;}return p;};
   let s='';
-  B.hx.forEach((h,i)=>{if(h[2]==='sea')return;const col=TC[h[2]]?TC[h[2]][0]:'#888';s+=`<polygon points="${hexP(h[0],h[1],47)}" fill="${col}" stroke="#0b1630" stroke-width="3" ${mode==='h'&&(C.hx||[]).includes(i)?`class="mh" data-act="mc" data-c="h" data-id="${i}"`:''}/>`;
+  B.hx.forEach((h,i)=>{if(h[2]==='sea')return;const col=TC[h[2]]?TC[h[2]][0]:'#888';s+=`<polygon points="${hexP(h[0],h[1],47)}" fill="${col}" stroke="#0b1630" stroke-width="3" ${(mode==='look'||(mode==='h'&&(C.hx||[]).includes(i)))?`class="mh${mode==='look'&&MINI.lk===i?' mlk':''}" data-act="mc" data-c="h" data-id="${i}"`:''}/>`;
     if(h[3])s+=`<circle cx="${h[0]}" cy="${h[1]}" r="14" fill="#f3ead6"/><text x="${h[0]}" y="${h[1]+6}" text-anchor="middle" font-size="16" font-weight="800" fill="${h[3]===6||h[3]===8?'#c0262d':'#222'}">${h[3]}</text>`;
     if(S.rb===i)s+=`<text x="${h[0]+22}" y="${h[1]+8}" font-size="22">🥷</text>`;});
   B.ed.forEach((e,i)=>{const o=S.eo[i];if(o==='.')return;const a=B.vx[e[0]],b=B.vx[e[1]];s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${S.colors[+o]}" stroke-width="8" stroke-linecap="round"/>`;});
@@ -5879,7 +5883,7 @@ function padCtlHTML(S){
   else if(C.ph==='roadbuilding'){MINI.k='road';h+=tip('Carretera gratis: toca un tramo')+miniHTML(S,'e');}
   else if(C.ph==='main'){
     const m=MINI.mode;
-    if(m==='look'){h+=tip('🔍 Toca una casilla y la tele se acerca')+miniHTML(S,'h')+'<button class="btn big" data-act="mback">← Volver</button>';}
+    if(m==='look'){h+=tip('🔍 Toca una casilla y la tele se acerca')+miniHTML(S,'look')+'<button class="btn big" data-act="mback">← Volver</button>';}
     else if(m==='v'||m==='e'){h+=tip({road:'Toca dónde va la carretera',settlement:'Toca dónde va el poblado',city:'Toca el poblado que mejoras',ship:'Toca dónde va el barco'}[MINI.k])+miniHTML(S,m)+'<button class="btn big" data-act="mback">← Volver</button>';}
     else if(m==='plenty'){const sel=MINI.pl||[];h+=`<b>🎁 Año de abundancia</b><p class="ptip">Elige 2 recursos del banco (${sel.length}/2) ${sel.map(r=>RI[r].e).join(' ')}</p><div class="pbk">${RES.map((r,i)=>`<button class="btn" data-act="mpl" data-r="${r}" ${sel.length<2&&C.bank[i]-sel.filter(x=>x===r).length>0?'':'disabled'}>${RI[r].e}</button>`).join('')}</div><button class="btn pri big" data-act="mpldo" ${sel.length===2?'':'disabled'}>Tomar</button><button class="btn big" data-act="mback">← Volver</button>`;}
     else if(m==='mono'){h+=`<b>💰 Monopolio</b><p class="ptip">Todos te dan todas sus cartas de:</p><div class="pbk">${RES.map(r=>`<button class="btn" data-act="mmo" data-r="${r}">${RI[r].e}<small>${RI[r].n}</small></button>`).join('')}</div><button class="btn big" data-act="mback">← Volver</button>`;}
