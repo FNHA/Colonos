@@ -2486,11 +2486,11 @@ var qrcode = function() {
 }));
 
 </script>
-<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=8937cadb"><\/script><script src="fx.js?v=8937cadb"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
-<script type="application/json" id="ptex" data-src="ptex.json?v=8937cadb"></script>
-<script type="application/json" id="pmod" data-src="pmod.json?v=8937cadb"></script>
-<script type="application/json" id="smp" data-src="smp.json?v=8937cadb"></script>
-<script type="application/json" id="nar" data-src="nar.json?v=8937cadb"></script>
+<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=188faa81"><\/script><script src="fx.js?v=188faa81"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
+<script type="application/json" id="ptex" data-src="ptex.json?v=188faa81"></script>
+<script type="application/json" id="pmod" data-src="pmod.json?v=188faa81"></script>
+<script type="application/json" id="smp" data-src="smp.json?v=188faa81"></script>
+<script type="application/json" id="nar" data-src="nar.json?v=188faa81"></script>
 <script type="application/json" id="narl">{
 "intro1": "Escuchad, colonos. Más allá del mar, una isla aguarda a quienes se atrevan a reclamarla. Que comience la leyenda.",
 "intro2": "Hubo un tiempo en que esta isla no tenía dueño. Hoy, eso va a cambiar.",
@@ -2737,6 +2737,7 @@ function newGame(names){
   const deck=[];
   for(let i=0;i<14;i++)deck.push('knight');for(let i=0;i<5;i++)deck.push('vp');
   for(let i=0;i<2;i++){deck.push('road');deck.push('plenty');deck.push('monopoly');}if(mapTypeFor()==='large'){for(let i=0;i<6;i++)deck.push('knight');deck.push('road','plenty','monopoly');}
+  if(b.mapT==='random'){const m=b.hexes.length/19;for(let i=0;i<Math.round(14*(m-1));i++)deck.push('knight');for(let i=0;i<Math.round(2*(m-1));i++)deck.push('road','plenty','monopoly');for(let i=0;i<Math.max(0,Math.round((wantTarget()-10)/2));i++)deck.push('vp');}
   G=Object.assign(b,{
     players:names.map((n,i)=>({name:n,color:COLORS[i],res:zero(),dev:[],newDev:[],knights:0,vpCards:0,roadLen:0,pieces:{road:15,settlement:5,city:4,ship:15}})),
     current:0,phase:'setup',setupIdx:0,setupStep:'settlement',lastSettlement:null,dice:[0,0],rolled:false,
@@ -4013,7 +4014,7 @@ function build3D(){
   const L={pt:[],okt:[],rk:[],trunk:[],tA:[],tB:[],tC:[],tcol:[],oak:[],ocol:[],otr:[],body:[],head:[],wheat:[],wcol:[],hump:[],hcol:[],brick:[],bcol:[],rock:[],dune:[],grass:[],gcol:[],flow:[],fcol:[]};
   const green=['#173f2a','#1d4a30','#123626','#24543a','#1a4536','#2b5a3a'],oakc=['#d9822b','#c4521f','#e8a33a','#b83a1c','#f0b84a','#9a6a2a','#7a8a2c'],gold=['#e8c64a','#d6a92a','#f0d868','#dcb43a'],clay=['#c9794e','#b8683c','#d4855c','#a9562c'],brk=['#c25a2e','#d26a3a','#b24d24'],grs=['#7d8a32','#9a9238','#5f7a2a','#b09a3e'],flw=['#ffe066','#ffffff','#c9a7ff','#ff9db0'];
   const mesh=(geo,mat,x,y,z,sx,sy,sz,ry,cast)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);if(ry)m.rotation.y=ry;m.castShadow=cast!==false;m.receiveShadow=true;return m;};
-  const D=n=>Math.max(1,Math.round(n*Q.dens*.62));let rnd;
+  const lk=Math.min(1,Math.pow(22/Math.max(19,G.hexes.filter(h=>isLand(h)).length),.7)),D=n=>Math.max(1,Math.round(n*Q.dens*.62*lk));let rnd;
   const SC=(n,minD,m,ac,r0)=>{r0=r0||17;const out=[];let k=0;while(out.length<n&&k++<n*6+20){const p=scatter(rnd,1,0,m,ac)[0];if(p&&Math.hypot(p.x,p.y)>=r0&&out.every(o=>Math.hypot(o.x-p.x,o.y-p.y)>=minD))out.push(p);}return out;};
   G.hexes.forEach(h=>{
     if(h.terrain==='sea')return;if(h.terrain==='fog'){fogTile(h,st);return;}
@@ -4107,7 +4108,7 @@ function build3D(){
       const disc=new THREE.Mesh(new THREE.CylinderGeometry(14.6,15.2,2.6,40),m3('#e5d4a2',{roughness:.5}));disc.position.y=1.3;disc.castShadow=true;disc.receiveShadow=true;
       const nt=numTex(h.num,h.terrain),fm=new THREE.MeshStandardMaterial({map:nt,color:0xa8a8a8,emissiveMap:nt,emissive:new THREE.Color(.3,.29,.27),roughness:.6,transparent:true,envMapIntensity:.4});
       const face=new THREE.Mesh(new THREE.CircleGeometry(13.8,40),fm);face.rotation.x=-Math.PI/2;face.position.y=2.65;
-      tk.add(disc,face);st.add(tk);R3.tokens.push({g:tk,face,disc,id:h.id});
+      tk.add(disc,face);{const ks=Math.min(1.45,Math.max(1,Math.pow(R3.boardK||1,.55)));tk.scale.set(ks,1,ks);}st.add(tk);R3.tokens.push({g:tk,face,disc,id:h.id});
     }
   });
   const W=m3('#ffffff');
@@ -4248,7 +4249,7 @@ function snapshot(){
   const dq=G.phase==='discard'?G.discardQueue[0]:-1;
   return {v:1,board:boardSnap(),vo:G.verts.map(v=>v.owner===null?'.':v.owner+(v.type==='c'?'c':'s')),eo:G.edges.map(e=>e.owner===null?'.':String(e.owner)),rb:G.robber,ctl:ctlSnap(),names:G.players.map(p=>p.name),colors:G.players.map(p=>p.color),cur:G.current,phase:G.phase,dq,
     need:dq>=0?Math.floor(cardCount(G.players[dq])/2):0,
-    pub:G.players.map((p,i)=>pubVP(i)),round:G.round||0,cost:{road:CST('road'),settlement:CST('settlement'),city:CST('city'),dev:CST('dev'),ship:G.mapT==='explore'?CST('ship'):null},rl:(()=>{for(let i=G.log.length-1;i>=0&&i>G.log.length-16;i--){const l=G.log[i];if(typeof l==='string'&&/^🎲 .* saca \d+/.test(l)){const o=[l.replace(/^🎲\s*/,'')],n=G.log[i+1];if(typeof n==='string'&&/^🎲 \d+:/.test(n))o.push(n.replace(/^🎲\s*\d+:\s*/,''));return o;}}return [];})(),teams:G.teams||0,mis:G.players.map(p=>p.mis&&MIS[p.mis.k]?{t:MIS[p.mis.k].t,d:p.mis.done}:null),
+    pub:G.players.map((p,i)=>pubVP(i)),round:G.round||0,tgt:G.target||10,cost:{road:CST('road'),settlement:CST('settlement'),city:CST('city'),dev:CST('dev'),ship:G.mapT==='explore'?CST('ship'):null},rl:(()=>{for(let i=G.log.length-1;i>=0&&i>G.log.length-16;i--){const l=G.log[i];if(typeof l==='string'&&/^🎲 .* saca \d+/.test(l)){const o=[l.replace(/^🎲\s*/,'')],n=G.log[i+1];if(typeof n==='string'&&/^🎲 \d+:/.test(n))o.push(n.replace(/^🎲\s*\d+:\s*/,''));return o;}}return [];})(),teams:G.teams||0,mis:G.players.map(p=>p.mis&&MIS[p.mis.k]?{t:MIS[p.mis.k].t,d:p.mis.done}:null),
     offers:(UI.offers||[]).map(o=>({id:o.id,from:o.from,to:o.to,give:RES.map(r=>o.g[r]),get:RES.map(r=>o.t[r])})),
     hands:G.players.map(p=>{const d=[0,0,0,0];p.dev.forEach(t=>{const k=DEVK.indexOf(t);if(k>=0)d[k]++;});return {r:RES.map(k=>p.res[k]),d,n:p.newDev.length,vp:p.vpCards};})};
 }
@@ -4333,7 +4334,7 @@ function padRender(){
     const ms=(S.mis||[])[PAD.seat];if(ms)h+=`<div class="pbox" style="padding:10px"><b>🎯 Tu misión secreta:</b> ${ms.t} ${ms.d?'✅ <b>¡Cumplida! +1</b>':''}</div>`;
     if(S.teams)h+=`<div class="pbox" style="padding:10px">👥 Tu compañero: <b style="color:${S.colors[(PAD.seat+2)%4]}">${esc(S.names[(PAD.seat+2)%4])}</b>${S.ctl&&S.phase==='main'?`<div class="pbk" style="margin-top:6px">${RES.map(r=>`<button class="btn" data-act="pgift" data-r="${r}">🎁${RI[r].e}</button>`).join('')}</div>`:''}</div>`;
     h=h+x;h+=`<div class="row" style="justify-content:center;margin:18px 0 26px"><button class="btn" style="font-size:13px;opacity:.7;padding:6px 12px" data-act="pchg">Cambiar de jugador</button></div>`;}
-  if(PAD.guide!=null){const G2=GUIDE[PAD.guide];h=`<div class="pbox"><p style="opacity:.7;margin:0">Cómo se juega · ${PAD.guide+1}/${GUIDE.length}</p><div style="font-size:54px;margin:8px 0">${G2[0]}</div><h2 style="margin:4px 0 8px">${G2[1]}</h2><p style="font-size:18px;line-height:1.45">${G2[2]}</p><div class="row" style="gap:8px;justify-content:center;margin-top:12px">${PAD.guide>0?'<button class="btn big" data-act="gprev">←</button>':''}${PAD.guide<GUIDE.length-1?'<button class="btn pri big" data-act="gnext">Siguiente →</button>':'<button class="btn pri big" data-act="gclose">¡Entendido!</button>'}</div><button class="btn" style="margin-top:10px" data-act="gclose">Cerrar</button></div>`;}
+  if(PAD.guide!=null){const G2=GUIDE[PAD.guide].slice();G2[2]=G2[2].replace('10 puntos',((S&&S.tgt)||10)+' puntos');h=`<div class="pbox"><p style="opacity:.7;margin:0">Cómo se juega · ${PAD.guide+1}/${GUIDE.length}</p><div style="font-size:54px;margin:8px 0">${G2[0]}</div><h2 style="margin:4px 0 8px">${G2[1]}</h2><p style="font-size:18px;line-height:1.45">${G2[2]}</p><div class="row" style="gap:8px;justify-content:center;margin-top:12px">${PAD.guide>0?'<button class="btn big" data-act="gprev">←</button>':''}${PAD.guide<GUIDE.length-1?'<button class="btn pri big" data-act="gnext">Siguiente →</button>':'<button class="btn pri big" data-act="gclose">¡Entendido!</button>'}</div><button class="btn" style="margin-top:10px" data-act="gclose">Cerrar</button></div>`;}
   else if(STANDALONE&&!(S&&PAD.seat!=null&&PAD.seat>=-2&&S.phase))h+=`<div style="text-align:center;margin:10px 0 18px"><button class="btn" data-act="gopen">📖 Cómo se juega</button></div>`;
   $('#pad').innerHTML=h;
 }
@@ -4978,7 +4979,7 @@ function aiStep(){
 }
 
 /* ---- menú con opciones ---- */
-const MO=UI.menu;MO.ai=MO.ai||[0,0,0,0,0,0];MO.opts=MO.opts||{events:true,heroes:true,dragon:true,target:10,timer:0};
+const MO=UI.menu;MO.ai=MO.ai||[0,0,0,0,0,0,0,0];MO.opts=MO.opts||{events:true,heroes:true,dragon:true,target:10,timer:0};
 function menuHTML(){const h=menuHTML1();if(!STANDALONE||PAD.on)return h;
   return `<div style="display:flex;gap:18px;align-items:center;justify-content:center">${h}<div class="panel" style="width:250px;padding:16px;text-align:center"><b style="font-size:17px">📱 Uníos con el móvil</b><div style="width:200px;height:200px;margin:10px auto;border-radius:12px;overflow:hidden;box-shadow:0 0 0 5px #fff;background:#fff">${qrSVG()}</div><div style="font-size:13px;opacity:.85;line-height:1.4">Escanead y elegid jugador.<br>Vuestras cartas, solo en vuestro móvil.</div><div id="qrmini" style="margin-top:8px;font-size:14px;font-weight:800;color:#7dffb0">${qrMiniTxt()}</div></div></div>`;}
 function qrMiniTxt(){const n=NET.phones||0;const up=(NET.links||[]).some(x=>x==='up');return !up?'<span style="color:#ffd23a">⏳ Conectando…</span>':n?`✅ ${n} móvil${n>1?'es':''} conectado${n>1?'s':''}`:'Esperando móviles…';}
@@ -4990,7 +4991,7 @@ function menuHTML1(){
   return `<div class="panel menu" style="width:660px"><div class="mtitle">COLONOS</div><div class="msub">Construye, comercia y conquista la isla.</div>
   <div class="row" style="margin:0 0 8px">Jugadores: ${ns}</div>${rows}
   <div class="opts">${ck('events','📜 Eventos')}${ck('heroes','🧙 Personajes')}${ck('dragon','🐉 Dragón')}
-  <label class="opt">⭐ Ganar con <select id="op_target"><option value="10" ${o.target===10?'selected':''}>10 puntos</option><option value="7" ${o.target===7?'selected':''}>7 (rápida)</option></select></label><label class="opt">🎮 Modo <select id="op_mode"><option value="">Normal</option><option value="quick" ${o.quick?'selected':''}>⚡ Rápida 30 min</option><option value="long" ${o.long?'selected':''}>🏝️ Partida larga (islas por descubrir)</option><option value="teams" ${o.teams?'selected':''}>👥 Equipos 2 contra 2</option></select></label><label class="opt">🗺️ Isla <select id="op_theme">${Object.entries(THEMES).map(([k,t])=>`<option value="${k}" ${(o.theme||'normal')===k?'selected':''}>${t.n}</option>`).join('')}</select></label><label class="opt"><input type="checkbox" id="op_mis" ${o.missions!==false?'checked':''}> 🎯 Misiones</label><label class="opt"><input type="checkbox" id="op_fr" ${o.friendly!==false?'checked':''}> 🤝 Ladrón amable</label>
+  <label class="opt">⭐ Ganar con <select id="op_target">${[6,7,8,10,12,14,16,18,20].map(t=>`<option value="${t}" ${(+o.target||10)===t?'selected':''}>${t} puntos</option>`).join('')}</select></label><label class="opt">🎮 Modo <select id="op_mode"><option value="">Normal</option><option value="quick" ${o.quick?'selected':''}>⚡ Rápida 30 min</option><option value="long" ${o.long?'selected':''}>🏝️ Partida larga (13 puntos o más)</option><option value="teams" ${o.teams?'selected':''}>👥 Equipos 2 contra 2</option></select></label><label class="opt">🗺️ Isla <select id="op_theme">${Object.entries(THEMES).map(([k,t])=>`<option value="${k}" ${(o.theme||'normal')===k?'selected':''}>${t.n}</option>`).join('')}</select></label><label class="opt"><input type="checkbox" id="op_mis" ${o.missions!==false?'checked':''}> 🎯 Misiones</label><label class="opt"><input type="checkbox" id="op_fr" ${o.friendly!==false?'checked':''}> 🤝 Ladrón amable</label>
   <label class="opt">⏳ Turno <select id="op_timer">${[0,60,90,120].map(t=>`<option value="${t}" ${o.timer===t?'selected':''}>${t?t+' s':'sin límite'}</option>`).join('')}</select></label>${typeof mapOptHTML==='function'?mapOptHTML():''}</div>
   <div class="row"><button class="btn pri" data-act="start">▶ Empezar</button><button class="btn" data-act="qr">📱 QR para unirse</button><button class="btn" data-act="tut">🎓 Tutorial</button>${STANDALONE?'':'<button class="btn" data-act="padmode">📱 Soy jugador</button>'}${saved?'<button class="btn" data-act="continue">↩ Continuar</button>':''}${G?'<button class="btn" data-act="close">Cancelar</button>':''}</div></div>`;
 }
@@ -5003,6 +5004,7 @@ function readNames(){
 }
 function setupRules(){
   const m=UI.menu;G.opts=Object.assign({},m.opts);G.target=G.opts.target||10;G.turnN=0;G.dragonT=0;G.ev=null;
+  {const T=wantTarget(),x=Math.max(0,T-10);G.players.forEach(p=>{p.pieces={road:15+2*x,settlement:5+Math.ceil(x/2),city:4+Math.ceil(x/2),ship:15+x};});}
   G.players.forEach((p,i)=>{p.ai=m.ai[i]||0;p.hvp=0;if(p.ai&&!/🤖/.test(p.name)&&/^Jugador/.test(p.name))p.name='Bot '+(i+1);});
   if(G.opts.heroes){const ks=shuffle(Object.keys(HEROES));G.players.forEach((p,i)=>{p.hero=ks[i%ks.length];if(p.hero==='general')p.knights=1;});UI.modal='heroes';const gid=G.id;setTimeout(()=>{if(G&&G.id===gid&&UI.modal==='heroes'){UI.modal=null;try{renderAll();}catch(e){}try{aiSchedule();}catch(e){}}},12000);}
 }
@@ -5012,34 +5014,51 @@ function heroesHTML(){
 
 
 /* ================= TANDA 3: mapas, barcos y móvil ================= */
-COLORS.push('#f59e0b','#10b981');
-const MAXP=[3,4,5,6];
-while(UI.menu.names.length<6)UI.menu.names.push('Jugador '+(UI.menu.names.length+1));
+COLORS.push('#f59e0b','#10b981','#ff6fb5','#22d3ee');
+const MAXP=[3,4,5,6,7,8];
+while(UI.menu.names.length<8)UI.menu.names.push('Jugador '+(UI.menu.names.length+1));
 MO.opts.map=MO.opts.map||'auto';
 COST.ship={wood:1,sheep:1};
 TC.sea=['#2f7fb5','#1b4f75'];TC.fog=['#dfe6ee','#9aa8b8'];
-const MAPN={auto:'Automático',classic:'Clásico',large:'Grande',explore:'Islas por descubrir'};
+const MAPN={auto:'Aleatorio (a medida)',classic:'Clásico fijo',large:'Grande fijo',explore:'Islas por descubrir'};
 function mapOptHTML(){const o=UI.menu.opts;return `<label class="opt">🗺️ Mapa <select id="op_map">${Object.keys(MAPN).map(k=>`<option value="${k}" ${o.map===k?'selected':''}>${MAPN[k]}</option>`).join('')}</select></label>`;}
 function readMapOpts(){const e=document.getElementById('op_map');if(e)UI.menu.opts.map=e.value;}
-function mapTypeFor(){const m=UI.menu.opts.map||'auto';if(UI.menu.opts.long&&m==='auto')return 'explore';return m==='auto'?(UI.menu.n>4?'large':'classic'):m;}
+function mapTypeFor(){const m=UI.menu.opts.map||'auto';return m==='auto'?'random':m;}
+function wantTarget(){const o=UI.menu.opts||{};let t=+o.target||10;if(o.quick)t=8;else if(o.long&&t<=10)t=13;return t;}
+function landCountFor(P,T){let n=P<=3?17:P===4?19:19+5.6*(P-4);n*=T>10?Math.pow(T/10,.8):Math.pow(T/10,.45);return Math.max(15,Math.min(72,Math.round(n)));}
+function randomShape(N){
+  const key=(q,r)=>q+','+r,L=new Map([[key(0,0),[0,0]]]),D=[[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]],sg=Math.sqrt(N)*.62;
+  const nb=(q,r)=>D.reduce((c,[a,b])=>c+(L.has(key(q+a,r+b))?1:0),0);
+  while(L.size<N){const cand=new Map();L.forEach(([q,r])=>D.forEach(([a,b])=>{const k=key(q+a,r+b);if(!L.has(k))cand.set(k,[q+a,r+b]);}));
+    let tot=0;const ws=[...cand.values()].map(([q,r])=>{const n=nb(q,r),d=(Math.abs(q)+Math.abs(r)+Math.abs(q+r))/2,w=Math.pow(n,2.4)*Math.exp(-d*d/(2*sg*sg))*(.6+Math.random()*.8);tot+=w;return [q,r,w];});
+    let x=Math.random()*tot;for(const [q,r,w] of ws){x-=w;if(x<=0){L.set(key(q,r),[q,r]);break;}}}
+  let ch=true;while(ch){ch=false;const cand=new Map();L.forEach(([q,r])=>D.forEach(([a,b])=>{const k=key(q+a,r+b);if(!L.has(k))cand.set(k,[q+a,r+b]);}));cand.forEach(([q,r],k)=>{if(nb(q,r)>=5){L.set(k,[q,r]);ch=true;}});}
+  return [...L.values()];
+}
 const isLand=h=>h.terrain!=='sea'&&h.terrain!=='fog';
 const landEdge=e=>e.hexes.some(h=>isLand(G.hexes[h]));
 const waterEdge=e=>e.hexes.length===1&&!isLand(G.hexes[e.hexes[0]])||e.hexes.some(h=>!isLand(G.hexes[h]));
 
 function genBoard2(type){
   const hexes=[],push=(q,r,land)=>hexes.push({id:hexes.length,q,r,x:S*SQ3*(q+r/2),y:S*1.5*r,terrain:land?'desert':'fog',num:0,v:[],land});
-  if(type==='large'){const L=[3,4,5,6,5,4,3];for(let i=0;i<7;i++){const r=i-3,n=L[i],q0=Math.round(-(n-1)/2-r/2-.5);for(let k=0;k<n;k++)push(q0+k,r,true);}
+  if(type==='random'){const P=UI.menu.n||4,T=wantTarget();randomShape(landCountFor(P,T)).forEach(([q,r])=>push(q,r,true));const mx=hexes.reduce((s,h)=>s+h.x,0)/hexes.length,my=hexes.reduce((s,h)=>s+h.y,0)/hexes.length;hexes.forEach(h=>{h.x-=mx;h.y-=my;});}
+  else if(type==='large'){const L=[3,4,5,6,5,4,3];for(let i=0;i<7;i++){const r=i-3,n=L[i],q0=Math.round(-(n-1)/2-r/2-.5);for(let k=0;k<n;k++)push(q0+k,r,true);}
     const mx=hexes.reduce((s,h)=>s+h.x,0)/hexes.length;hexes.forEach(h=>{h.x-=mx;});}
   else{const R=type==='explore'?3:2;for(let q=-R;q<=R;q++)for(let r=-R;r<=R;r++){if(Math.abs(q+r)>R)continue;push(q,r,Math.max(Math.abs(q),Math.abs(r),Math.abs(q+r))<=2);}}
   const land=hexes.filter(h=>h.land);
-  const T=type==='large'?{wood:6,sheep:6,wheat:6,brick:5,ore:5,desert:2}:{wood:4,sheep:4,wheat:4,brick:3,ore:3,desert:1};
+  let T=type==='large'?{wood:6,sheep:6,wheat:6,brick:5,ore:5,desert:2}:{wood:4,sheep:4,wheat:4,brick:3,ore:3,desert:1};
+  if(type==='random'){const N=land.length,dz=Math.max(1,Math.round(N/19)),R=N-dz,fr={wood:4/18,sheep:4/18,wheat:4/18,brick:3/18,ore:3/18};T={desert:dz};let used=0;const rem=[];Object.keys(fr).forEach(k=>{const x=R*fr[k];T[k]=Math.floor(x);used+=T[k];rem.push([k,x-T[k]]);});rem.sort((a,b)=>b[1]-a[1]);for(let i=0;used<R;i++,used++)T[rem[i%rem.length][0]]++;}
   const terr=shuffle(Object.keys(T).flatMap(k=>Array(T[k]).fill(k)));
-  const nums=type==='large'?[2,2,3,3,3,4,4,4,5,5,5,6,6,6,8,8,8,9,9,9,10,10,10,11,11,11,12,12]:[2,3,3,4,4,5,5,6,6,8,8,9,9,10,10,11,11,12];
+  let nums=type==='large'?[2,2,3,3,3,4,4,4,5,5,5,6,6,6,8,8,8,9,9,9,10,10,10,11,11,11,12,12]:[2,3,3,4,4,5,5,6,6,8,8,9,9,10,10,11,11,12];
+  if(type==='random'){const R=terr.filter(t=>t!=='desert').length,base=[2,3,3,4,4,5,5,6,6,8,8,9,9,10,10,11,11,12];nums=[];while(nums.length<R)nums.push(...shuffle(base));nums=nums.slice(0,R);}
   let assign,ok=false,tries=0;
   while(!ok&&tries<1500){tries++;const ns=shuffle(nums);let k=0;assign=terr.map(t=>t==='desert'?0:ns[k++]);ok=true;
     for(let i=0;i<land.length&&ok;i++)for(let j=i+1;j<land.length&&ok;j++){
       if(!(assign[i]===6||assign[i]===8)||!(assign[j]===6||assign[j]===8))continue;
       const dq=land[i].q-land[j].q,dr=land[i].r-land[j].r;if((Math.abs(dq)+Math.abs(dr)+Math.abs(dq+dr))/2===1)ok=false;}}
+  if(!ok){const red=x=>x===6||x===8,adj=(i,j)=>{const dq=land[i].q-land[j].q,dr=land[i].r-land[j].r;return (Math.abs(dq)+Math.abs(dr)+Math.abs(dq+dr))/2===1;};
+    for(let it=0;it<4000;it++){let bad=-1;for(let i=0;i<land.length&&bad<0;i++)if(red(assign[i]))for(let j=0;j<land.length;j++)if(j!==i&&red(assign[j])&&adj(i,j)){bad=i;break;}if(bad<0)break;
+      const c=Math.floor(Math.random()*land.length);if(assign[c]&&!red(assign[c])&&!land.some((_,j)=>j!==bad&&red(assign[j])&&adj(c,j))){const t=assign[c];assign[c]=assign[bad];assign[bad]=t;}}}
   land.forEach((h,i)=>{h.terrain=terr[i];h.num=assign[i];});
   const verts=[],vmap=new Map(),edges=[],emap=new Map();
   hexes.forEach(h=>{
@@ -5052,7 +5071,8 @@ function genBoard2(type){
   });
   const coast=edges.filter(e=>{const l=e.hexes.filter(i=>hexes[i].land);return l.length===1&&(e.hexes.length===1||!hexes[e.hexes.find(i=>!hexes[i].land)].land);});
   coast.forEach(e=>{e.mx=(verts[e.a].x+verts[e.b].x)/2;e.my=(verts[e.a].y+verts[e.b].y)/2;e.ang=Math.atan2(e.my,e.mx);});coast.sort((a,b)=>a.ang-b.ang);
-  const np=type==='large'?11:9,ptypes=shuffle(type==='large'?['any','any','any','any','any','wood','brick','sheep','sheep','wheat','ore']:['any','any','any','any','wood','brick','sheep','wheat','ore']);
+  let np=type==='large'?11:9,ptypes=shuffle(type==='large'?['any','any','any','any','any','wood','brick','sheep','sheep','wheat','ore']:['any','any','any','any','wood','brick','sheep','wheat','ore']);
+  if(type==='random'){np=Math.max(9,Math.round(coast.length/3.4));const pr=['wood','brick','sheep','wheat','ore'];ptypes=[];for(let i=0;i<np;i++)ptypes.push(i%9<4?'any':pr[(i+Math.floor(i/9))%5]);ptypes=shuffle(ptypes);}
   const ports=[];
   for(let i=0;i<np;i++){const e=coast[Math.round(i*coast.length/np)%coast.length],h=hexes[e.hexes.find(j=>hexes[j].land)];
     let dx=e.mx-h.x,dy=e.my-h.y;const L=Math.hypot(dx,dy);dx/=L;dy/=L;const t=ptypes[i];
@@ -5060,7 +5080,7 @@ function genBoard2(type){
   hexes.forEach(h=>{delete h.land;});
   const desert=hexes.find(h=>h.terrain==='desert').id;
   const ext=Math.max(...hexes.map(h=>Math.hypot(h.x,h.y)))+S;
-  const extra={mapT:type,bankN:type==='large'?24:19,ext,robber:desert};
+  const extra={mapT:type,bankN:type==='large'?24:type==='random'?Math.max(19,Math.round(19+(hexes.length-19)*.45)):19,ext,robber:desert};
   if(type==='explore'){extra.fogPool=shuffle(['sea','sea','sea','sea','sea','sea','sea','sea','sea','wood','wood','sheep','sheep','wheat','wheat','brick','ore','ore']);extra.fogNums=shuffle([3,4,5,6,8,9,10,11,5]);}
   return Object.assign({hexes,verts,edges,ports},extra);
 }
@@ -5091,9 +5111,20 @@ function fogTile(h,st){
   const g=geos(),m=new THREE.Mesh(g.tile,new THREE.MeshStandardMaterial({color:col3('#e8eef6'),transparent:true,opacity:.55,roughness:1}));m.position.set(h.x,-6,h.y);m.scale.set(.98,.5,.98);st.add(m);
   if(R3.cloudT)for(let i=0;i<2;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:R3.cloudT,color:col3('#f2f5fa'),transparent:true,depthWrite:false,opacity:.8}));s.scale.set(80,34,1);s.position.set(h.x+(i?14:-12),10+i*8,h.y+(i?-8:8));st.add(s);}
 }
+/* espuma y aguas poco profundas con la forma real de la isla */
+function coastFit(){
+  if(!R3.foam||!R3.shl||!G||typeof document==='undefined')return;
+  const land=G.hexes.filter(h=>isLand(h)||h.terrain==='fog');if(!land.length)return;
+  const Sz=Math.ceil(((G.ext||214)+130)*2/50)*50,N=1024,f=N/Sz;
+  const hexPath=(g,x,y,r)=>{g.beginPath();for(let i=0;i<6;i++){const a=(60*i-30)*Math.PI/180;g.lineTo((x/Sz+.5)*N+r*f*Math.cos(a),(y/Sz+.5)*N+r*f*Math.sin(a));}g.closePath();};
+  const mk=(draw)=>{const c=cvs(N),g=c.getContext('2d');draw(g);return tex(c);};
+  const shT=mk(g=>{g.filter='blur('+Math.round(22*f*2)+'px)';g.fillStyle='rgba(40,165,175,.55)';land.forEach(h=>{hexPath(g,h.x,h.y,S*1.55);g.fill();});g.filter='none';});
+  const fmT=mk(g=>{g.filter='blur('+Math.max(2,Math.round(5*f*2))+'px)';g.fillStyle='rgba(255,255,255,.85)';land.forEach(h=>{hexPath(g,h.x,h.y,S*1.12);g.fill();});g.filter='none';g.globalCompositeOperation='destination-out';g.fillStyle='#000';land.forEach(h=>{hexPath(g,h.x,h.y,S*.99);g.fill();});});
+  [[R3.foam,fmT],[R3.shl,shT]].forEach(([m,t])=>{if(m.material.map&&m.material.map!==t)m.material.map.dispose();m.material.map=t;m.material.needsUpdate=true;m.geometry.dispose();m.geometry=new THREE.PlaneGeometry(Sz,Sz);m.scale.setScalar(1);});
+}
 function fitBoard(){
   const k=(G.ext||214)/214;R3.base=575*Math.max(1,k*1.05);R3.td=R3.base;R3.dist=R3.base;R3.boardK=k;
-  if(R3.foam)R3.foam.scale.setScalar(Math.max(1,k));if(R3.shl)R3.shl.scale.setScalar(Math.max(1,k));
+  try{coastFit();}catch(e){if(R3.foam)R3.foam.scale.setScalar(Math.max(1,k));if(R3.shl)R3.shl.scale.setScalar(Math.max(1,k));}
   const xs=G.hexes.map(h=>h.x).concat(G.ports.map(p=>p.x)),ys=G.hexes.map(h=>h.y).concat(G.ports.map(p=>p.y));
   const x0=Math.min(...xs)-62,x1=Math.max(...xs)+62,y0=Math.min(...ys)-62,y1=Math.max(...ys)+62;
   const sv=$('#svg');if(sv)sv.setAttribute('viewBox',`${x0} ${y0} ${x1-x0} ${y1-y0}`);
@@ -5923,7 +5954,7 @@ initRoom();
 log=(f=>m=>{f(m);try{epicHook(m);}catch(e){}})(log);
 steal=(f=>vi=>{const p=cur(),v=G.players[vi];if(G&&G.weather==='fog'){const a=Object.assign({},p.res),b=Object.assign({},v.res);f(vi);Object.assign(p.res,a);Object.assign(v.res,b);log('🌫️ La niebla impide robar');toast('🌫️ La niebla impide robar');return;}const b0=RES.reduce((a,r)=>a+p.res[r],0);f(vi);if(RES.reduce((a,r)=>a+p.res[r],0)>b0){try{rivalNote(p.name,v.name);}catch(e){}if(p.persona)personaSay(G.current);}})(steal);
 checkWin=(f=>()=>{try{misCheck();}catch(e){}if(G&&G.teams&&G.phase!=='over'){const i=G.current,j=(i+2)%4,t=totalVP(i)+totalVP(j);if(t>=Math.round((G.target||10)*1.5)){G.phase='over';G.winner=i;log(`🏆 El equipo de ${cur().name} y ${G.players[j].name} gana con ${t} puntos`);sfx('win');}}else f();if(G&&G.phase==='over')try{histAdd();}catch(e){}})(checkWin);
-setupRules=(f=>()=>{f();const o=G.opts||{};if(o.long){G.target=G.players.length>4?14:13;}if(o.quick){G.target=8;if(!o.timer)G.opts.timer=90;G.players.forEach(p=>{['wood','brick','sheep','wheat'].forEach(r=>p.res[r]=(p.res[r]||0)+1);});}
+setupRules=(f=>()=>{f();const o=G.opts||{};G.target=wantTarget();if(o.quick){if(!o.timer)G.opts.timer=90;G.players.forEach(p=>{['wood','brick','sheep','wheat'].forEach(r=>p.res[r]=(p.res[r]||0)+1);});}
   if(o.missions!==false)misAssign();G.teams=o.teams&&G.players.length===4?1:0;
   let k=0;const per=shuffle(PERSONAS.map((x,i)=>i+1));G.players.forEach(p=>{if(p.ai&&/^Bot \d/.test(p.name)){p.persona=per[k++%per.length];p.name=PERSONAS[p.persona-1].n;}});
   try{const th=THEMES[o.theme||'normal'];if(R3.sc)R3.sc.traverse(m=>{if(m.isMesh&&m.geometry&&m.geometry.parameters&&m.geometry.parameters.width===8000)m.material.color.set(th.sea||'#0f3247');});}catch(e){}})(setupRules);
