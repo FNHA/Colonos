@@ -2513,11 +2513,11 @@ var qrcode = function() {
 }));
 
 </script>
-<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=dc6d22db"><\/script><script src="fx.js?v=dc6d22db"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
-<script type="application/json" id="ptex" data-src="ptex.json?v=dc6d22db"></script>
-<script type="application/json" id="pmod" data-src="pmod.json?v=dc6d22db"></script>
-<script type="application/json" id="smp" data-src="smp.json?v=dc6d22db"></script>
-<script type="application/json" id="nar" data-src="nar.json?v=dc6d22db"></script>
+<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=81437f09"><\/script><script src="fx.js?v=81437f09"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
+<script type="application/json" id="ptex" data-src="ptex.json?v=81437f09"></script>
+<script type="application/json" id="pmod" data-src="pmod.json?v=81437f09"></script>
+<script type="application/json" id="smp" data-src="smp.json?v=81437f09"></script>
+<script type="application/json" id="nar" data-src="nar.json?v=81437f09"></script>
 <script type="application/json" id="narl">{
 "intro1": "Escuchad, colonos. Más allá del mar, una isla aguarda a quienes se atrevan a reclamarla. Que comience la leyenda.",
 "intro2": "Hubo un tiempo en que esta isla no tenía dueño. Hoy, eso va a cambiar.",
@@ -2702,7 +2702,7 @@ const DEVN={
 const DEVVP={n:'Punto oculto',e:'🏆',l:'Vale 1 punto de victoria ⭐ desde que la compras. No se juega ni te la pueden robar, y los demás no la ven: en la tele solo cuentan tus puntos públicos. Si con tus puntos ocultos llegas al objetivo en tu turno, ganas por sorpresa.'};
 const DEVRULE='Se compran con 🐑 + 🌾 + ⛰️. Solo puedes jugar una carta por turno, y no la del mismo turno en que la compras.';
 function devInfoHTML(cls){return `<div class="${cls||'devinfo'}">`+Object.keys(DEVN).map(k=>DEVN[k]).concat([DEVVP]).map(c=>`<div class="dvrow"><span class="dvi">${c.e}</span><span><b>${c.n}</b><br><small>${c.l}</small></span></div>`).join('')+`<p class="dvnote">${DEVRULE}</p></div>`;}
-const COLORS=['#e11d48','#2f7bff','#f1f5f9','#b05cff'];
+const COLORS=['#e11d48','#2f7bff','#8f9aa6','#b05cff'];
 const KEY='colonos-save-v1';
 const S=48,SQ3=Math.sqrt(3);
 let G=null;
@@ -3262,7 +3262,7 @@ function renderModal(){
   m.innerHTML=h;m.style.display=h?'flex':'none';
 }
 function save(){try{if(G&&G.phase!=='over')localStorage.setItem(KEY,JSON.stringify(G));else localStorage.removeItem(KEY);}catch(e){}}
-function loadSave(){try{const s=localStorage.getItem(KEY);return s?JSON.parse(s):null;}catch(e){return null;}}
+function loadSave(){try{const s=localStorage.getItem(KEY);const g=s?JSON.parse(s):null;if(g&&g.players)g.players.forEach(p=>{if(p.color==='#f1f5f9')p.color='#8f9aa6';});return g;}catch(e){return null;}}
 /* modo tele a pantalla completa: con móviles conectados, los paneles sobran */
 function tvFull(){const on=!!(STANDALONE&&G&&!PAD.on&&(NET.phones||0)>0&&UI.full!==false);if(document.body.classList.contains('tvfull')!==on){document.body.classList.toggle('tvfull',on);R3.W=on?1008:568;R3.H=on?518:456;try{R3.resize&&R3.resize();}catch(e){}}
   const vc=document.getElementById('vctl');if(vc&&!document.getElementById('nbtn')&&!PAD.on){const cb=document.createElement('button');cb.id='cbtn';cb.className='ib';cb.dataset.act='clrui';cb.title='Colores claros / realista';cb.textContent=CLR.on?'🎨':'📷';vc.appendChild(cb);const nb=document.createElement('button');nb.id='nbtn';nb.className='ib';nb.dataset.act='nightui';nb.title='Modo nocturno';nb.textContent='🌙';vc.appendChild(nb);if(LS.get('colonos-night',0))document.body.classList.add('nightui');}
