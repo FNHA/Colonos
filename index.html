@@ -161,7 +161,9 @@ body.padmode #wrap,body.padmode #rot{display:none!important}
 <style id="tvfullcss">.tvfull #left,.tvfull #right,.tvfull #foot{display:none!important}.tvfull #boardwrap{left:8px!important;top:52px!important;width:1008px!important;height:518px!important}
 #sbar{position:absolute;left:16px;right:16px;top:528px;height:36px;display:none;gap:8px;justify-content:center;align-items:center;z-index:30;pointer-events:none}
 #sbar .tvs{position:static;display:flex;align-items:center;gap:6px;background:rgba(8,14,28,.8);border:2px solid rgba(255,255,255,.14);border-radius:12px;padding:4px 10px;font:700 15px system-ui,sans-serif;color:#fff;white-space:nowrap}
-#sbar .tvs.on{border-color:var(--pc);box-shadow:0 0 16px var(--pc)}#sbar .tvs span{opacity:.9}#sbar em{font-style:normal;color:#ffd36e;font-size:13px}</style><style id="ideascss">.devinfo{text-align:left;margin-top:8px}.devinfo .dvrow{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;border-top:1px solid rgba(255,255,255,.08)}.devinfo .dvi{font-size:1.5em;line-height:1.2}.devinfo small{opacity:.85;line-height:1.35;display:inline-block;margin-top:2px}.devinfo .dvnote{font-size:.9em;opacity:.8;margin:8px 4px 0}
+#sbar .tvs.on{border-color:var(--pc);box-shadow:0 0 16px var(--pc)}#sbar .tvs span{opacity:.9}#sbar em{font-style:normal;color:#ffd36e;font-size:13px}</style><style id="ideascss">.ttime{margin-left:10px;font-weight:700;font-size:.85em;opacity:.9;font-variant-numeric:tabular-nums;white-space:nowrap}.ttime.t1{color:#ffd27a}.ttime.t2{color:#ff7b6b}
+.pttime{display:block;margin-top:3px;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;opacity:.9}.pttime.t1{color:#ffd27a}.pttime.t2{color:#ff7b6b}
+.devinfo{text-align:left;margin-top:8px}.devinfo .dvrow{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;border-top:1px solid rgba(255,255,255,.08)}.devinfo .dvi{font-size:1.5em;line-height:1.2}.devinfo small{opacity:.85;line-height:1.35;display:inline-block;margin-top:2px}.devinfo .dvnote{font-size:.9em;opacity:.8;margin:8px 4px 0}
 .devinfo.inrules{margin-top:4px}.dvdet{margin:10px 0 4px;text-align:left}.dvdet summary{cursor:pointer;font-weight:700;color:#ffd27a;padding:6px 0}
 .pdev .pdh,.pdev .pdc,.pdev .devinfo{flex-basis:100%;box-sizing:border-box}.pdev .pdh{font-weight:800;margin:2px 0 6px;text-align:left}.pdev .pdc{text-align:left;background:rgba(255,255,255,.06);border-radius:12px;padding:8px 11px;margin:6px 0}.pdev .pdc b{display:block;font-size:16px}.pdev .pdc small{display:block;opacity:.85;line-height:1.35;margin-top:3px;font-size:13px}.pdev .pdib{display:block;margin:8px auto 2px;font-size:14px;padding:7px 14px}.pdev .devinfo small{font-size:13px}
 .ropanel{max-width:640px;text-align:center}.ropanel .rosub{opacity:.8;margin:2px 0 12px}
@@ -2511,11 +2513,11 @@ var qrcode = function() {
 }));
 
 </script>
-<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=7c0d6f5f"><\/script><script src="fx.js?v=7c0d6f5f"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
-<script type="application/json" id="ptex" data-src="ptex.json?v=7c0d6f5f"></script>
-<script type="application/json" id="pmod" data-src="pmod.json?v=7c0d6f5f"></script>
-<script type="application/json" id="smp" data-src="smp.json?v=7c0d6f5f"></script>
-<script type="application/json" id="nar" data-src="nar.json?v=7c0d6f5f"></script>
+<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=d4c3760f"><\/script><script src="fx.js?v=d4c3760f"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
+<script type="application/json" id="ptex" data-src="ptex.json?v=d4c3760f"></script>
+<script type="application/json" id="pmod" data-src="pmod.json?v=d4c3760f"></script>
+<script type="application/json" id="smp" data-src="smp.json?v=d4c3760f"></script>
+<script type="application/json" id="nar" data-src="nar.json?v=d4c3760f"></script>
 <script type="application/json" id="narl">{
 "intro1": "Escuchad, colonos. Más allá del mar, una isla aguarda a quienes se atrevan a reclamarla. Que comience la leyenda.",
 "intro2": "Hubo un tiempo en que esta isla no tenía dueño. Hoy, eso va a cambiar.",
@@ -3048,7 +3050,7 @@ const costStr=c=>RES.map(r=>RI[r].e.repeat(c[r]||0)).join('');
 function renderHdr(){
   const p=cur();
   const ph={order:'🎲 Sorteo de turno',setup:'Preparación',roll:'Tira los dados',main:'Tu turno',discard:'Descartar cartas',robber:'Mueve el ladrón',steal:'Elige a quién robar',roadbuilding:'Carreteras gratis',over:'Fin de la partida'}[G.phase];
-  $('#hdr').innerHTML=`<div class="logo">COLONOS</div><div id="turn" style="--pc:${p.color}"><i class="dot" style="--pc:${p.color}"></i><b>${esc(p.name)}</b><span>${ph}</span></div><div id="dice">${diceHTML()}</div><button class="ib" data-act="qr">📱${PADS.length?`<small>${PADS.length}</small>`:''}</button><button class="ib" data-act="log">📜</button><span class="wxi" title="Hora y clima">${todIcon(hourOf())}${WX[G.weather||'clear'].e}${G.ev&&EVENTS.find(e=>e.id===G.ev)?EVENTS.find(e=>e.id===G.ev).e:''}${G.opts&&G.opts.dragon?`<small> 🐉${G.dragonT||0}/7${xpChip()}</small>`:''}</span><span id="tmr"></span><button class="ib" data-act="snd">${UI.snd?'🔊':'🔇'}</button><button class="ib ${UI.mus?'':'off'}" data-act="mus" title="Música">🎵</button><button class="ib ${UI.voz?'':'off'}" data-act="voz" title="Narrador">🗣️</button><button class="ib" data-act="fs">⛶</button><button class="ib" data-act="rules">❓</button><button class="ib" data-act="newq">⚙️</button>`;
+  $('#hdr').innerHTML=`<div class="logo">COLONOS</div><div id="turn" style="--pc:${p.color}"><i class="dot" style="--pc:${p.color}"></i><b>${esc(p.name)}</b><span>${ph}</span><span id="ttime" class="ttime"></span></div><div id="dice">${diceHTML()}</div><button class="ib" data-act="qr">📱${PADS.length?`<small>${PADS.length}</small>`:''}</button><button class="ib" data-act="log">📜</button><span class="wxi" title="Hora y clima">${todIcon(hourOf())}${WX[G.weather||'clear'].e}${G.ev&&EVENTS.find(e=>e.id===G.ev)?EVENTS.find(e=>e.id===G.ev).e:''}${G.opts&&G.opts.dragon?`<small> 🐉${G.dragonT||0}/7${xpChip()}</small>`:''}</span><span id="tmr"></span><button class="ib" data-act="snd">${UI.snd?'🔊':'🔇'}</button><button class="ib ${UI.mus?'':'off'}" data-act="mus" title="Música">🎵</button><button class="ib ${UI.voz?'':'off'}" data-act="voz" title="Narrador">🗣️</button><button class="ib" data-act="fs">⛶</button><button class="ib" data-act="rules">❓</button><button class="ib" data-act="newq">⚙️</button>`;
 }
 function renderLeft(){
   $('#left').classList.toggle('many',G.players.length>4);
@@ -3272,7 +3274,7 @@ function tvFull(){const on=!!(STANDALONE&&G&&!PAD.on&&(NET.phones||0)>0&&UI.full
 function renderAll(){
   UI.lastAct=performance.now();R3.shDirty=1;
   if(!G){renderModal();return;}
-  roSync();checkAch();renderHdr();renderLeft();renderBoard();renderRight();renderFoot();renderModal();tvFull();flushFx();if(UI.fly&&UI.fly.length){flyRes(UI.fly);UI.fly=[];}save();pushState();timerSync();aiSchedule();coach();UI.lastIn=performance.now();
+  roSync();turnClock();checkAch();renderHdr();turnClockTick();renderLeft();renderBoard();renderRight();renderFoot();renderModal();tvFull();flushFx();if(UI.fly&&UI.fly.length){flyRes(UI.fly);UI.fly=[];}save();pushState();timerSync();aiSchedule();coach();UI.lastIn=performance.now();
 }
 function flushFx(){
   if(R3.on){UI.fxq.forEach((f,i)=>fx3(f.x,f.y,f.t,i));UI.fxq=[];UI.glow.forEach(id=>{R3.glow[id]=performance.now();});UI.glow=[];return;}
@@ -4326,7 +4328,7 @@ function snapshot(){
   const dq=G.phase==='discard'?G.discardQueue[0]:-1;
   return {v:1,board:boardSnap(),vo:G.verts.map(v=>v.owner===null?'.':v.owner+(v.type==='c'?'c':'s')),eo:G.edges.map(e=>e.owner===null?'.':String(e.owner)),rb:G.robber,ctl:ctlSnap(),names:G.players.map(p=>p.name),colors:G.players.map(p=>p.color),cur:G.current,phase:G.phase,dq,
     need:dq>=0?Math.floor(cardCount(G.players[dq])/2):0,
-    pub:G.players.map((p,i)=>pubVP(i)),round:G.round||0,tgt:G.target||10,xp:G.xp&&G.xp!=='normal'?{n:XP().n,e:XP().e,t:xpOn('barb')?'🏅':(XP().tok||''),k:G.players.map(p=>xpOn('barb')?p.troph||0:p.tok||0),d:XP().d,r:XP().r||[]}:null,cost:{road:CST('road'),settlement:CST('settlement'),city:CST('city'),dev:CST('dev'),ship:G.mapT==='explore'?CST('ship'):null},rl:(()=>{for(let i=G.log.length-1;i>=0&&i>G.log.length-16;i--){const l=G.log[i];if(typeof l==='string'&&/^🎲 .* saca \d+/.test(l)){const o=[l.replace(/^🎲\s*/,'')],n=G.log[i+1];if(typeof n==='string'&&/^🎲 \d+:/.test(n))o.push(n.replace(/^🎲\s*\d+:\s*/,''));return o;}}return [];})(),teams:G.teams||0,mis:G.players.map(p=>p.mis&&MIS[p.mis.k]?{t:MIS[p.mis.k].t,d:p.mis.done}:null),
+    pub:G.players.map((p,i)=>pubVP(i)),tel:G.tT0&&G.phase!=='over'&&G.phase!=='order'?Math.round(turnSecs()):null,round:G.round||0,tgt:G.target||10,xp:G.xp&&G.xp!=='normal'?{n:XP().n,e:XP().e,t:xpOn('barb')?'🏅':(XP().tok||''),k:G.players.map(p=>xpOn('barb')?p.troph||0:p.tok||0),d:XP().d,r:XP().r||[]}:null,cost:{road:CST('road'),settlement:CST('settlement'),city:CST('city'),dev:CST('dev'),ship:G.mapT==='explore'?CST('ship'):null},rl:(()=>{for(let i=G.log.length-1;i>=0&&i>G.log.length-16;i--){const l=G.log[i];if(typeof l==='string'&&/^🎲 .* saca \d+/.test(l)){const o=[l.replace(/^🎲\s*/,'')],n=G.log[i+1];if(typeof n==='string'&&/^🎲 \d+:/.test(n))o.push(n.replace(/^🎲\s*\d+:\s*/,''));return o;}}return [];})(),teams:G.teams||0,mis:G.players.map(p=>p.mis&&MIS[p.mis.k]?{t:MIS[p.mis.k].t,d:p.mis.done}:null),
     offers:(UI.offers||[]).map(o=>({id:o.id,from:o.from,to:o.to,give:RES.map(r=>o.g[r]),get:RES.map(r=>o.t[r])})),
     hands:G.players.map(p=>{const d=[0,0,0,0];p.dev.forEach(t=>{const k=DEVK.indexOf(t);if(k>=0)d[k]++;});return {r:RES.map(k=>p.res[k]),d,n:p.newDev.length,vp:p.vpCards};})};
 }
@@ -4382,7 +4384,8 @@ const GUIDE=[['⭐','El objetivo','Gana quien llegue primero a <b>10 puntos</b>.
  ['🏆','Premios','Camino más largo (5+ carreteras seguidas) y ejército más grande (3+ caballeros) dan 2 puntos cada uno.'],
  ['🃏','Cartas de desarrollo',Object.keys(DEVN).map(k=>`${DEVN[k].e} <b>${DEVN[k].n}</b>: ${DEVN[k].l}`).concat([`${DEVVP.e} <b>${DEVVP.n}</b>: ${DEVVP.l}`,DEVRULE]).join('<br><br>')]];
 const TAUNTS=['¡Toma ya!','Vaya suerte…','¡Te voy a robar!','Eso no vale','Ni lo sueñes','¡Soy leyenda!'];
-function padRender(){
+function padRender(){padRender0();try{padClockTick();}catch(e){}}
+function padRender0(){
   if(!PAD.on)return;
   const S=PAD.state;let h='';
   if(ROOMST==='none')h=`<div class="pbox"><h2>📱 Sin conexión</h2><p>No se pudo conectar con la partida. Para ver tu mano aquí necesitas: <br>1) iniciar sesión en Claude (vale la cuenta gratuita) y <br>2) que quien lleva la tele te invite desde <b>Compartir</b> en este artefacto. <br>Después vuelve a escanear el QR.</p></div>`;
@@ -4394,7 +4397,7 @@ function padRender(){
     const hd=S.hands[PAD.seat],col=S.colors[PAD.seat],mine=S.cur===PAD.seat,total=S.pub[PAD.seat]+hd.vp;
     const ph={order:'🎲 Sorteo de turno: mira la tele',setup:'Preparación',roll:'Tira los dados',main:'Construye y comercia',discard:'Se descartan cartas',robber:'Se mueve el ladrón',steal:'Se roba una carta',roadbuilding:'Carreteras gratis',over:'Fin de la partida'}[S.phase]||'';
     h=`<div class="pbox" style="margin:4px auto 0"><div style="font-size:24px;font-weight:800"><i class="dot" style="--pc:${col}"></i> ${esc(S.names[PAD.seat])} <span style="color:#ffd86b">⭐${total}</span></div></div>
-    <div class="pturn ${mine?'mine':''}">${mine?'¡Es tu turno!':'Turno de '+esc(S.names[S.cur])}<br><small style="font-weight:400">${ph}</small></div>${S.rl&&S.rl.length&&S.phase!=='setup'?`<div class="proll">🎲 ${S.rl.map(esc).join('<br>')}</div>`:''}`;
+    <div class="pturn ${mine?'mine':''}">${mine?'¡Es tu turno!':'Turno de '+esc(S.names[S.cur])}<br><small style="font-weight:400">${ph}</small>${S.tel!=null?`<small class="pttime" id="pttime"></small>`:''}</div>${S.rl&&S.rl.length&&S.phase!=='setup'?`<div class="proll">🎲 ${S.rl.map(esc).join('<br>')}</div>`:''}`;
     if(!mine||!S.ctl||S.ctl.ph!=='main'){if(MINI.mode!=='look')MINI.mode=null;MINI.g=null;MINI.t=null;}
     h+=mine?padCtlHTML(S):'';
     const showDisc=S.dq===PAD.seat;
@@ -4476,7 +4479,7 @@ async function initRoom(){
       if(!PAD.on||m.isMe)return;
       const S=m.data;if(!S||!S.names||!S.hands)return;
       if(S.board)PAD.board=S.board;else if(S.bsame){if(PAD.board)S.board=PAD.board;else if(r.needBoard)r.needBoard();}
-      PAD.state=S;
+      PAD.state=S;PAD.tRecv=Date.now();if(!PAD.tclk)PAD.tclk=setInterval(padClockTick,1000);
       const mine=PAD.seat>=0&&S.cur===PAD.seat&&S.phase!=='over';
       if(mine&&!PAD.wasMine)padAlert('turn');
       try{const me=PAD.seat;if(me>=0){const h=S.hands[me]||{},n=(h.r||[]).reduce((a,b)=>a+b,0);const offs=(S.offers||[]).filter(o=>o.to===me).map(o=>o.id);
@@ -4935,6 +4938,18 @@ function dragonStep(now){
 
 /* ---- temporizador ---- */
 let TMR=null;
+function fmtT(sec){sec=Math.max(0,Math.floor(sec));const m=Math.floor(sec/60),r=sec%60;return m>=60?`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}:${String(r).padStart(2,'0')}`:`${m}:${String(r).padStart(2,'0')}`;}
+function turnClock(){
+  if(!G||G.phase==='over'||G.phase==='order')return;
+  const key=G.phase==='setup'?'s'+G.setupIdx:'t'+(G.turnN||0)+'-'+G.current;
+  if(G.tKey!==key){G.tKey=key;G.tT0=Date.now();}
+  if(!TCLK)TCLK=setInterval(turnClockTick,1000);turnClockTick();
+}
+function padClockTick(){const S=PAD.state,el=document.getElementById('pttime');if(!S||!el||S.tel==null)return;const t=S.tel+(Date.now()-(PAD.tRecv||Date.now()))/1000;el.textContent='⏱️ '+fmtT(t);el.className='pttime'+(t>=240?' t2':t>=120?' t1':'');}
+function turnSecs(){return G&&G.tT0?(Date.now()-G.tT0)/1000:0;}
+function turnClockTick(){const el=document.getElementById('ttime');if(!el)return;if(!G||G.phase==='over'||G.phase==='order'||!G.tT0||UI.replay){el.textContent='';return;}
+  const t=turnSecs();el.textContent='⏱️ '+fmtT(t);el.className='ttime'+(t>=240?' t2':t>=120?' t1':'');el.title='Tiempo que lleva este turno';}
+let TCLK=null;
 function timerSync(){
   if(!G||!G.opts||!G.opts.timer||G.phase==='over'||G.phase==='setup'||isAI(G.current)){UI.tEnd=0;return;}
   const key=G.current+'-'+(G.turnN||0)+'-'+(G.phase==='roll'?'r':'m');
