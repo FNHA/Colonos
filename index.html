@@ -161,7 +161,20 @@ body.padmode #wrap,body.padmode #rot{display:none!important}
 <style id="tvfullcss">.tvfull #left,.tvfull #right,.tvfull #foot{display:none!important}.tvfull #boardwrap{left:8px!important;top:52px!important;width:1008px!important;height:518px!important}
 #sbar{position:absolute;left:16px;right:16px;top:528px;height:36px;display:none;gap:8px;justify-content:center;align-items:center;z-index:30;pointer-events:none}
 #sbar .tvs{position:static;display:flex;align-items:center;gap:6px;background:rgba(8,14,28,.8);border:2px solid rgba(255,255,255,.14);border-radius:12px;padding:4px 10px;font:700 15px system-ui,sans-serif;color:#fff;white-space:nowrap}
-#sbar .tvs.on{border-color:var(--pc);box-shadow:0 0 16px var(--pc)}#sbar .tvs span{opacity:.9}#sbar em{font-style:normal;color:#ffd36e;font-size:13px}</style><style id="ideascss">.menu .xpd{margin:8px 2px 0;font-size:14px;opacity:.85;line-height:1.35;min-height:2.6em}
+#sbar .tvs.on{border-color:var(--pc);box-shadow:0 0 16px var(--pc)}#sbar .tvs span{opacity:.9}#sbar em{font-style:normal;color:#ffd36e;font-size:13px}</style><style id="ideascss">.ropanel{max-width:640px;text-align:center}.ropanel .rosub{opacity:.8;margin:2px 0 12px}
+.ror{margin:6px 0 10px}.rot{color:#ffd27a;font-weight:800;margin:4px 0 8px;animation:roPop .4s ease}
+.rorow{display:flex;align-items:center;gap:12px;padding:7px 14px;margin:5px 0;border-radius:14px;background:rgba(255,255,255,.05);border:2px solid transparent;transition:background .2s}
+.rorow .dot{background:var(--pc)}.rorow b{flex:1;text-align:left;font-size:1.15em}.rorow.act{border-color:var(--pc);background:rgba(255,255,255,.12)}
+.rods{display:flex;gap:8px;min-width:112px;justify-content:center}.rowait{opacity:.5;font-size:1.4em}
+.rosum{min-width:42px;font-size:1.7em;font-weight:900;color:#ffd86b;text-align:right}
+.rdie{width:46px;height:46px;border-radius:11px;background:linear-gradient(145deg,#fffdf6,#e9e2d0);box-shadow:0 4px 0 #b9ad92,0 6px 12px rgba(0,0,0,.45);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:6px;box-sizing:border-box}
+.rdie i{width:9px;height:9px;border-radius:50%;margin:auto;background:transparent}.rdie i.on{background:#2a1d12}
+.rdie.rl{transition:transform .1s}
+.rofin{margin-top:14px;animation:roPop .5s ease}.rowin{font-size:1.9em;font-weight:900;margin:6px 0 10px;color:var(--pc);text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.rolist{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 14px}.rolist span{padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:2px solid var(--pc);font-weight:700}
+.rotm{opacity:.8;font-size:.95em}
+@keyframes roPop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.menu .xpd{margin:8px 2px 0;font-size:14px;opacity:.85;line-height:1.35;min-height:2.6em}
 .xph{margin:10px 0 4px;font-weight:800;font-size:15px;opacity:.9}.xpg .bb{min-height:46px}.xpchip{margin-left:8px;padding:3px 10px;border-radius:999px;background:rgba(255,210,120,.16);border:1px solid rgba(255,210,120,.45);color:inherit;font:inherit;font-size:.9em;cursor:pointer}.xpchip:hover{background:rgba(255,210,120,.3)}.xprules{background:rgba(255,200,100,.1);border:1px solid rgba(255,200,100,.35);border-radius:14px;padding:10px 16px;margin:0 0 12px}.xprules h3{margin:4px 0 6px;color:#ffd27a}.xprules ul{margin:0;padding-left:20px}.xprules li{margin:5px 0}
 .pxp{margin-top:10px}.pxp b{display:block;margin:4px 0 6px}.pxps{text-align:center;margin:10px auto 0;font-weight:700;opacity:.9}
 .menu .nrows.two{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}.menu .nrows.two .nrow input{width:100%;min-width:0}
@@ -2495,11 +2508,11 @@ var qrcode = function() {
 }));
 
 </script>
-<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=8f9b820b"><\/script><script src="fx.js?v=8f9b820b"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
-<script type="application/json" id="ptex" data-src="ptex.json?v=8f9b820b"></script>
-<script type="application/json" id="pmod" data-src="pmod.json?v=8f9b820b"></script>
-<script type="application/json" id="smp" data-src="smp.json?v=8f9b820b"></script>
-<script type="application/json" id="nar" data-src="nar.json?v=8f9b820b"></script>
+<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=f7c6247c"><\/script><script src="fx.js?v=f7c6247c"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
+<script type="application/json" id="ptex" data-src="ptex.json?v=f7c6247c"></script>
+<script type="application/json" id="pmod" data-src="pmod.json?v=f7c6247c"></script>
+<script type="application/json" id="smp" data-src="smp.json?v=f7c6247c"></script>
+<script type="application/json" id="nar" data-src="nar.json?v=f7c6247c"></script>
 <script type="application/json" id="narl">{
 "intro1": "Escuchad, colonos. Más allá del mar, una isla aguarda a quienes se atrevan a reclamarla. Que comience la leyenda.",
 "intro2": "Hubo un tiempo en que esta isla no tenía dueño. Hoy, eso va a cambiar.",
@@ -2749,14 +2762,52 @@ function newGame(names){
   if(b.mapT==='random'){const m=b.hexes.length/19;for(let i=0;i<Math.round(14*(m-1));i++)deck.push('knight');for(let i=0;i<Math.round(2*(m-1));i++)deck.push('road','plenty','monopoly');for(let i=0;i<Math.max(0,Math.round((wantTarget()-10)/2));i++)deck.push('vp');}
   G=Object.assign(b,{
     players:names.map((n,i)=>({name:n,color:COLORS[i],res:zero(),dev:[],newDev:[],knights:0,vpCards:0,roadLen:0,pieces:{road:15,settlement:5,city:4,ship:15}})),
-    current:0,phase:'setup',setupIdx:0,setupStep:'settlement',lastSettlement:null,dice:[0,0],rolled:false,
+    current:0,order:null,phase:'setup',setupIdx:0,setupStep:'settlement',lastSettlement:null,dice:[0,0],rolled:false,
     devDeck:shuffle(deck),devPlayed:false,longestHolder:null,armyHolder:null,log:[],returnPhase:null,freeRoads:0,
     discardQueue:[],victims:[],winner:null});
   UI.mode=null;UI.modal=null;UI.trade=null;UI.bank=null;UI.sig=null;R3.sig=null;
-  G.st=null;G.hist=null;G.ach=null;G.round=0;G.weather='clear';ensureExtras();setupRules();fitBoard();R3.hc=null;log('¡Nueva partida! Cada jugador coloca 2 poblados y 2 carreteras.');
+  G.st=null;G.hist=null;G.ach=null;G.round=0;G.weather='clear';ensureExtras();setupRules();fitBoard();R3.hc=null;log('¡Nueva partida! Primero se sortea el orden de turno y después cada jugador coloca 2 poblados y 2 carreteras.');
 }
 function log(m){if(window.__onLog)try{window.__onLog(m);}catch(e){}G.log.push(m);if(G.log.length>120)G.log.shift();narr(m);if(G){(G.tl=G.tl||[]).push({r:G.round||0,p:G.current,m,s:G.phase==='setup'});if(G.tl.length>300)G.tl.shift();}}
 const cur=()=>G.players[G.current];
+const ORD=()=>G&&G.order&&G.order.length===G.players.length?G.order:G.players.map((_,i)=>i);
+/* ---- sorteo del orden de turno ---- */
+const RO_MS=950,RO_PAUSE=1100,RO_WAIT=5500;
+function rollOff(){
+  const n=G.players.length,rounds=[],fin=[],d6=()=>1+Math.floor(Math.random()*6);
+  const res=(ids,tie)=>{if(ids.length===1){fin.push(ids[0]);return;}const r={tie,e:ids.map(p=>({p,d:[d6(),d6()]}))};rounds.push(r);const by={};r.e.forEach(x=>{const t=x.d[0]+x.d[1];(by[t]=by[t]||[]).push(x.p);});Object.keys(by).map(Number).sort((a,b)=>b-a).forEach(t=>res(by[t],true));};
+  res(G.players.map((_,i)=>i),false);
+  const order=G.teams?G.players.map((_,k)=>(fin[0]+k)%n):fin;
+  let t=700;const sch=[];rounds.forEach((r,ri)=>{if(ri)t+=RO_PAUSE;r.at=t;r.e.forEach(x=>{x.at=t;t+=RO_MS;});});
+  G.ro={rounds,order,end:t,t0:Date.now()};G.order=order;G.phase='order';G.current=order[0];
+}
+function roDone(){if(!G||G.phase!=='order')return;G.phase='setup';G.setupIdx=0;G.setupStep='settlement';G.current=ORD()[0];if(RO_T){clearInterval(RO_T);RO_T=null;}
+  const p=cur();log(`🎲 Orden de turno: ${ORD().map(i=>G.players[i].name).join(', ')}. Empieza ${p.name}.`);say(`Empieza ${p.name}`,1);renderAll();}
+let RO_T=null,RO_LAST=-1;
+function roPips(v){const P={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]}[v]||[];let h='';for(let k=0;k<9;k++)h+=`<i${P.includes(k)?' class="on"':''}></i>`;return h;}
+function roDie(v,rolling){const r=rolling?`style="transform:rotate(${Math.round(Math.random()*50-25)}deg) translateY(${Math.round(Math.random()*-10)}px)"`:'';return `<span class="rdie${rolling?' rl':''}" ${r}>${roPips(rolling?1+Math.floor(Math.random()*6):v)}</span>`;}
+function roBody(){
+  const R=G.ro,el=window.__fast?1e9:Date.now()-R.t0;let h='';
+  const vis=R.rounds.filter(r=>el>=r.at-(r.tie?RO_PAUSE:0));
+  vis.forEach(r=>{
+    const tot=x=>x.d[0]+x.d[1];
+    h+=`<div class="ror">${r.tie?`<div class="rot">⚖️ ¡Empate! Desempatan ${r.e.map(x=>esc(G.players[x.p].name)).join(' y ')}</div>`:''}`;
+    r.e.forEach(x=>{const p=G.players[x.p],st=el<x.at?0:el<x.at+RO_MS*.8?1:2;
+      h+=`<div class="rorow${st===1?' act':''}" style="--pc:${p.color}"><i class="dot"></i><b>${esc(p.name)}</b><span class="rods">${st===0?'<span class="rowait">…</span>':roDie(x.d[0],st===1)+roDie(x.d[1],st===1)}</span><span class="rosum">${st===2?tot(x):''}</span></div>`;});
+    h+='</div>';});
+  if(el>=R.end){const md=['🥇','🥈','🥉'];const left=Math.max(0,Math.ceil((R.end+RO_WAIT-el)/1000));
+    h+=`<div class="rofin"><div class="rowin" style="--pc:${G.players[R.order[0]].color}">🎉 Empieza <b>${esc(G.players[R.order[0]].name)}</b></div><div class="rolist">${R.order.map((i,k)=>`<span style="--pc:${G.players[i].color}">${md[k]||(k+1)+'º'} ${esc(G.players[i].name)}</span>`).join('')}</div>${G.teams?'<p class="rotm">Con equipos se sigue el orden de la mesa desde quien gana el sorteo.</p>':''}<button class="btn big" data-act="rogo">🏝️ ¡A colocar poblados!${left?` (${left})`:''}</button></div>`;}
+  return h;
+}
+function orderHTML(){return `<div class="panel ropanel"><h2>🎲 Sorteo del orden de turno</h2><p class="rosub">Todos tiran los dos dados: quien saque más empieza y los demás siguen de mayor a menor.</p><div id="rofx">${roBody()}</div></div>`;}
+function roTick(){
+  if(!G||G.phase!=='order'||!G.ro){if(RO_T){clearInterval(RO_T);RO_T=null;}return;}
+  const R=G.ro,el=window.__fast?1e9:Date.now()-R.t0;
+  if(el>=R.end+RO_WAIT){roDone();return;}
+  let k=-1;R.rounds.forEach(r=>r.e.forEach(x=>{if(el>=x.at)k++;}));if(k!==RO_LAST){RO_LAST=k;if(k>=0&&!window.__fast)try{sfx('dice');}catch(e){}}
+  const f=document.getElementById('rofx');if(f)f.innerHTML=roBody();
+}
+function roSync(){if(G&&G.phase==='order'&&!RO_T){RO_LAST=-1;RO_T=setInterval(roTick,window.__fast?5:110);}}
 const cardCount=p=>sumRes(p.res);
 const bankHas=r=>(G.bankN||19)-G.players.reduce((s,p)=>s+p.res[r],0);
 const canAfford=(p,c)=>Object.keys(c).every(k=>p.res[k]>=c[k]);
@@ -2849,8 +2900,8 @@ function clickVertex(id){
 function setupAdvance(){
   const n=G.players.length;
   G.setupIdx++;G.setupStep='settlement';G.lastSettlement=null;
-  if(G.setupIdx>=2*n){G.phase='roll';G.current=0;G.rolled=false;log('¡Empieza la partida!');toast('¡Empieza la partida! Tira los dados');}
-  else G.current=G.setupIdx<n?G.setupIdx:2*n-1-G.setupIdx;
+  if(G.setupIdx>=2*n){G.phase='roll';G.current=ORD()[0];G.rolled=false;log('¡Empieza la partida!');toast('¡Empieza la partida! Tira los dados');}
+  else G.current=ORD()[G.setupIdx<n?G.setupIdx:2*n-1-G.setupIdx];
 }
 function clickEdge(id){
   const p=cur();
@@ -2957,7 +3008,7 @@ function endTurn(){
   if(G.phase!=='main')return;UI.offers=[];diceClear();
   const p=cur();p.dev=p.dev.concat(p.newDev);p.newDev=[];
   G.devPlayed=false;UI.mode=null;G.rolled=false;
-  G.current=(G.current+1)%G.players.length;G.phase='roll';G.turnN=(G.turnN||0)+1;if(G.current===0){newRound();drawEvent();dragonTick();}
+  {const o=ORD();G.current=o[(o.indexOf(G.current)+1)%o.length];}G.phase='roll';G.turnN=(G.turnN||0)+1;if(G.current===ORD()[0]){newRound();drawEvent();dragonTick();}
   log(`Turno de ${cur().name}`);UI.sel=null;hidePrev();showSince();sfx('turn');beep(330,.12);renderAll();
 }
 function buyDev(){
@@ -2990,12 +3041,12 @@ const costStr=c=>RES.map(r=>RI[r].e.repeat(c[r]||0)).join('');
 
 function renderHdr(){
   const p=cur();
-  const ph={setup:'Preparación',roll:'Tira los dados',main:'Tu turno',discard:'Descartar cartas',robber:'Mueve el ladrón',steal:'Elige a quién robar',roadbuilding:'Carreteras gratis',over:'Fin de la partida'}[G.phase];
+  const ph={order:'🎲 Sorteo de turno',setup:'Preparación',roll:'Tira los dados',main:'Tu turno',discard:'Descartar cartas',robber:'Mueve el ladrón',steal:'Elige a quién robar',roadbuilding:'Carreteras gratis',over:'Fin de la partida'}[G.phase];
   $('#hdr').innerHTML=`<div class="logo">COLONOS</div><div id="turn" style="--pc:${p.color}"><i class="dot" style="--pc:${p.color}"></i><b>${esc(p.name)}</b><span>${ph}</span></div><div id="dice">${diceHTML()}</div><button class="ib" data-act="qr">📱${PADS.length?`<small>${PADS.length}</small>`:''}</button><button class="ib" data-act="log">📜</button><span class="wxi" title="Hora y clima">${todIcon(hourOf())}${WX[G.weather||'clear'].e}${G.ev&&EVENTS.find(e=>e.id===G.ev)?EVENTS.find(e=>e.id===G.ev).e:''}${G.opts&&G.opts.dragon?`<small> 🐉${G.dragonT||0}/7${xpChip()}</small>`:''}</span><span id="tmr"></span><button class="ib" data-act="snd">${UI.snd?'🔊':'🔇'}</button><button class="ib ${UI.mus?'':'off'}" data-act="mus" title="Música">🎵</button><button class="ib ${UI.voz?'':'off'}" data-act="voz" title="Narrador">🗣️</button><button class="ib" data-act="fs">⛶</button><button class="ib" data-act="rules">❓</button><button class="ib" data-act="newq">⚙️</button>`;
 }
 function renderLeft(){
   $('#left').classList.toggle('many',G.players.length>4);
-  $('#left').innerHTML=G.players.map((p,i)=>{
+  $('#left').innerHTML=ORD().map(i=>{const p=G.players[i];
     const bd=(G.longestHolder===i?'<span class="bd">🛣️ +2</span>':'')+(G.armyHolder===i?'<span class="bd">⚔️ +2</span>':'');
     return `<div class="pc ${i===G.current?'cur':''}" style="--pc:${p.color}"><div class="pr1"><i class="dot"></i><b class="nm ${p.name.length>9?'ln':''}">${esc(p.name)}</b><span class="vp">${padHas(i)?'<small>📱</small>':''}⭐${pubVP(i)}</span></div><div class="pr2"><span>🎴 ${cardCount(p)}</span><span>🃏 ${p.dev.length+p.newDev.length}</span><span>🗡️ ${p.knights}</span><span>🛣️ ${p.roadLen}</span>${xpTokHTML(p)}</div><div class="pr3">${p.hero&&HEROES[p.hero]?`<span class="bd hb">${HEROES[p.hero].e} ${HEROES[p.hero].n}</span>`:''}${p.ai?'<span class="bd">🤖</span>':''}${p.hvp?`<span class="bd">🐉 +${p.hvp}</span>`:''}${bd}</div></div>`;
   }).join('');
@@ -3138,8 +3189,9 @@ function renderBoard(){
 }
 function instruction(){
   const p=cur(),n=esc(p.name);
-  if(isAI(G.current)&&G.phase!=='discard'&&G.phase!=='over')return `🤖 <b>${n}</b> está pensando su jugada…`;
+  if(isAI(G.current)&&G.phase!=='discard'&&G.phase!=='over'&&G.phase!=='order')return `🤖 <b>${n}</b> está pensando su jugada…`;
   switch(G.phase){
+    case 'order':return `🎲 Se sortea quién empieza…`;
     case 'setup':return G.setupStep==='settlement'?`<b>${n}</b>, coloca un poblado (${G.setupIdx>=G.players.length?'el 2º, da recursos':'el 1º'}). Toca un punto brillante.`:`<b>${n}</b>, coloca una carretera junto a tu poblado.`;
     case 'roll':return `<b>${n}</b>, tira los dados. También puedes jugar una carta de caballero antes.`;
     case 'main':return UI.mode?`Toca un punto resaltado del mapa para construir. Pulsa de nuevo el botón para cancelar.`:`<b>${n}</b>: construye, comercia o termina el turno.`;
@@ -3194,6 +3246,7 @@ function renderModal(){
   const m=$('#modal');let h='';if(UI.replay){m.innerHTML='';m.style.display='none';return;}
   if(UI.modal==='qr')h=qrHTML();
   else if(!G||UI.modal==='menu')h=menuHTML();
+  else if(G.phase==='order')h=orderHTML();
   else if(G.phase==='over')h=overHTML();
   else if(G.phase==='discard')h=discardHTML();
   else if(G.phase==='steal')h=stealHTML();
@@ -3213,7 +3266,7 @@ function tvFull(){const on=!!(STANDALONE&&G&&!PAD.on&&(NET.phones||0)>0&&UI.full
 function renderAll(){
   UI.lastAct=performance.now();R3.shDirty=1;
   if(!G){renderModal();return;}
-  checkAch();renderHdr();renderLeft();renderBoard();renderRight();renderFoot();renderModal();tvFull();flushFx();if(UI.fly&&UI.fly.length){flyRes(UI.fly);UI.fly=[];}save();pushState();timerSync();aiSchedule();coach();UI.lastIn=performance.now();
+  roSync();checkAch();renderHdr();renderLeft();renderBoard();renderRight();renderFoot();renderModal();tvFull();flushFx();if(UI.fly&&UI.fly.length){flyRes(UI.fly);UI.fly=[];}save();pushState();timerSync();aiSchedule();coach();UI.lastIn=performance.now();
 }
 function flushFx(){
   if(R3.on){UI.fxq.forEach((f,i)=>fx3(f.x,f.y,f.t,i));UI.fxq=[];UI.glow.forEach(id=>{R3.glow[id]=performance.now();});UI.glow=[];return;}
@@ -3315,7 +3368,8 @@ function act0(a,d){
     case 'vcine':R3.cine=!R3.cine;$('#cbtn').classList.toggle('on',R3.cine);if(!R3.cine){R3.tp=.92;R3.td=(R3.base||650);}return;
     case 'local':UI.forceLocal=G.discardQueue[0];renderModal();return;
     case 'mn':readNames();UI.menu.n=+d.n;renderModal();return;
-    case 'start':{unlockAudio();readNames();newGame(UI.menu.names.slice(0,UI.menu.n));renderAll();if(VOX.voice==='locutor')narPlay([PICK(['intro1','intro2'])],1);else say(PICK(['Bienvenidos a la isla, colonos. Que comience la aventura.','Una nueva tierra os espera. Que comience la leyenda.']),1);return;}
+    case 'rogo':{roDone();return;}
+    case 'start':{unlockAudio();readNames();newGame(UI.menu.names.slice(0,UI.menu.n));if(!window.__noOrder)rollOff();renderAll();if(VOX.voice==='locutor')narPlay([PICK(['intro1','intro2'])],1);else say(PICK(['Bienvenidos a la isla, colonos. Que comience la aventura.','Una nueva tierra os espera. Que comience la leyenda.']),1);return;}
     case 'continue':{unlockAudio();const s=loadSave();if(s){G=s;ensureExtras();fitBoard();R3.hc=null;UI.modal=null;UI.mode=null;UI.sig=null;R3.sig=null;renderAll();}return;}
     case 'menu':UI.modal='menu';renderModal();return;
     case 'clrui':CLR.on=!CLR.on;LS.set('colonos-clr',CLR.on?1:0);for(const k in numTexC)delete numTexC[k];R3.sig=null;R3.hc=null;try{if(G&&R3.on)renderBoard();}catch(x){}{const b=document.getElementById('cbtn');if(b)b.textContent=CLR.on?'🎨':'📷';}toast(CLR.on?'🎨 Colores claros: cada recurso con su color':'📷 Modo realista');return;
@@ -4330,7 +4384,7 @@ function padRender(){
   else if(PAD.seat<0||PAD.seat>=S.names.length)h=`<div class="pbox"><h2>¿Quién eres?</h2>${S.names.map((n,i)=>`<button class="btn big" style="margin:6px 0;border-color:${S.colors[i]}" data-act="pseat" data-i="${i}"><i class="dot" style="--pc:${S.colors[i]}"></i> ${esc(n)}</button>`).join('')}</div>`;
   else{
     const hd=S.hands[PAD.seat],col=S.colors[PAD.seat],mine=S.cur===PAD.seat,total=S.pub[PAD.seat]+hd.vp;
-    const ph={setup:'Preparación',roll:'Tira los dados',main:'Construye y comercia',discard:'Se descartan cartas',robber:'Se mueve el ladrón',steal:'Se roba una carta',roadbuilding:'Carreteras gratis',over:'Fin de la partida'}[S.phase]||'';
+    const ph={order:'🎲 Sorteo de turno: mira la tele',setup:'Preparación',roll:'Tira los dados',main:'Construye y comercia',discard:'Se descartan cartas',robber:'Se mueve el ladrón',steal:'Se roba una carta',roadbuilding:'Carreteras gratis',over:'Fin de la partida'}[S.phase]||'';
     h=`<div class="pbox" style="margin:4px auto 0"><div style="font-size:24px;font-weight:800"><i class="dot" style="--pc:${col}"></i> ${esc(S.names[PAD.seat])} <span style="color:#ffd86b">⭐${total}</span></div></div>
     <div class="pturn ${mine?'mine':''}">${mine?'¡Es tu turno!':'Turno de '+esc(S.names[S.cur])}<br><small style="font-weight:400">${ph}</small></div>${S.rl&&S.rl.length&&S.phase!=='setup'?`<div class="proll">🎲 ${S.rl.map(esc).join('<br>')}</div>`:''}`;
     if(!mine||!S.ctl||S.ctl.ph!=='main'){if(MINI.mode!=='look')MINI.mode=null;MINI.g=null;MINI.t=null;}
@@ -4966,7 +5020,7 @@ function aiDiscard(pi){
 }
 let AIT=null;
 function aiActor(){
-  if(!G||G.phase==='over'||UI.replay||PAD.on)return -1;
+  if(!G||G.phase==='over'||G.phase==='order'||UI.replay||PAD.on)return -1;
   if(G.phase==='discard')return isAI(G.discardQueue[0])?G.discardQueue[0]:-1;
   return isAI(G.current)?G.current:-1;
 }
