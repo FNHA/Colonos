@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
-<head><script>window.__BUILD="e53b4813"</script>
+<head><script>window.__BUILD="7240766f"</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8F%9D%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
@@ -2513,12 +2513,12 @@ var qrcode = function() {
 }));
 
 </script>
-<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=e53b4813"><\/script><script src="fx.js?v=e53b4813"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
-<script type="application/json" id="ptex" data-src="ptex.json?v=e53b4813"></script>
-<script type="application/json" id="pmod" data-src="pmod.json?v=e53b4813"></script>
-<script type="application/json" id="amb" data-src="amb.json?v=e53b4813"></script>
-<script type="application/json" id="smp" data-src="smp.json?v=e53b4813"></script>
-<script type="application/json" id="nar" data-src="nar.json?v=e53b4813"></script>
+<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=7240766f"><\/script><script src="fx.js?v=7240766f"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
+<script type="application/json" id="ptex" data-src="ptex.json?v=7240766f"></script>
+<script type="application/json" id="pmod" data-src="pmod.json?v=7240766f"></script>
+<script type="application/json" id="amb" data-src="amb.json?v=7240766f"></script>
+<script type="application/json" id="smp" data-src="smp.json?v=7240766f"></script>
+<script type="application/json" id="nar" data-src="nar.json?v=7240766f"></script>
 <script type="application/json" id="narl">{
 "intro1": "Escuchad, colonos. Más allá del mar, una isla aguarda a quienes se atrevan a reclamarla. Que comience la leyenda.",
 "intro2": "Hubo un tiempo en que esta isla no tenía dueño. Hoy, eso va a cambiar.",
@@ -2775,7 +2775,7 @@ function newGame(names){
     devDeck:shuffle(deck),devPlayed:false,longestHolder:null,armyHolder:null,log:[],returnPhase:null,freeRoads:0,
     discardQueue:[],victims:[],winner:null});
   UI.mode=null;UI.modal=null;UI.trade=null;UI.bank=null;UI.sig=null;R3.sig=null;
-  G.st=null;G.hist=null;G.ach=null;G.round=0;G.weather='clear';ensureExtras();setupRules();fitBoard();R3.hc=null;log('¡Nueva partida! Primero se sortea el orden de turno y después cada jugador coloca 2 poblados y 2 carreteras.');
+  G.bankN=Math.max(G.bankN||19,19+4*Math.max(0,G.players.length-4));G.st=null;G.hist=null;G.ach=null;G.round=0;G.weather='clear';ensureExtras();setupRules();fitBoard();R3.hc=null;log('¡Nueva partida! Primero se sortea el orden de turno y después cada jugador coloca 2 poblados y 2 carreteras.');
 }
 function log(m){if(window.__onLog)try{window.__onLog(m);}catch(e){}G.log.push(m);if(G.log.length>120)G.log.shift();narr(m);if(G){(G.tl=G.tl||[]).push({r:G.round||0,p:G.current,m,s:G.phase==='setup'});if(G.tl.length>300)G.tl.shift();}}
 const cur=()=>G.players[G.current];
@@ -2987,10 +2987,12 @@ function resolveRoll(sum){
   renderAll();
 }
 function distribute(n){
-  const demand={},who={},fxs=[],hexIds=[];
+  const demand={},who={},fxs=[],hexIds=[],why=[];
   RES.forEach(r=>{demand[r]=0;who[r]={};});
   G.hexes.forEach(h=>{
-    if(h.num!==n||h.id===G.robber||h.volc||h.flood||h.id===G.meteor||(h.barb||0)>=3||!RI[h.terrain])return;if(G.ev==='fire'&&h.terrain==='wood')return;if(G.weather==='snow'&&h.terrain==='sheep'&&!xpOn('xmas'))return;const mul=((G.ev==='harvest'&&h.terrain==='wheat')||(G.ev==='gold'&&h.terrain==='ore')?2:1)+(G.weather==='rain'&&h.terrain==='wheat'?1:0);let any=false;
+    if(h.num!==n||h.volc||!RI[h.terrain])return;
+    const bl=h.id===G.robber?`🦹 el ladrón bloquea ${RI[h.terrain].e}`:h.flood?`🌊 ${RI[h.terrain].e} inundada`:h.id===G.meteor?`☄️ meteorito en ${RI[h.terrain].e}`:(h.barb||0)>=3?`⚔️ bárbaros en ${RI[h.terrain].e}`:(G.ev==='fire'&&h.terrain==='wood')?'🔥 incendio: los bosques no dan madera':(G.weather==='snow'&&h.terrain==='sheep'&&!xpOn('xmas'))?'❄️ nieve: los prados no dan lana':null;
+    if(bl){if(h.v.some(v=>G.verts[v].owner!==null)&&!why.includes(bl))why.push(bl);return;}const mul=((G.ev==='harvest'&&h.terrain==='wheat')||(G.ev==='gold'&&h.terrain==='ore')?2:1)+(G.weather==='rain'&&h.terrain==='wheat'?1:0);let any=false;
     h.v.forEach(vid=>{const v=G.verts[vid];if(v.owner===null)return;const a=(v.type==='c'?2:1)*mul;demand[h.terrain]+=a;who[h.terrain][v.owner]=(who[h.terrain][v.owner]||0)+a;fxs.push({x:v.x,y:v.y,r:h.terrain,a});any=true;});
     if(any)hexIds.push(h.id);
   });
@@ -2998,8 +3000,12 @@ function distribute(n){
   RES.forEach(r=>{
     if(!demand[r])return;const avail=bankHas(r),owners=Object.keys(who[r]).map(Number);
     if(demand[r]<=avail)owners.forEach(o=>{G.players[o].res[r]+=who[r][o];for(let i=0;i<who[r][o];i++)gain[o].push(RI[r].e);});
-    else if(owners.length===1){const o=owners[0],g=Math.min(avail,who[r][o]);G.players[o].res[r]+=g;for(let i=0;i<g;i++)gain[o].push(RI[r].e);}
-    else{log(`El banco no tiene ${RI[r].n} suficiente`);fxs.forEach((f,i)=>{if(f&&f.r===r)fxs[i]=null;});}
+    else{
+      /* el banco no llega para todos: se reparte lo que queda por turnos, empezando por quien tira */
+      let left=Math.max(0,avail);const need=Object.assign({},who[r]),o=ORD(),st=o.indexOf(G.current),seq=o.slice(st).concat(o.slice(0,st)).filter(i=>need[i]);
+      while(left>0&&seq.some(i=>need[i]>0))for(const i of seq){if(left<=0)break;if(need[i]>0){need[i]--;left--;G.players[i].res[r]++;gain[i].push(RI[r].e);}}
+      why.push(avail>0?`🏦 el banco solo tenía ${avail} ${RI[r].e} y se han repartido por turnos`:`🏦 el banco se ha quedado sin ${RI[r].e}: nadie cobra ${RI[r].n.toLowerCase()}`);
+    }
   });
   G.players.forEach((p,i)=>{if(p.hero==='farmer'&&gain[i].includes(RI.wheat.e)&&bankHas('wheat')>0){p.res.wheat++;gain[i].push(RI.wheat.e);}if(p.hero==='miner'&&gain[i].includes(RI.ore.e)&&bankHas('ore')>0){p.res.ore++;gain[i].push(RI.ore.e);}});
   const parts=[];
@@ -3009,7 +3015,7 @@ function distribute(n){
   UI.fly=UI.fly||[];G.hexes.forEach(h=>{if(!hexIds.includes(h.id))return;h.v.forEach(vid=>{const v=G.verts[vid];if(v.owner!==null&&gain[v.owner].length)UI.fly.push({x:h.x,y:h.y,e:RI[h.terrain].e,p:v.owner,n:v.type==='c'?2:1});});});
   if(hexIds.length){let cx=0,cz=0;hexIds.forEach(id=>{cx+=G.hexes[id].x;cz+=G.hexes[id].y;});focusCam(cx/hexIds.length,cz/hexIds.length,2600,hexIds.length>1?.85:.7);}
   UI.glow=hexIds;
-  const msg=parts.length?parts.join(' · '):'Nadie recibe recursos';
+  const msg=(parts.length?parts.join(' · '):'Nadie recibe recursos')+(why.length?' · '+why.join(' · '):'');
   log(`🎲 ${n}: ${msg}`);toast(`🎲 ${n}  ${msg}`);
   try{xpProd(n);}catch(e){softFail&&softFail(e,'xpProd');}
 }
@@ -4593,7 +4599,7 @@ function sfx(k){
 document.addEventListener('pointerdown',()=>{if(UI.snd&&(!audioOK()||!window.__sil||window.__sil.paused))unlockAudio();},{capture:true});document.addEventListener('touchend',()=>{if(UI.snd&&!audioOK())unlockAudio();},{capture:true,passive:true});
 
 /* ---- estadísticas, historial y logros ---- */
-function ensureExtras(){
+function ensureExtras(){if(G&&G.players&&G.players.length>4)G.bankN=Math.max(G.bankN||19,19+4*(G.players.length-4));
   if(!G)return;const n=G.players.length;
   if(!G.st)G.st={prod:G.players.map(()=>zero()),stole:Array(n).fill(0),robbed:Array(n).fill(0),sevens:Array(n).fill(0),dice:Array(13).fill(0),trades:Array(n).fill(0),dry:Array(n).fill(0),maxDry:Array(n).fill(0),built:G.players.map(()=>({e:0,s:0,c:0}))};
   if(!G.hist)G.hist=[];if(!G.id)G.id=Math.random().toString(36).slice(2,10);if(!G.pins)G.pins={};if(!G.ach)G.ach=[];if(G.round==null)G.round=0;if(G.weather==null)G.weather='clear';
