@@ -161,7 +161,10 @@ body.padmode #wrap,body.padmode #rot{display:none!important}
 <style id="tvfullcss">.tvfull #left,.tvfull #right,.tvfull #foot{display:none!important}.tvfull #boardwrap{left:8px!important;top:52px!important;width:1008px!important;height:518px!important}
 #sbar{position:absolute;left:16px;right:16px;top:528px;height:36px;display:none;gap:8px;justify-content:center;align-items:center;z-index:30;pointer-events:none}
 #sbar .tvs{position:static;display:flex;align-items:center;gap:6px;background:rgba(8,14,28,.8);border:2px solid rgba(255,255,255,.14);border-radius:12px;padding:4px 10px;font:700 15px system-ui,sans-serif;color:#fff;white-space:nowrap}
-#sbar .tvs.on{border-color:var(--pc);box-shadow:0 0 16px var(--pc)}#sbar .tvs span{opacity:.9}#sbar em{font-style:normal;color:#ffd36e;font-size:13px}</style><style id="ideascss">.ropanel{max-width:640px;text-align:center}.ropanel .rosub{opacity:.8;margin:2px 0 12px}
+#sbar .tvs.on{border-color:var(--pc);box-shadow:0 0 16px var(--pc)}#sbar .tvs span{opacity:.9}#sbar em{font-style:normal;color:#ffd36e;font-size:13px}</style><style id="ideascss">.devinfo{text-align:left;margin-top:8px}.devinfo .dvrow{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;border-top:1px solid rgba(255,255,255,.08)}.devinfo .dvi{font-size:1.5em;line-height:1.2}.devinfo small{opacity:.85;line-height:1.35;display:inline-block;margin-top:2px}.devinfo .dvnote{font-size:.9em;opacity:.8;margin:8px 4px 0}
+.devinfo.inrules{margin-top:4px}.dvdet{margin:10px 0 4px;text-align:left}.dvdet summary{cursor:pointer;font-weight:700;color:#ffd27a;padding:6px 0}
+.pdev .pdh,.pdev .pdc,.pdev .devinfo{flex-basis:100%;box-sizing:border-box}.pdev .pdh{font-weight:800;margin:2px 0 6px;text-align:left}.pdev .pdc{text-align:left;background:rgba(255,255,255,.06);border-radius:12px;padding:8px 11px;margin:6px 0}.pdev .pdc b{display:block;font-size:16px}.pdev .pdc small{display:block;opacity:.85;line-height:1.35;margin-top:3px;font-size:13px}.pdev .pdib{display:block;margin:8px auto 2px;font-size:14px;padding:7px 14px}.pdev .devinfo small{font-size:13px}
+.ropanel{max-width:640px;text-align:center}.ropanel .rosub{opacity:.8;margin:2px 0 12px}
 .ror{margin:6px 0 10px}.rot{color:#ffd27a;font-weight:800;margin:4px 0 8px;animation:roPop .4s ease}
 .rorow{display:flex;align-items:center;gap:12px;padding:7px 14px;margin:5px 0;border-radius:14px;background:rgba(255,255,255,.05);border:2px solid transparent;transition:background .2s}
 .rorow .dot{background:var(--pc)}.rorow b{flex:1;text-align:left;font-size:1.15em}.rorow.act{border-color:var(--pc);background:rgba(255,255,255,.12)}
@@ -2508,11 +2511,11 @@ var qrcode = function() {
 }));
 
 </script>
-<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=f7c6247c"><\/script><script src="fx.js?v=f7c6247c"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
-<script type="application/json" id="ptex" data-src="ptex.json?v=f7c6247c"></script>
-<script type="application/json" id="pmod" data-src="pmod.json?v=f7c6247c"></script>
-<script type="application/json" id="smp" data-src="smp.json?v=f7c6247c"></script>
-<script type="application/json" id="nar" data-src="nar.json?v=f7c6247c"></script>
+<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=7c0d6f5f"><\/script><script src="fx.js?v=7c0d6f5f"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
+<script type="application/json" id="ptex" data-src="ptex.json?v=7c0d6f5f"></script>
+<script type="application/json" id="pmod" data-src="pmod.json?v=7c0d6f5f"></script>
+<script type="application/json" id="smp" data-src="smp.json?v=7c0d6f5f"></script>
+<script type="application/json" id="nar" data-src="nar.json?v=7c0d6f5f"></script>
 <script type="application/json" id="narl">{
 "intro1": "Escuchad, colonos. Más allá del mar, una isla aguarda a quienes se atrevan a reclamarla. Que comience la leyenda.",
 "intro2": "Hubo un tiempo en que esta isla no tenía dueño. Hoy, eso va a cambiar.",
@@ -2689,11 +2692,14 @@ const RI={
 };
 const COST={road:{wood:1,brick:1},settlement:{wood:1,brick:1,sheep:1,wheat:1},city:{wheat:2,ore:3},dev:{sheep:1,wheat:1,ore:1}};
 const DEVN={
- knight:{n:'Caballero',e:'🗡️',d:'Mueve el ladrón y roba una carta.'},
- road:{n:'Constructor de caminos',e:'🛣️',d:'Coloca 2 carreteras gratis.'},
- plenty:{n:'Año de abundancia',e:'🎁',d:'Toma 2 recursos del banco.'},
- monopoly:{n:'Monopolio',e:'💰',d:'Elige un recurso: todos te lo dan.'}
+ knight:{n:'Caballero',e:'🗡️',d:'Mueve el ladrón y roba una carta.',l:'Mueves el ladrón 🦹 a la casilla que quieras (deja de producir) y robas una carta al azar a un jugador que tenga poblado o ciudad junto a ella. Se puede jugar antes de tirar los dados. Quien juegue 3 o más caballeros y más que nadie gana el Ejército más grande (+2 ⭐).'},
+ road:{n:'Constructor de caminos',e:'🛣️',d:'Coloca 2 carreteras gratis.',l:'Colocas 2 carreteras sin pagar, siguiendo las reglas normales (pegadas a tus carreteras o edificios). Muy útil para llegar antes a un buen sitio o para quedarte la Carretera más larga.'},
+ plenty:{n:'Año de abundancia',e:'🎁',d:'Toma 2 recursos del banco.',l:'Coges 2 recursos del banco, los que quieras (pueden ser iguales). Ideal para completar lo que te falta para una ciudad o un poblado.'},
+ monopoly:{n:'Monopolio',e:'💰',d:'Elige un recurso: todos te lo dan.',l:'Eliges un recurso y todos los demás jugadores te dan TODAS las cartas que tengan de ese recurso. Funciona mejor cuando sabes que otros acumulan mucho de algo.'}
 };
+const DEVVP={n:'Punto oculto',e:'🏆',l:'Vale 1 punto de victoria ⭐ desde que la compras. No se juega ni te la pueden robar, y los demás no la ven: en la tele solo cuentan tus puntos públicos. Si con tus puntos ocultos llegas al objetivo en tu turno, ganas por sorpresa.'};
+const DEVRULE='Se compran con 🐑 + 🌾 + ⛰️. Solo puedes jugar una carta por turno, y no la del mismo turno en que la compras.';
+function devInfoHTML(cls){return `<div class="${cls||'devinfo'}">`+Object.keys(DEVN).map(k=>DEVN[k]).concat([DEVVP]).map(c=>`<div class="dvrow"><span class="dvi">${c.e}</span><span><b>${c.n}</b><br><small>${c.l}</small></span></div>`).join('')+`<p class="dvnote">${DEVRULE}</p></div>`;}
 const COLORS=['#e11d48','#2f7bff','#f1f5f9','#b05cff'];
 const KEY='colonos-save-v1';
 const S=48,SQ3=Math.sqrt(3);
@@ -3235,9 +3241,9 @@ function renderFoot(){
   const tiles=RES.map(r=>`<div class="rt" style="--c:${RI[r].c1}"><span class="re">${RI[r].e}</span><span class="rc"><b class="sec">?</b><b class="real">${p.res[r]}</b></span></div>`).join('');
   const cnt={};p.dev.forEach(t=>cnt[t]=(cnt[t]||0)+1);
   let chips='';
-  Object.keys(cnt).forEach(t=>{chips+=`<span class="chip">${DEVN[t].e}×${cnt[t]}</span>`;});
+  Object.keys(cnt).forEach(t=>{chips+=`<span class="chip" title="${DEVN[t].n}: ${DEVN[t].l}">${DEVN[t].e}×${cnt[t]}</span>`;});
   if(p.newDev.length)chips+=`<span class="chip">🆕×${p.newDev.length}</span>`;
-  if(p.vpCards)chips+=`<span class="chip">🏆×${p.vpCards}</span>`;
+  if(p.vpCards)chips+=`<span class="chip" title="${DEVVP.n}: ${DEVVP.l}">🏆×${p.vpCards}</span>`;
   const devs=`<span class="sec">🃏 ${p.dev.length+p.newDev.length+p.vpCards} cartas</span><span class="real">${chips||'sin cartas'}</span>`;
   $('#foot').className=show?'show':'';
   $('#foot').innerHTML=`<div class="fn" style="color:${p.color}"><b>${esc(p.name)}</b>tu mano</div>${fanHTML(p,G.current)}<div class="devs">${devs}</div><button class="btn peek" data-hold="1">👁 Mantén para ver</button><button class="btn" data-act="keep">${UI.keep?'🔓':'🔒'}</button>`;
@@ -3293,6 +3299,7 @@ function rulesHTML(){
   return `<div class="panel"><h2>❓ Cómo se juega</h2>${X?`<div class="xprules"><h3>${X.e} Expansión: ${esc(X.n)}</h3><ul>${(X.r||[X.d]).map(l=>`<li>${l}</li>`).join('')}</ul></div>`:''}
   <ul><li><b>Objetivo:</b> llegar a ${(G&&G.target)||10} puntos ⭐ en tu turno.</li>
   <li><b>Puntos:</b> poblado 1, ciudad 2, camino más largo (5 o más tramos seguidos) 2, ejército más grande (3 o más caballeros jugados) 2, cartas de punto 1 cada una.</li>
+  <li><b>Cartas de desarrollo:</b>${devInfoHTML('devinfo inrules')}</li>
   <li><b>Turno:</b> tira los dados y cobra recursos de las casillas con ese número. Luego construye, comercia y termina el turno.</li>
   <li><b>Un 7:</b> quien tenga más de 7 cartas descarta la mitad. Mueves el ladrón y robas una carta a alguien junto a esa casilla.</li>
   <li><b>Distancia:</b> dos poblados nunca pueden estar en puntos vecinos. Los nuevos se conectan a tus carreteras.</li>
@@ -3309,8 +3316,8 @@ function newqHTML0(){return `<div class="panel menu"><h2>⚙️ Menú</h2><p>¿E
 function devHTML(){
   const p=cur(),cnt={};p.dev.forEach(t=>cnt[t]=(cnt[t]||0)+1);
   const pad=padHas(G.current);
-  const rows=Object.keys(DEVN).filter(t=>pad||cnt[t]).map(t=>`<button class="btn dv" data-act="playdev" data-t="${t}" ${G.devPlayed?'disabled':''}><span class="dvi">${DEVN[t].e}</span><span><b>${DEVN[t].n}</b>${pad?'':' ×'+cnt[t]}<br><small>${DEVN[t].d}</small></span></button>`).join('');
-  return `<div class="panel menu" style="width:520px"><h2>✨ Jugar carta</h2>${rows||'<p>No tienes cartas jugables.</p>'}${p.newDev.length?`<p>Las cartas compradas este turno se pueden jugar en el siguiente.</p>`:''}<div class="row"><button class="btn" data-act="close">Cerrar</button></div></div>`;
+  const rows=Object.keys(DEVN).filter(t=>pad||cnt[t]).map(t=>`<button class="btn dv" data-act="playdev" data-t="${t}" ${G.devPlayed?'disabled':''}><span class="dvi">${DEVN[t].e}</span><span><b>${DEVN[t].n}</b>${pad?'':' ×'+cnt[t]}<br><small>${DEVN[t].l}</small></span></button>`).join('');
+  return `<div class="panel menu" style="width:520px"><h2>✨ Jugar carta</h2>${rows||'<p>No tienes cartas jugables.</p>'}${p.newDev.length?`<p>Las cartas compradas este turno se pueden jugar en el siguiente.</p>`:''}${p.vpCards&&!pad?`<p>🏆 Además tienes ${p.vpCards} punto${p.vpCards>1?'s':''} oculto${p.vpCards>1?'s':''}: ya cuenta${p.vpCards>1?'n':''} sin jugarlo${p.vpCards>1?'s':''}.</p>`:''}<details class="dvdet"><summary>📖 ¿Qué hace cada carta?</summary>${devInfoHTML()}</details><div class="row"><button class="btn" data-act="close">Cerrar</button></div></div>`;
 }
 function bankHTML(){
   const p=cur(),B=UI.bank||(UI.bank={give:null,get:null});
@@ -4372,7 +4379,8 @@ const GUIDE=[['⭐','El objetivo','Gana quien llegue primero a <b>10 puntos</b>.
  ['🔨','Construir','🛣️ Carretera: madera + ladrillo<br>🏠 Poblado: madera + ladrillo + lana + trigo<br>🏙️ Ciudad: 2 trigo + 3 mineral<br>🃏 Carta: lana + trigo + mineral'],
  ['🤝','Comerciar','Ofrece cambios a los demás desde tu móvil, o cambia con el banco 4 cartas iguales por 1 (mejor si tienes puerto).'],
  ['🦹','El siete','Si sale un 7 nadie cobra, quien tenga más de 7 cartas descarta la mitad y quien lo sacó mueve al ladrón y roba una carta.'],
- ['🏆','Premios','Camino más largo (5+ carreteras seguidas) y ejército más grande (3+ caballeros) dan 2 puntos cada uno.']];
+ ['🏆','Premios','Camino más largo (5+ carreteras seguidas) y ejército más grande (3+ caballeros) dan 2 puntos cada uno.'],
+ ['🃏','Cartas de desarrollo',Object.keys(DEVN).map(k=>`${DEVN[k].e} <b>${DEVN[k].n}</b>: ${DEVN[k].l}`).concat([`${DEVVP.e} <b>${DEVVP.n}</b>: ${DEVVP.l}`,DEVRULE]).join('<br><br>')]];
 const TAUNTS=['¡Toma ya!','Vaya suerte…','¡Te voy a robar!','Eso no vale','Ni lo sueñes','¡Soy leyenda!'];
 function padRender(){
   if(!PAD.on)return;
@@ -4396,9 +4404,9 @@ function padRender(){
       const sel=PAD.dsc.reduce((a,b)=>a+b,0);
       h+=`<div class="pbox" style="margin:14px auto"><b>Salió un 7: descarta ${S.need} cartas</b> (${sel}/${S.need})<div class="phand" style="margin-top:8px">${RES.map((r,i)=>`<div><button class="btn big" data-act="pds" data-i="${i}" data-d="1">−</button><br><button class="btn big" style="margin-top:4px" data-act="pds" data-i="${i}" data-d="-1">+</button></div>`).join('')}</div><button class="btn pri big" style="margin-top:10px" data-act="pdo" ${sel===S.need?'':'disabled'}>Descartar</button><p style="font-size:13px">− descarta una, + la recupera.</p></div>`;
     }
-    const chips=DEVK.map((k,i)=>hd.d[i]?`<span class="chip">${DEVN[k].e} ${DEVN[k].n} ×${hd.d[i]}</span>`:'').join('')+(hd.n?`<span class="chip">🆕 ${hd.n} nueva${hd.n>1?'s':''} (se juega${hd.n>1?'n':''} el próximo turno)</span>`:'')+(hd.vp?`<span class="chip">🏆 Puntos ocultos ×${hd.vp}</span>`:'');
+    const chips=DEVK.map((k,i)=>hd.d[i]?`<div class="pdc"><b>${DEVN[k].e} ${DEVN[k].n} ×${hd.d[i]}</b><small>${DEVN[k].l}</small></div>`:'').join('')+(hd.n?`<div class="pdc"><b>🆕 ${hd.n} carta${hd.n>1?'s':''} nueva${hd.n>1?'s':''}</b><small>Se juega${hd.n>1?'n':''} a partir del próximo turno.</small></div>`:'')+(hd.vp?`<div class="pdc"><b>🏆 Punto${hd.vp>1?'s':''} oculto${hd.vp>1?'s':''} ×${hd.vp}</b><small>${DEVVP.l}</small></div>`:'');
     h+=padReactHTML();h+=padTradeHTML(S);
-    h+=`<div class="pdev">${chips||'<span class="chip">Sin cartas de desarrollo</span>'}</div>${STANDALONE?'':'<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" style="font-size:13px;opacity:.7;padding:6px 12px" data-act="pchg">Cambiar de jugador</button></div>'}<p style="text-align:center;font-size:13px;color:#9fb3d6"></p>`;
+    h+=`<div class="pdev"><div class="pdh">🃏 Tus cartas de desarrollo</div>${chips||'<span class="chip">Sin cartas de desarrollo</span>'}<button class="btn pdib" data-act="pdinfo">${PAD.devInfo?'Ocultar':'📖 ¿Qué hace cada carta?'}</button>${PAD.devInfo?devInfoHTML():''}</div>${STANDALONE?'':'<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" style="font-size:13px;opacity:.7;padding:6px 12px" data-act="pchg">Cambiar de jugador</button></div>'}<p style="text-align:center;font-size:13px;color:#9fb3d6"></p>`;
   }
   if(PAD.seat===-2&&S){h=`<div class="pbox"><h2>👀 Modo espectador</h2>${S.names.map((n,i)=>`<div class="srow" style="font-size:20px;margin:6px 0"><i class="dot" style="--pc:${S.colors[i]}"></i> ${esc(n)} · ⭐ ${(S.pub||[])[i]||0}${S.cur===i?' ◀ juega':''}</div>`).join('')}</div>`+padReactHTML();}
   else if(S&&PAD.seat>=0&&STANDALONE){let x='';if((S.round||0)<=2&&PAD.bet==null&&S.phase!=='over')x+=`<div class="pbox"><b>🎯 Apuesta secreta</b><p style="margin:4px 0 8px">¿Quién crees que ganará? Se revela al final.</p>${S.names.map((n,i)=>`<button class="btn" style="margin:3px;border-color:${S.colors[i]}" data-act="pbet" data-i="${i}">${esc(n)}</button>`).join('')}<br><button class="btn" style="margin-top:6px;opacity:.75" data-act="pbet" data-i="-1">Ahora no</button></div>`;
@@ -4424,6 +4432,7 @@ function padAct(a,d){
     case 'ptaunt':if(ROOM)ROOM.presence({taunt:{i:+d.i,id:Date.now()}}).catch(()=>{});try{navigator.vibrate&&navigator.vibrate(25);}catch(x){}return;
     case 'pspec':PAD.seat=-2;try{sessionStorage.setItem('colonos-seat',-2);}catch(x){}if(ROOM)ROOM.presence({seat:null,spec:1}).catch(()=>{});padRender();return;
     case 'gopen':PAD.guide=0;padRender();return;
+    case 'pdinfo':PAD.devInfo=!PAD.devInfo;padRender();return;
     case 'gnext':PAD.guide=Math.min(padGuide(PAD.state).length-1,PAD.guide+1);padRender();return;
     case 'gprev':PAD.guide=Math.max(0,PAD.guide-1);padRender();return;
     case 'gclose':PAD.guide=null;padRender();return;
