@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
+<head><script>window.__BUILD="e53b4813"</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8F%9D%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
@@ -2513,11 +2513,12 @@ var qrcode = function() {
 }));
 
 </script>
-<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=81437f09"><\/script><script src="fx.js?v=81437f09"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
-<script type="application/json" id="ptex" data-src="ptex.json?v=81437f09"></script>
-<script type="application/json" id="pmod" data-src="pmod.json?v=81437f09"></script>
-<script type="application/json" id="smp" data-src="smp.json?v=81437f09"></script>
-<script type="application/json" id="nar" data-src="nar.json?v=81437f09"></script>
+<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=e53b4813"><\/script><script src="fx.js?v=e53b4813"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
+<script type="application/json" id="ptex" data-src="ptex.json?v=e53b4813"></script>
+<script type="application/json" id="pmod" data-src="pmod.json?v=e53b4813"></script>
+<script type="application/json" id="amb" data-src="amb.json?v=e53b4813"></script>
+<script type="application/json" id="smp" data-src="smp.json?v=e53b4813"></script>
+<script type="application/json" id="nar" data-src="nar.json?v=e53b4813"></script>
 <script type="application/json" id="narl">{
 "intro1": "Escuchad, colonos. Más allá del mar, una isla aguarda a quienes se atrevan a reclamarla. Que comience la leyenda.",
 "intro2": "Hubo un tiempo en que esta isla no tenía dueño. Hoy, eso va a cambiar.",
@@ -3311,6 +3312,7 @@ function rulesHTML(){
   <table><tr><th>Construir</th><th>Coste</th></tr>
   <tr><td>🛣️ Carretera</td><td>${costStr(COST.road)}</td></tr><tr><td>🏠 Poblado</td><td>${costStr(COST.settlement)}</td></tr>
   <tr><td>🏙️ Ciudad (mejora un poblado)</td><td>${costStr(COST.city)}</td></tr><tr><td>🃏 Carta de desarrollo</td><td>${costStr(COST.dev)}</td></tr></table>
+  <p class="credits" style="font-size:12px;opacity:.6;margin-top:10px">Sonido de lluvia: earshot de Leon Lin (licencia MIT), a partir de grabaciones de dominio público (CC0) de Joseph Sardin (BigSoundBank.com) y del usuario cocaine (freesound.org).</p>
   <div class="row"><button class="btn" data-act="close">Cerrar</button></div></div>`;
 }
 function logHTML0(){return `<div class="panel"><h2>📜 Historial</h2>${G.log.slice().reverse().slice(0,40).map(l=>`<div class="logl">${esc(l)}</div>`).join('')}<div class="row"><button class="btn" data-act="close">Cerrar</button></div></div>`;}
@@ -4520,20 +4522,15 @@ function say0(m,force){
 function narr0(m){if(/^🎲 \d+:/.test(m)||/^El banco/.test(m)||/recibe nada/.test(m))return;say(m);}
 
 /* ---- audio: música y efectos ---- */
-/* lluvia: chapoteo de fondo + miles de gotas cortas + algún goteo grave, en estéreo y en bucle sin cortes */
-function rainBuf(C){
-  const sr=C.sampleRate,N=Math.floor(sr*7),b=C.createBuffer(2,N,sr),L=b.getChannelData(0),R=b.getChannelData(1),rnd=Math.random;
-  [L,R].forEach((d,ch)=>{let b0=0,b1=0,b2=0,lp=0,lp2=0;for(let i=0;i<N;i++){const w=rnd()*2-1;b0=.99765*b0+w*.099046;b1=.963*b1+w*.2965;b2=.57*b2+w*1.0526;const pk=(b0+b1+b2+w*.1848)*.11;lp+=(pk-lp)*.5;lp2+=(lp-lp2)*.02;
-    const sw=.8+.2*Math.sin(i/sr*6.283*.13+ch)+.08*Math.sin(i/sr*6.283*.71+ch*2);d[i]=(lp-lp2)*.55*sw;}});
-  const put=(t,v,pan,i)=>{const k=(t+i)%N;L[k]+=v*Math.cos(pan*1.5708);R[k]+=v*Math.sin(pan*1.5708);};
-  const tick=(t,amp,pan)=>{const n=Math.floor(sr*.006),tau=sr*(.0006+rnd()*.0012);let a=0,bq=0;const cf=.25+rnd()*.5;for(let i=0;i<n;i++){const w=rnd()*2-1;a+=(w-a)*cf;bq=a-bq*.3;put(t,bq*Math.exp(-i/tau)*amp,pan,i);}};
-  const plink=(t,amp,pan,f,dec)=>{const n=Math.floor(dec*sr*5);let ph=0;for(let i=0;i<n;i++){ph+=6.283*f*(1+.6*Math.exp(-i/(sr*.003)))/sr;put(t,Math.sin(ph)*Math.exp(-i/(dec*sr))*amp*(i<sr*.0004?i/(sr*.0004):1),pan,i);}};
-  const sec=N/sr;
-  for(let j=0;j<sec*900;j++)tick(Math.floor(rnd()*N),.05+.55*Math.pow(rnd(),3),rnd());
-  for(let j=0;j<sec*60;j++)plink(Math.floor(rnd()*N),.03+.06*rnd(),rnd(),1800+rnd()*3200,.002+rnd()*.004);
-  for(let j=0;j<sec*3;j++)plink(Math.floor(rnd()*N),.08+.08*rnd(),.2+.6*rnd(),380+rnd()*420,.01+rnd()*.015);
-  let pk=0;for(let i=0;i<N;i++)pk=Math.max(pk,Math.abs(L[i]),Math.abs(R[i]));const k=.9/(pk||1);for(let i=0;i<N;i++){L[i]*=k;R[i]*=k;}
-  return b;
+/* lluvia: grabaciones reales en bucle (earshot de Leon Lin, MIT, a partir de grabaciones CC0:
+   "Summer Rain on Terrace" de Joseph Sardin, BigSoundBank.com, y "Rain On Wood Deck" de cocaine, freesound) */
+function loadAmb(){
+  if(SND.ambLoading||!SND.ctx)return;SND.ambLoading=true;
+  const tx=assetGet('amb',()=>{SND.ambLoading=false;loadAmb();});if(!tx){SND.ambLoading=false;return;}
+  let raw;try{raw=JSON.parse(tx);}catch(e){return;}
+  [['rain',SND.rainG],['storm',SND.stormG]].forEach(([k,g])=>{if(!raw[k]||!g)return;binOf(raw[k]).then(ab=>SND.ctx.decodeAudioData(ab,b=>{
+    SND.ambOK=(SND.ambOK||0)+1;[[1,0,.62],[.94,2.7,.5]].forEach(([rate,off,v])=>{const s=SND.ctx.createBufferSource();s.buffer=b;s.loop=true;s.playbackRate.value=rate;const gg=SND.ctx.createGain();gg.gain.value=v;s.connect(gg);gg.connect(g);s.start(0,off%b.duration);});
+  },()=>{})).catch(()=>{});});
 }
 const SND={ctx:null,master:null,mus:null,sfx:null,rev:null,next:0,step:0,timer:null,rainG:null,windG:null};
 function audio(){
@@ -4548,8 +4545,8 @@ function audio(){
     const nb=C.createBuffer(1,C.sampleRate*2,C.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;SND.noise=nb;
     const mk=(f,q,g0)=>{const s=C.createBufferSource();s.buffer=nb;s.loop=true;const fl=C.createBiquadFilter();fl.type=f;fl.frequency.value=q;const g=C.createGain();g.gain.value=g0;s.connect(fl);fl.connect(g);g.connect(SND.sfx);s.start();return g;};
     SND.windG=mk('lowpass',420,0);
-    {const rs=C.createBufferSource();rs.buffer=rainBuf(C);rs.loop=true;const lp=C.createBiquadFilter();lp.type='lowpass';lp.frequency.value=9500;const g=C.createGain();g.gain.value=0;rs.connect(lp);lp.connect(g);g.connect(SND.sfx);rs.start();SND.rainG=g;}
-    SND.timer=setInterval(musTick,180);loadSamples();voxInit();
+    SND.rainG=C.createGain();SND.rainG.gain.value=0;SND.rainG.connect(SND.sfx);SND.stormG=C.createGain();SND.stormG.gain.value=0;SND.stormG.connect(SND.sfx);
+    SND.timer=setInterval(musTick,180);loadSamples();loadAmb();voxInit();
   }catch(e){SND.ctx=null;}
   return SND.ctx;
 }
@@ -4772,7 +4769,7 @@ function worldStep(dt,t,now){
   if(R3.clouds)R3.clouds.children.forEach(c=>{c.material.color.set(W.wN>.5?'#2a3042':W.wD>.5?'#f4f2f0':'#d9845e');});
   const P=(pts,op,spd,sway)=>{pts.material.opacity=op;if(op<.01)return;const a=pts.geometry.attributes.position.array;for(let i=0;i<a.length;i+=3){a[i+1]-=spd*dt;if(sway){a[i]+=Math.sin(t+i)*sway*dt;}if(a[i+1]<-4){a[i+1]+=420;a[i]=R3.cam.position.x*.0+(Math.random()-.5)*900;a[i+2]=(Math.random()-.5)*900;}}pts.geometry.attributes.position.needsUpdate=true;};
   P(R3.rain,.4*X.rain,430,0);P(R3.snow,.7*X.snow,26,14);
-  if(SND.ctx){SND.rainG.gain.setTargetAtTime(UI.snd?.6*X.rain:0,SND.ctx.currentTime,.5);SND.windG.gain.setTargetAtTime(UI.snd?(.05+.25*X.storm+.08*X.snow):0,SND.ctx.currentTime,.5);}
+  if(SND.ctx){SND.rainG.gain.setTargetAtTime(UI.snd?.95*X.rain:0,SND.ctx.currentTime,.8);if(SND.stormG)SND.stormG.gain.setTargetAtTime(UI.snd?.85*X.storm:0,SND.ctx.currentTime,.8);SND.windG.gain.setTargetAtTime(UI.snd?(.05+.25*X.storm+.08*X.snow):0,SND.ctx.currentTime,.5);}
   R3.flash=Math.max(0,R3.flash-dt*5);
   try{xpThemeStep(W);}catch(e){}
   if(X.storm>.6&&now>R3.nextBolt){R3.flash=1.2;R3.nextBolt=now+4000+Math.random()*7000;setTimeout(()=>sfx('thunder'),300+Math.random()*900);}
@@ -6470,7 +6467,7 @@ $('#defs').innerHTML=Object.keys(TC).map(k=>`<radialGradient id="rg-${k}" cx=".3
 /* pantalla siempre encendida mientras se juega (tele y móviles) */
 let WAKE=null;function keepAwake(){try{if(!('wakeLock' in navigator)||document.visibilityState!=='visible'||(WAKE&&!WAKE.released))return;navigator.wakeLock.request('screen').then(l=>{WAKE=l;}).catch(()=>{});}catch(e){}}
 addEventListener('pointerdown',keepAwake,{passive:true});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')keepAwake();});
-window.__R3=R3;window.__NET=NET;window.__JOIN=joinURL;window.__PADST=()=>({seat:PAD.seat,state:!!PAD.state,lobby:!!PAD.lobby});window.__PADS=()=>PADS.map(p=>p.presence);window.__PRIV={handURL,pkey};window.__NAR=()=>({busy:NAR.busy,q:NAR.q.length,buf:Object.keys(NAR.buf).length,voice:VOX.voice});window.__SND=()=>({ok:SMP.ok,step:SND.step,L:SND.L,inst:Object.keys(SMP.buf).map(k=>k+SMP.buf[k].length).join(),st:SND.ctx&&SND.ctx.state,vox:!!VOX.api});window.__T={ev:()=>{drawEvent();renderAll();},dr:()=>{dragonAttack();renderAll();}};window.__RA=()=>renderAll();window.__G=()=>G;window.__XPS=XPS;window.__R3=R3;window.__VP=i=>totalVP(i);window.__UI=UI;window.__PAD=PAD;
+window.__R3=R3;window.__NET=NET;window.__JOIN=joinURL;window.__PADST=()=>({seat:PAD.seat,state:!!PAD.state,lobby:!!PAD.lobby});window.__PADS=()=>PADS.map(p=>p.presence);window.__PRIV={handURL,pkey};window.__NAR=()=>({busy:NAR.busy,q:NAR.q.length,buf:Object.keys(NAR.buf).length,voice:VOX.voice});window.__SND=()=>({amb:SND.ambOK||0,ok:SMP.ok,step:SND.step,L:SND.L,inst:Object.keys(SMP.buf).map(k=>k+SMP.buf[k].length).join(),st:SND.ctx&&SND.ctx.state,vox:!!VOX.api});window.__T={ev:()=>{drawEvent();renderAll();},dr:()=>{dragonAttack();renderAll();}};window.__RA=()=>renderAll();window.__G=()=>G;window.__XPS=XPS;window.__R3=R3;window.__VP=i=>totalVP(i);window.__UI=UI;window.__PAD=PAD;
 renderModal();
 initRoom();
 /* ganchos de la tanda de ideas */
@@ -6493,6 +6490,24 @@ requestAnimationFrame(loop);
 setMode3D(R3.ok&&(()=>{try{return localStorage.getItem('colonos-3d')!=='0';}catch(e){return true;}})());
 setTimeout(()=>{const l=$('#loading');if(l){l.classList.add('off');setTimeout(()=>l.remove(),700);}},250);
 if(/^#h=/.test(location.hash))handView();else if(location.hash==='#mando'||/^#j=/.test(location.hash))enterPad();
+/* actualización automática: si se publica una versión nueva, se recarga sola en un momento tranquilo y sigue la partida */
+(function(){
+  const B=window.__BUILD;if(!B||!/^https?:/.test(location.protocol))return;
+  try{if(sessionStorage.getItem('colonos-autocont')==='1'){sessionStorage.removeItem('colonos-autocont');if(!PAD.on&&loadSave())setTimeout(()=>{try{act('continue',{});toast('✅ Juego actualizado: la partida sigue');}catch(e){}},400);}}catch(e){}
+  let want=null,tries=0;
+  const calm=()=>{
+    if(PAD.on){const S=PAD.state,O=PAD.of;if(PAD.dsc)return false;if(O&&(O.give.some(x=>x)||O.get.some(x=>x)))return false;if(S&&S.phase!=='over'&&S.cur===PAD.seat&&S.phase!=='order')return false;return true;}
+    if(!G)return !(UI.menu&&document.activeElement&&/INPUT|SELECT/.test(document.activeElement.tagName));
+    if(G.phase==='over')return true;
+    return (G.phase==='roll'||G.phase==='main')&&!UI.modal&&!UI.mode&&!UI.trade&&!UI.rolling&&!(UI.bank&&(UI.bank.give||UI.bank.get));
+  };
+  const go=()=>{if(!want)return;if(!calm()&&tries++<200){setTimeout(go,3000);return;}
+    try{if(G&&!PAD.on){save();sessionStorage.setItem('colonos-autocont','1');}}catch(e){}
+    try{toast('🔄 Hay una versión nueva: actualizando…');}catch(e){}
+    const q=new URLSearchParams(location.search);q.set('v',want);setTimeout(()=>location.replace(location.pathname+'?'+q.toString()+location.hash),1200);want=null;};
+  const check=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==B&&!want){want=j.v;tries=0;go();}}).catch(()=>{});
+  setTimeout(check,20000);setInterval(check,60000);
+})();
 addEventListener('hashchange',()=>{if(/^#h=/.test(location.hash))handView();else if(location.hash==='#mando'&&!PAD.on)enterPad();});
 })();
 </script>
