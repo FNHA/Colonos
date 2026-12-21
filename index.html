@@ -161,7 +161,13 @@ body.padmode #wrap,body.padmode #rot{display:none!important}
 <style id="tvfullcss">.tvfull #left,.tvfull #right,.tvfull #foot{display:none!important}.tvfull #boardwrap{left:8px!important;top:52px!important;width:1008px!important;height:518px!important}
 #sbar{position:absolute;left:16px;right:16px;top:528px;height:36px;display:none;gap:8px;justify-content:center;align-items:center;z-index:30;pointer-events:none}
 #sbar .tvs{position:static;display:flex;align-items:center;gap:6px;background:rgba(8,14,28,.8);border:2px solid rgba(255,255,255,.14);border-radius:12px;padding:4px 10px;font:700 15px system-ui,sans-serif;color:#fff;white-space:nowrap}
-#sbar .tvs.on{border-color:var(--pc);box-shadow:0 0 16px var(--pc)}#sbar .tvs span{opacity:.9}#sbar em{font-style:normal;color:#ffd36e;font-size:13px}</style><style id="ideascss">.mini .mlk{stroke:#fff!important;stroke-width:7!important;filter:drop-shadow(0 0 8px #fff)}
+#sbar .tvs.on{border-color:var(--pc);box-shadow:0 0 16px var(--pc)}#sbar .tvs span{opacity:.9}#sbar em{font-style:normal;color:#ffd36e;font-size:13px}</style><style id="ideascss">.menu .nrows.two{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}.menu .nrows.two .nrow input{width:100%;min-width:0}
+.menu .msec{margin:12px 0 0;padding:10px 12px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);text-align:left}
+.menu .mh{font-weight:800;font-size:15px;opacity:.85;margin:0 0 8px;letter-spacing:.3px}
+.menu .mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.menu .mgrid.g2{grid-template-columns:1fr 1fr}
+.menu .mgrid .opt{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin:0;width:auto}.menu .mgrid .opt select{width:100%}
+.menu .mchips{display:flex;flex-wrap:wrap;gap:8px}.menu .mchips .opt{margin:0}
+.mini .mlk{stroke:#fff!important;stroke-width:7!important;filter:drop-shadow(0 0 8px #fff)}
 .ptools{display:flex;gap:8px;justify-content:center;margin:12px auto 6px;max-width:96%}.ptools .tl{flex:1;font-size:15px;padding:10px 6px;border-radius:999px}.ptools .tl.on{background:#2f4f9e;border-color:#8fb0ff}
 .pbub{position:relative;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px auto 10px;max-width:92%;padding:10px;background:#1b2950;border:2px solid #8fb0ff;border-radius:22px}.pbub:before{content:'';position:absolute;top:-11px;left:18%;border:10px solid transparent;border-bottom-color:#8fb0ff;border-top:0}.pbub .btn{font-size:24px;padding:6px 9px;min-width:46px}
 .pcost{padding:10px 14px}.pcost .crow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:16px}.pcost .crow:last-child{border-bottom:0}.pcost .crow b{font-size:19px;letter-spacing:1px;text-align:right}
@@ -2486,11 +2492,11 @@ var qrcode = function() {
 }));
 
 </script>
-<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=188faa81"><\/script><script src="fx.js?v=188faa81"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
-<script type="application/json" id="ptex" data-src="ptex.json?v=188faa81"></script>
-<script type="application/json" id="pmod" data-src="pmod.json?v=188faa81"></script>
-<script type="application/json" id="smp" data-src="smp.json?v=188faa81"></script>
-<script type="application/json" id="nar" data-src="nar.json?v=188faa81"></script>
+<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=f9841912"><\/script><script src="fx.js?v=f9841912"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
+<script type="application/json" id="ptex" data-src="ptex.json?v=f9841912"></script>
+<script type="application/json" id="pmod" data-src="pmod.json?v=f9841912"></script>
+<script type="application/json" id="smp" data-src="smp.json?v=f9841912"></script>
+<script type="application/json" id="nar" data-src="nar.json?v=f9841912"></script>
 <script type="application/json" id="narl">{
 "intro1": "Escuchad, colonos. Más allá del mar, una isla aguarda a quienes se atrevan a reclamarla. Que comience la leyenda.",
 "intro2": "Hubo un tiempo en que esta isla no tenía dueño. Hoy, eso va a cambiar.",
@@ -4024,7 +4030,7 @@ function build3D(){
     const base=new THREE.Mesh(g.tile,[m3(shade(TC[t][1],-.1)),m3(shade(TC[t][1],-.15))]);base.position.set(X,0,Z);base.castShadow=true;base.receiveShadow=true;st.add(base);
     const tg=R3.topGeo[h.id]=hexTopGeo(Q.td,46.3,HH),tm=new THREE.Mesh(tg,top);tm.position.set(X,TY+.15,Z);tm.receiveShadow=true;tm.castShadow=true;tm.userData.tex=T;tm.userData.geo=tg;st.add(tm);R3.tiles[h.id]=top;
     const walker=(kind,sc,r,amp,sp,gz,gait)=>{if(rnd()<[.7,.55,.4][R3.q])return;const o=animalGroup(kind,sc);st.add(o);R3.anim.push({k:'walk',o,head:o.userData.head,cx:X,cz:Z,hf:HH,r,a0:rnd()*6.283,amp,sp,gait:gait||7,bob:.55,gz:gz||.9,ph:rnd()*6,yaw:0});};
-    const flyer=(kind,cx,cz,r,y,sp,fr,fa,bank)=>{if(rnd()<[.75,.6,.45][R3.q])return;const o=birdGroup(kind);st.add(o);R3.anim.push({k:'orbit',o,cx,cz,r,y,sp,a0:rnd()*6.283,ph:rnd()*6,bobY:3,fr,fa,bank:bank==null?.3:bank});};
+    const flyer=(kind,cx,cz,r,y,sp,fr,fa,bank)=>{if(rnd()<[.88,.8,.7][R3.q])return;const o=birdGroup(kind);st.add(o);R3.anim.push({k:'orbit',o,cx,cz,r,y,sp,a0:rnd()*6.283,ph:rnd()*6,bobY:3,fr,fa,bank:bank==null?.3:bank});};
     const oak=(x,z,s)=>{const y=Y(x,z),c=oakc[Math.floor(rnd()*oakc.length)];L.okt.push({x:X+x,y,z:Z+z,s,ry:rnd()*6.283});L.otr.push(MX(X+x,y+3.5*s,Z+z,1.3*s,7*s,1.3*s,0));
       [[0,9,0,5.2],[2.8,7.8,1.4,3.8],[-2.6,8.2,-1.2,4],[.6,11.6,-.8,3.6],[-1,7.4,2.6,3.4]].forEach(b=>{L.oak.push(MX(X+x+b[0]*s,y+b[1]*s,Z+z+b[2]*s,b[3]*s,b[3]*s*.85,b[3]*s,rnd()*6));L.ocol.push(c);});};
     if(t==='wood'){
@@ -4777,7 +4783,8 @@ ratio=function(pi,res){let r=G.ev==='seastorm'?4:ratio0(pi,res);if(G.ev==='merch
 function drawEvent(){
   if(G.ev==='wind'||G.ev)G.ev=null;
   if(!G.opts||!G.opts.events)return;
-  const E=EVENTS[Math.floor(Math.random()*EVENTS.length)];G.ev=E.id;
+  if(Math.random()>(G.evSkip>=3?1:.4)){G.evSkip=(G.evSkip||0)+1;return;}G.evSkip=0;
+  const pool=EVENTS.filter(e=>e.id!==G.evLast);const E=pool[Math.floor(Math.random()*pool.length)];G.ev=E.id;G.evLast=E.id;
   if(E.wx)G.weather=E.wx;
   if(E.id==='plague')G.players.forEach(p=>{if(p.res.sheep>=3)p.res.sheep--;});
   if(E.id==='feast')G.players.forEach(p=>{if(bankHas('wheat')>0)p.res.wheat++;});
@@ -4988,11 +4995,18 @@ function menuHTML1(){
   for(let i=0;i<m.n;i++)rows+=`<label class="nrow"><i class="dot" style="--pc:${COLORS[i]}"></i><input id="nm${i}" maxlength="12" value="${esc(m.names[i])}"><select id="ai${i}">${AIN.map((a,k)=>`<option value="${k}" ${m.ai[i]===k?'selected':''}>${k?'🤖 ':'👤 '}${a}</option>`).join('')}</select></label>`;
   const o=m.opts,saved=loadSave()!==null,ck=(k,l)=>`<label class="opt"><input type="checkbox" id="op_${k}" ${o[k]?'checked':''}> ${l}</label>`;
   const ns=(typeof MAXP!=='undefined'?MAXP:[3,4]).map(n=>`<button class="btn ${m.n===n?'on':''}" data-act="mn" data-n="${n}">${n}</button>`).join('');
-  return `<div class="panel menu" style="width:660px"><div class="mtitle">COLONOS</div><div class="msub">Construye, comercia y conquista la isla.</div>
-  <div class="row" style="margin:0 0 8px">Jugadores: ${ns}</div>${rows}
-  <div class="opts">${ck('events','📜 Eventos')}${ck('heroes','🧙 Personajes')}${ck('dragon','🐉 Dragón')}
-  <label class="opt">⭐ Ganar con <select id="op_target">${[6,7,8,10,12,14,16,18,20].map(t=>`<option value="${t}" ${(+o.target||10)===t?'selected':''}>${t} puntos</option>`).join('')}</select></label><label class="opt">🎮 Modo <select id="op_mode"><option value="">Normal</option><option value="quick" ${o.quick?'selected':''}>⚡ Rápida 30 min</option><option value="long" ${o.long?'selected':''}>🏝️ Partida larga (13 puntos o más)</option><option value="teams" ${o.teams?'selected':''}>👥 Equipos 2 contra 2</option></select></label><label class="opt">🗺️ Isla <select id="op_theme">${Object.entries(THEMES).map(([k,t])=>`<option value="${k}" ${(o.theme||'normal')===k?'selected':''}>${t.n}</option>`).join('')}</select></label><label class="opt"><input type="checkbox" id="op_mis" ${o.missions!==false?'checked':''}> 🎯 Misiones</label><label class="opt"><input type="checkbox" id="op_fr" ${o.friendly!==false?'checked':''}> 🤝 Ladrón amable</label>
-  <label class="opt">⏳ Turno <select id="op_timer">${[0,60,90,120].map(t=>`<option value="${t}" ${o.timer===t?'selected':''}>${t?t+' s':'sin límite'}</option>`).join('')}</select></label>${typeof mapOptHTML==='function'?mapOptHTML():''}</div>
+  return `<div class="panel menu" style="width:${m.n>4?760:660}px"><div class="mtitle">COLONOS</div><div class="msub">Construye, comercia y conquista la isla.</div>
+  <div class="row" style="margin:0 0 8px">Jugadores: ${ns}</div><div class="nrows ${m.n>4?'two':''}">${rows}</div>
+  <div class="msec"><div class="mh">🎮 Partida</div><div class="mgrid">
+    <label class="opt">⭐ Ganar con <select id="op_target">${[6,7,8,10,12,14,16,18,20].map(t=>`<option value="${t}" ${(+o.target||10)===t?'selected':''}>${t} puntos</option>`).join('')}</select></label>
+    <label class="opt">🎲 Modo <select id="op_mode"><option value="">Normal</option><option value="quick" ${o.quick?'selected':''}>⚡ Rápida 30 min</option><option value="long" ${o.long?'selected':''}>🏝️ Larga (13+ puntos)</option><option value="teams" ${o.teams?'selected':''}>👥 Equipos 2 contra 2</option></select></label>
+    <label class="opt">⏳ Turno <select id="op_timer">${[0,60,90,120].map(t=>`<option value="${t}" ${o.timer===t?'selected':''}>${t?t+' s':'sin límite'}</option>`).join('')}</select></label>
+  </div></div>
+  <div class="msec"><div class="mh">🏝️ Isla</div><div class="mgrid g2">
+    ${typeof mapOptHTML==='function'?mapOptHTML():''}
+    <label class="opt">🌋 Paisaje <select id="op_theme">${Object.entries(THEMES).map(([k,t])=>`<option value="${k}" ${(o.theme||'normal')===k?'selected':''}>${t.n}</option>`).join('')}</select></label>
+  </div></div>
+  <div class="msec"><div class="mh">✨ Extras</div><div class="mchips">${ck('events','📜 Eventos')}${ck('heroes','🧙 Personajes')}${ck('dragon','🐉 Dragón')}<label class="opt"><input type="checkbox" id="op_mis" ${o.missions!==false?'checked':''}> 🎯 Misiones</label><label class="opt"><input type="checkbox" id="op_fr" ${o.friendly!==false?'checked':''}> 🤝 Ladrón amable</label></div></div>
   <div class="row"><button class="btn pri" data-act="start">▶ Empezar</button><button class="btn" data-act="qr">📱 QR para unirse</button><button class="btn" data-act="tut">🎓 Tutorial</button>${STANDALONE?'':'<button class="btn" data-act="padmode">📱 Soy jugador</button>'}${saved?'<button class="btn" data-act="continue">↩ Continuar</button>':''}${G?'<button class="btn" data-act="close">Cancelar</button>':''}</div></div>`;
 }
 function readNames(){
@@ -5017,13 +5031,13 @@ function heroesHTML(){
 COLORS.push('#f59e0b','#10b981','#ff6fb5','#22d3ee');
 const MAXP=[3,4,5,6,7,8];
 while(UI.menu.names.length<8)UI.menu.names.push('Jugador '+(UI.menu.names.length+1));
-MO.opts.map=MO.opts.map||'auto';
+MO.opts.map=MO.opts.map||'classic';
 COST.ship={wood:1,sheep:1};
 TC.sea=['#2f7fb5','#1b4f75'];TC.fog=['#dfe6ee','#9aa8b8'];
-const MAPN={auto:'Aleatorio (a medida)',classic:'Clásico fijo',large:'Grande fijo',explore:'Islas por descubrir'};
-function mapOptHTML(){const o=UI.menu.opts;return `<label class="opt">🗺️ Mapa <select id="op_map">${Object.keys(MAPN).map(k=>`<option value="${k}" ${o.map===k?'selected':''}>${MAPN[k]}</option>`).join('')}</select></label>`;}
+const MAPN={classic:'Clásico fijo',auto:'Aleatorio (a medida)',large:'Grande fijo',explore:'Islas por descubrir'};
+function mapOptHTML(){const o=UI.menu.opts;return `<label class="opt">🗺️ Mapa <select id="op_map">${Object.keys(MAPN).map(k=>`<option value="${k}" ${(o.map||'classic')===k?'selected':''}>${MAPN[k]}</option>`).join('')}</select></label>`;}
 function readMapOpts(){const e=document.getElementById('op_map');if(e)UI.menu.opts.map=e.value;}
-function mapTypeFor(){const m=UI.menu.opts.map||'auto';return m==='auto'?'random':m;}
+function mapTypeFor(){const m=UI.menu.opts.map||'classic';if(m==='classic'&&(UI.menu.n||4)>4)return 'large';return m==='auto'?'random':m;}
 function wantTarget(){const o=UI.menu.opts||{};let t=+o.target||10;if(o.quick)t=8;else if(o.long&&t<=10)t=13;return t;}
 function landCountFor(P,T){let n=P<=3?17:P===4?19:19+5.6*(P-4);n*=T>10?Math.pow(T/10,.8):Math.pow(T/10,.45);return Math.max(15,Math.min(72,Math.round(n)));}
 function randomShape(N){
