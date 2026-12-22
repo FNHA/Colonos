@@ -1,0 +1,25 @@
+name: pruebas
+on:
+  workflow_dispatch:
+  push:
+    branches: [fichazo-prueba]
+    paths: ['src/**', 'index.html', 'ci/**', 'test/**', '.github/workflows/pruebas.yml']
+permissions:
+  contents: read
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm ci
+      - run: python3 build.py
+      - name: Reglas y partidas completas
+        run: node --test test/engine.test.js && node test/dom.test.js
+      - run: pip install playwright==1.55.0 && python3 -m playwright install --with-deps chromium
+      - name: Tele y móviles con MQTT local
+        run: python3 test/e2e.py
+      - name: En directo contra los servidores públicos
+        run: python3 ci/live.py
