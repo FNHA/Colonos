@@ -39,27 +39,29 @@ const base=id=>'fichazo/v1/'+id;
 
 /* Tele: recibe órdenes de los móviles y les manda su vista */
 function host(onCmd,onState){
-  const r=room(),peers={},links=[];let key=null;
+  const r=room(),peers={},links=[];let key=null,sn=Date.now();
   const api={room:r,links:()=>links.map(l=>l.ok()),
     send(pid,obj){const p=peers[pid];if(!p||!key)return;const l=links[p.li]&&links[p.li].ok()?links[p.li]:links.find(x=>x.ok());if(!l)return;
-      p.q=(p.q||Promise.resolve()).then(()=>seal(key,obj)).then(u=>{l.send(base(r.id)+'/p/'+pid,u);}).catch(()=>{});},
+      const msg={n:++sn,v:obj};p.q=(p.q||Promise.resolve()).then(()=>seal(key,msg)).then(u=>{l.send(base(r.id)+'/p/'+pid,u);}).catch(()=>{});},
     online:pid=>!!peers[pid]&&Date.now()-peers[pid].last<12000,
     pids:()=>Object.keys(peers)};
   importKey(r.k).then(k=>{key=k;BROKERS.forEach((url,i)=>{const l=mqttLink(url,async(t,u)=>{
       const m=await unseal(key,u);if(!m||typeof m.pid!=='string'||!/^[a-z0-9]{6,20}$/.test(m.pid)||!m.c)return;
-      const p=peers[m.pid]||(peers[m.pid]={seen:[],last:0});const was=Date.now()-p.last<12000;p.li=i;p.last=Date.now();
-      if(p.seen.includes(m.u))return;p.seen.push(m.u);if(p.seen.length>80)p.seen.shift();
+      const p=peers[m.pid]||(peers[m.pid]={seen:[],last:0});const was=Date.now()-p.last<12000;p.last=Date.now();
+      if(p.seen.includes(m.u))return;p.li=i;p.seen.push(m.u);if(p.seen.length>80)p.seen.shift();
       onCmd(m.pid,m.c,!was);},()=>onState&&onState());links[i]=l;l.sub(base(r.id)+'/tv');});});
   return api;
 }
 /* Móvil */
 function phone(hash,onView,onState){
-  const [id,k]=hash.split('.'),links=[];let key=null,cur=-1,u=Date.now()%1e9,lastTv=0,chain=Promise.resolve();
+  const [id,k]=hash.split('.'),links=[];let key=null,cur=-1,newest=0,u=Date.now()%1e9,lastTv=0,chain=Promise.resolve();
   let pid=sess('fichazo-pid');if(!pid){pid=rndId(12);sess('fichazo-pid',pid);}
   const api={pid,quiet:()=>Date.now()-(lastTv||t0),ok:()=>links.some(l=>l.ok()),
     send(c){if(!key)return;const msg={pid,u:++u,c};chain=chain.then(()=>seal(key,msg)).then(x=>{const t=cur>=0&&links[cur].ok()?[links[cur]]:links.filter(l=>l.ok());t.forEach(l=>l.send(base(id)+'/tv',x));}).catch(()=>{});}};
   const t0=Date.now();
-  importKey(k).then(x=>{key=x;BROKERS.forEach((url,i)=>{const l=mqttLink(url,async(t,d)=>{const m=await unseal(key,d);if(!m)return;lastTv=Date.now();if(cur<0||!links[cur].ok())cur=i;onView(m);},
+  importKey(k).then(x=>{key=x;BROKERS.forEach((url,i)=>{const l=mqttLink(url,async(t,d)=>{const m=await unseal(key,d);if(!m||!m.v)return;lastTv=Date.now();if(cur<0||!links[cur].ok())cur=i;
+      /* con varios repetidores un aviso viejo puede llegar después de uno nuevo: se descarta */
+      if(m.n<=newest)return;newest=m.n;onView(m.v);},
       s=>{if(s==='up')api.send({k:'hi'});else if(cur===i)cur=-1;onState&&onState();});links[i]=l;l.sub(base(id)+'/p/'+pid);});})
     .catch(()=>onState&&onState('nocrypto'));
   setInterval(()=>{if(api.quiet()>9000)cur=-1;api.send({k:'ping'});},3000);

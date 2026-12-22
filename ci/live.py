@@ -15,7 +15,7 @@ async def one(br, brokers):
         p = await page(viewport={'width':390,'height':844}, is_mobile=True, has_touch=True); await p.goto(url)
         await p.locator('.box input').fill(n, timeout=30000); await p.locator('[data-p="join"]').tap(); await p.locator('.box h2', has_text='Dentro').wait_for(timeout=20000); phones.append(p)
     await tv.locator('[data-a="start"]').click(); await tv.locator('[data-a="go"]').click()
-    for turn in range(4):
+    for turn in range(12):
         i = await tv.evaluate('__test.state().turn'); no = await tv.evaluate('__test.state().turnNo')
         await phones[i].locator('[data-p="draw"]:not([disabled])').tap(timeout=20000)
         await tv.wait_for_function('__test.state().turnNo>%d' % no, timeout=20000)

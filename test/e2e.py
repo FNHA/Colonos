@@ -18,18 +18,18 @@ async def center(page, sel):
     bb = await page.locator(sel).first.bounding_box(); return (bb['x']+bb['width']/2, bb['y']+bb['height']/2)
 
 async def main():
-    procs=[subprocess.Popen(['node','test/broker.js','8888'],cwd=R), subprocess.Popen([sys.executable,'-m','http.server','8765'],cwd=R,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)]
+    procs=[subprocess.Popen(['node','test/broker.js',port,lag],cwd=R) for port,lag in (('8888','0'),('8889','400'),('8890','900'))]+[subprocess.Popen([sys.executable,'-m','http.server','8765'],cwd=R,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)]
     errors=[]
     try:
         await asyncio.sleep(1)
         async with async_playwright() as p:
             br = await p.chromium.launch()
             async def make(name, **kw):
-                ctx = await br.new_context(**kw); await ctx.add_init_script("window.__MQTT=['ws://localhost:8888']")
+                ctx = await br.new_context(**kw); await ctx.add_init_script("window.__MQTT=['ws://localhost:8888','ws://localhost:8889','ws://localhost:8890']")
                 pg = await ctx.new_page(); pg.on('pageerror', lambda e: errors.append(name+': '+str(e))); pg.on('console', lambda m: m.type=='error' and errors.append(name+': '+m.text)); return ctx,pg
             _,tv = await make('tele', viewport={'width':1536,'height':864})
             await tv.goto(BASE); await tv.wait_for_function('window.__test && __test.net()')
-            await tv.wait_for_function('__test.net().links()[0]')
+            await tv.wait_for_function('__test.net().links().filter(Boolean).length===3')
             url = await tv.evaluate('__test.join()')
             phones=[]
             for name,vp in (('Marta',{'width':390,'height':844}),('Luis',{'width':844,'height':390})):
