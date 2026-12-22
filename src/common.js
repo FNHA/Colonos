@@ -22,5 +22,7 @@ function rulesHTML(o){
   '<h3>Opciones activadas</h3><ul><li><b>Temporizador</b>: '+(o.timer?o.timer+' segundos por turno. Si se acaba, se acepta lo que haya si es válido; si la mesa está mal, castigo de 3; si no has puesto nada, robas 1.':'desactivado.')+'</li><li><b>Primera bajada</b>: '+o.minMeld+' puntos.</li><li><b>Partida</b>: '+(o.rounds>1?o.rounds+' rondas con marcador acumulado.':'una sola ronda.')+'</li><li><b>Reloj del turno</b>: siempre visible; amarillo a los 2 minutos y rojo a los 4.</li></ul>'+
   '<p class="cred">Sonidos: SFX Kit de Wyzowl (CC0, dominio público). Código QR: qrcode-generator de Kazuhiko Arase (licencia MIT). QR Code es marca registrada de DENSO WAVE.</p>';
 }
-window.UI={COLORS,SYM,esc,tileHTML,mmss,rulesHTML,LEVELS,$:(s,r)=>(r||document).querySelector(s)};
+/* solo toca el DOM si cambia: así un mensaje de la tele no se come un toque a medias */
+const setHTML=(el,h)=>{if(el.__h===h)return false;el.__h=h;el.innerHTML=h;return true;};
+window.UI={setHTML,COLORS,SYM,esc,tileHTML,mmss,rulesHTML,LEVELS,$:(s,r)=>(r||document).querySelector(s)};
 })();

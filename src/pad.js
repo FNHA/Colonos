@@ -1,7 +1,7 @@
 /* El atril: la pantalla privada de cada jugador (móvil, o esta misma pantalla). */
 (function(){
 'use strict';
-const E=window.Engine,{COLORS,esc,tileHTML,mmss,rulesHTML,$}=window.UI,S=window.Sound;
+const E=window.Engine,{COLORS,esc,tileHTML,mmss,rulesHTML,$,setHTML}=window.UI,S=window.Sound;
 const EMOJIS=['😂','😮','😎','😡','👏','🔥','🐢','🍀','😭','🤝'];
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}};
 
@@ -38,11 +38,11 @@ function create(el,send,local){
     root.classList.toggle('myturn',mine());
     const me=V.players[V.seat],cur=V.players[V.turn];
     root.style.setProperty('--pc',COLORS[me.color][1]);
-    head.innerHTML='<div class="who"><b>'+esc(me.name)+'</b><span>'+(mine()?'¡Te toca!':V.phase==='turn'?'Juega '+esc(cur.name):V.phase==='order'?'Sorteando el orden…':'Fin de la ronda')+'</span></div><span class="clk"></span><button data-p="emo">💬</button><button data-p="info">❓</button>'+(local?'':'<button data-p="snd">'+(S.on?'🔊':'🔇')+'</button>');
+    setHTML(head,'<div class="who"><b>'+esc(me.name)+'</b><span>'+(mine()?'¡Te toca!':V.phase==='turn'?'Juega '+esc(cur.name):V.phase==='order'?'Sorteando el orden…':'Fin de la ronda')+'</span></div><span class="clk"></span><button data-p="emo">💬</button><button data-p="info">❓</button>'+(local?'':'<button data-p="snd">'+(S.on?'🔊':'🔇')+'</button>'));
     renderMesa();renderAtril();renderBar();renderMsg();renderPop();clock();
   }
   function renderLobby(){
-    head.innerHTML='<div class="who"><b>Fichazo</b><span>Conectado a la tele</span></div>';
+    setHTML(head,'<div class="who"><b>Fichazo</b><span>Conectado a la tele</span></div>');
     const i=V.seat,colors=V.phase==='lobby'&&i>=0?'<div class="colors">'+COLORS.map((c,k)=>'<button style="background:'+c[1]+'" class="'+(V.seats[i].color===k?'on':'')+'" data-p="color" data-c="'+k+'" aria-label="'+c[0]+'"></button>').join('')+'</div>':'';
     const list=(V.phase==='lobby'?V.seats:V.players)||[];
     const free=list.map((s,k)=>s.free?'<button class="big" data-p="claim" data-i="'+k+'">Soy <b style="color:'+COLORS[s.color][1]+'">'+esc(s.name)+'</b></button>':'').join('');
@@ -51,17 +51,16 @@ function create(el,send,local){
     else if(i>=0)h='<div class="box"><h2 style="color:'+COLORS[V.seats[i].color][1]+'">¡Dentro, '+esc(V.seats[i].name)+'!</h2><p>Elige tu color. Cuando la tele pulse «Empezar» aquí aparecerá tu atril.</p>'+colors+'<input maxlength="12" placeholder="Cambiar nombre" enterkeyhint="done"><button class="big" data-p="rename">Guardar nombre</button><button class="link" data-p="leave">Salir de la partida</button></div>';
     else if(V.phase==='lobby')h='<div class="box"><h2>¿Cómo te llamas?</h2><input maxlength="12" placeholder="Tu nombre" value="'+esc(store('fichazo-nombre')||'')+'" enterkeyhint="go"><button class="big pri" data-p="join">Entrar</button>'+(free?'<p>O recupera tu sitio:</p>'+free:'')+(V.seats.length>=8?'<p>La mesa está completa (8).</p>':'')+'</div>';
     else h='<div class="box"><h2>Partida en marcha</h2>'+(free?'<p>Elige tu sitio para seguir:</p>'+free:'<p>No hay sitios libres. Si eras tú, espera unos segundos y aparecerá tu nombre.</p>')+'</div>';
-    if(setsEl.dataset.sig!==h){setsEl.dataset.sig=h;setsEl.innerHTML=h;}
-    atril.innerHTML='';bar.innerHTML='';msg.textContent='';pop.innerHTML='';
+    setHTML(setsEl,h);
+    setHTML(atril,'');setHTML(bar,'');msg.textContent='';setHTML(pop,'');
   }
   function renderMesa(){
-    setsEl.dataset.sig='';
     const table=draft?draft.table:V.table,start=new Set(V.startRack||[]),placed=new Set(mine()?E.flat(table).filter(id=>start.has(id)):V.placed||[]),last=new Set(V.last||[]);
     setsEl.style.setProperty('--tw',Math.round(34*zoom)+'px');
     let h=table.map(s=>{const a=E.analyze(s.t);return '<div class="set'+(a.ok?'':' bad')+'" data-drop="set" data-set="'+s.id+'">'+(a.ok?a.order:s.t).map(id=>tileHTML(id,(sel.has(id)?'sel ':'')+(placed.has(id)?'new':last.has(id)?'last':''))).join('')+(mine()&&sel.size?'<button class="add" data-p="add" data-set="'+s.id+'">+</button>':'')+'</div>';}).join('');
     if(mine())h+='<button class="set newset'+(sel.size?' hot':'')+'" data-drop="new" data-p="new">+ Nueva combinación</button>';
     else if(!table.length)h='<p class="empty">La mesa está vacía</p>';
-    setsEl.innerHTML=h;
+    setHTML(setsEl,h);
   }
   const columns=()=>Math.max(6,Math.min(13,Math.floor((atril.clientWidth||360)/50)));
   function renderAtril(){
@@ -71,11 +70,11 @@ function create(el,send,local){
     atril.style.setProperty('--cols',cols);
     const top=atril.scrollTop;
     let h='';for(let i=0;i<n;i++){const id=r[i];h+='<div class="slot" data-drop="rack" data-slot="'+i+'">'+(id!==null&&id!==undefined?tileHTML(id,sel.has(id)?'sel':''):'')+'</div>';}
-    atril.innerHTML=h;atril.scrollTop=top;
+    if(setHTML(atril,h))atril.scrollTop=top;
   }
   function renderBar(){
     const m=mine(),dirty=m&&isDirty();
-    bar.innerHTML='<button data-p="sortc"><i>🎨</i>Color</button><button data-p="sortn"><i>🔢</i>Número</button><button data-p="undo" '+(dirty?'':'disabled')+'><i>↶</i>Deshacer</button><button data-p="draw" '+(m&&!endSent?'':'disabled')+'><i>🂠</i>'+(V.pool?'Robar':'Pasar')+'</button><button class="end" data-p="end" '+(dirty&&!endSent?'':'disabled')+'><i>✔</i>'+(endSent?'Enviando…':'Terminar')+'</button>';
+    setHTML(bar,'<button data-p="sortc"><i>🎨</i>Color</button><button data-p="sortn"><i>🔢</i>Número</button><button data-p="undo" '+(dirty?'':'disabled')+'><i>↶</i>Deshacer</button><button data-p="draw" '+(m&&!endSent?'':'disabled')+'><i>🂠</i>'+(V.pool?'Robar':'Pasar')+'</button><button class="end" data-p="end" '+(dirty&&!endSent?'':'disabled')+'><i>✔</i>'+(endSent?'Enviando…':'Terminar')+'</button>');
   }
   const isDirty=()=>mine()&&draft&&(E.compact(draft.rack).length<V.startRack.length||JSON.stringify(draft.table)!==JSON.stringify(V.base));
   const verdict=()=>E.validateTurn(V.base,draft.table,V.startRack,E.compact(draft.rack),V.players[V.seat].opened,V.opts.minMeld);
@@ -96,7 +95,7 @@ function create(el,send,local){
     if(popup==='info')h='<div class="doc"><button class="close" data-p="close">✕</button><button class="big" data-p="cb">Modo daltónico: '+(cb?'sí':'no')+'</button>'+rulesHTML(V.opts)+'</div>';
     if(popup==='penalty'){const v=verdict();h='<div class="ask"><h3>La mesa no es válida</h3><p>'+esc(v.err||'')+'</p><p>Si terminas así, se deshace todo y robas 3 fichas.</p><button class="big pri" data-p="close">Seguir arreglando</button><button class="big" data-p="forceend">Terminar con castigo</button></div>';}
     if(popup==='drawq')h='<div class="ask"><h3>¿Robar y deshacer?</h3><p>Las fichas que has puesto vuelven a tu atril.</p><button class="big pri" data-p="close">Seguir jugando</button><button class="big" data-p="forcedraw">Deshacer y robar</button></div>';
-    if(pop.dataset.sig!==h){pop.dataset.sig=h;pop.innerHTML=h;}
+    setHTML(pop,h);
   }
   function clock(){const c=$('.clk',head);if(!c||!V)return;if(V.phase!=='turn'){c.textContent='';return;}const e=Date.now()-t0,l=V.opts.timer*1000;c.textContent=mmss(l?l-e+999:e);c.className='clk'+((l&&l-e<10000)||(!l&&e>=240000)?' red':!l&&e>=120000?' yellow':'');}
   setInterval(()=>{if(root.isConnected)clock();},500);
@@ -211,7 +210,7 @@ function create(el,send,local){
       /* toque: marcar o desmarcar */
       if(sel.has(d.id))sel.delete(d.id);else sel.add(d.id);S.play('tap',.5);render();return;}
     const p=point(ev),u=ev.type==='pointercancel'?null:target(p.x,p.y);
-    d.ghost.remove();drag=null;pending=false;
+    d.ghost.remove();drag=null;pending=false;root.querySelectorAll('.over,.dragging').forEach(e=>e.classList.remove('over','dragging'));
     if(u){sel.clear();move(d.ids,u);}render();
   }
   addEventListener('pointermove',onMove,{passive:false});addEventListener('pointerup',onUp);addEventListener('pointercancel',onUp);

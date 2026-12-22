@@ -1,7 +1,7 @@
 /* La tele: manda en la partida, dibuja la mesa y atiende a los móviles. */
 (function(){
 'use strict';
-const E=window.Engine,{COLORS,esc,tileHTML,mmss,rulesHTML,LEVELS,$}=window.UI,S=window.Sound;
+const E=window.Engine,{COLORS,esc,tileHTML,mmss,rulesHTML,LEVELS,$,setHTML}=window.UI,S=window.Sound;
 const ART=!!window.__ARTIFACT;
 const BOTN=['Robo','Chispa','Tuerca','Pixel','Turbo','Nube','Cobre','Lupa'];
 const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}};
@@ -162,10 +162,10 @@ function renderGame(){
   menuSig='';
   if(!$('.game',root()))root().innerHTML='<div class="game"><header id="top"></header><aside id="side"></aside><main><div id="status"></div><div id="board"></div></main><div id="ov"></div></div>';
   const turn=G.phase==='turn',cur=G.players[G.turn],col=COLORS[cur.color][1];
-  $('#top').innerHTML='<b class="brand">Fichazo</b>'+(G.opts.rounds>1?'<span class="chip">Ronda '+G.round+' de '+G.opts.rounds+'</span>':'')+
+  setHTML($('#top'),'<b class="brand">Fichazo</b>'+(G.opts.rounds>1?'<span class="chip">Ronda '+G.round+' de '+G.opts.rounds+'</span>':'')+
     '<div class="turn" style="--pc:'+col+'">'+(turn?'Turno de <b>'+esc(cur.name)+'</b>':G.phase==='order'?'Sorteo del orden':'Fin de la ronda')+'</div>'+
     '<div id="clock"></div><span class="chip pool">Pozo <b>'+G.pool.length+'</b></span>'+
-    '<nav><button data-a="rules" title="Reglas">ℹ️ ❓</button><button data-a="snd" title="Sonido">'+(prefs.sound?'🔊':'🔇')+'</button><button data-a="mus" title="Música">'+(prefs.music?'🎵':'🎶')+'</button><button data-a="qr" title="Código QR">📱</button><button data-a="full" title="Pantalla completa">⛶</button><button data-a="pause" title="Menú">☰</button></nav>';
+    '<nav><button data-a="rules" title="Reglas">ℹ️ ❓</button><button data-a="snd" title="Sonido">'+(prefs.sound?'🔊':'🔇')+'</button><button data-a="mus" title="Música">'+(prefs.music?'🎵':'🎶')+'</button><button data-a="qr" title="Código QR">📱</button><button data-a="full" title="Pantalla completa">⛶</button><button data-a="pause" title="Menú">☰</button></nav>');
   $('#side').innerHTML=G.order.map(i=>{const p=G.players[i],n=E.compact(p.rack).length;return '<div class="pl'+(turn&&i===G.turn?' cur':'')+'" data-p="'+i+'" style="--pc:'+COLORS[p.color][1]+'"><div class="nm">'+esc(p.name)+(p.bot?' 🤖':!online(i)?' <em>sin señal</em>':'')+'</div><div class="cnt"><b>'+n+'</b><span>'+(n===1?'ficha':'fichas')+'</span></div><div class="sub">'+(p.opened?'ya bajó':'sin bajar')+(G.opts.rounds>1?' · '+p.score+' pts':'')+'</div></div>';}).join('');
   renderBoard();renderStatus();renderOverlay();tick();
 }

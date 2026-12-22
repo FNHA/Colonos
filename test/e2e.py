@@ -55,8 +55,8 @@ async def main():
             n = await tv.evaluate('__test.state().draft.table.length'); assert n==4, ('arrastre a nueva',n)
             # arrastrar el 10 y el 11 a esa combinación (soltando sobre su mitad derecha)
             for tid in (9,10):
+                await m.locator('.set[data-set="4"]').wait_for()
                 bb = await m.locator('.set[data-set="4"]').bounding_box()
-                if not bb: print(await m.evaluate("document.querySelector('.sets').innerHTML")[:1500] if False else (await m.evaluate("document.querySelector('.sets').innerHTML"))[-900:]); await m.screenshot(path=OUT/'dbg.png')
                 await touch_drag(cdp, await center(m,f'.atril .t[data-id="{tid}"]'), (bb['x']+bb['width']-6, bb['y']+bb['height']*.5))
             t = await tv.evaluate('__test.state().draft.table.find(s=>s.id===4).t'); assert t==[8,9,10], ('escalera',t)
             await asyncio.sleep(.6); await tv.screenshot(path=OUT/'05-tele-en-directo.png'); await m.screenshot(path=OUT/'06-movil-valido.png')
