@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
-<head><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1424"><link rel="apple-touch-icon" href="icon-192.png"><script>window.__BUILD="a01aee02"</script>
+<head><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1424"><link rel="apple-touch-icon" href="icon-192.png"><script>window.__BUILD="df0149b3"</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8F%9D%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
@@ -161,7 +161,13 @@ body.padmode #wrap,body.padmode #rot{display:none!important}
 <style id="tvfullcss">.tvfull #left,.tvfull #right,.tvfull #foot{display:none!important}.tvfull #boardwrap{left:8px!important;top:52px!important;width:1008px!important;height:518px!important}
 #sbar{position:absolute;left:16px;right:16px;top:528px;height:36px;display:none;gap:8px;justify-content:center;align-items:center;z-index:30;pointer-events:none}
 #sbar .tvs{position:static;display:flex;align-items:center;gap:6px;background:rgba(8,14,28,.8);border:2px solid rgba(255,255,255,.14);border-radius:12px;padding:4px 10px;font:700 15px system-ui,sans-serif;color:#fff;white-space:nowrap}
-#sbar .tvs.on{border-color:var(--pc);box-shadow:0 0 16px var(--pc)}#sbar .tvs span{opacity:.9}#sbar em{font-style:normal;color:#ffd36e;font-size:13px}</style><style id="ideascss">.offl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:6px 0 2px;font-size:.9em}.offl:empty{display:none}.offl span{padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.07)}.offl .offok{color:#8ff0b0}.offl .offw{color:#ffcf7a}.offl .offp{color:#bcd7ff}.offl .btn{padding:5px 14px;font-size:.95em}
+#sbar .tvs.on{border-color:var(--pc);box-shadow:0 0 16px var(--pc)}#sbar .tvs span{opacity:.9}#sbar em{font-style:normal;color:#ffd36e;font-size:13px}</style><style id="ideascss">#cdice{position:absolute;inset:0;pointer-events:none;z-index:30;perspective:700px;transition:opacity .4s}#cdice.out{opacity:0}
+#cdice .cdw{position:absolute;left:50%;top:52%;width:0;height:0;transform-style:preserve-3d}
+#cdice .cdc{position:absolute;width:62px;height:62px;left:-31px;top:-31px;transform-style:preserve-3d;--h:31px}
+#cdice .cf{position:absolute;inset:0;background:linear-gradient(145deg,#fffdf6,#e6dcc6);border-radius:12px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:6px;box-sizing:border-box;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1),inset 0 -4px 8px rgba(0,0,0,.14);backface-visibility:hidden}
+#cdice .cf i{width:11px;height:11px;border-radius:50%;margin:auto}#cdice .cf i.on{background:#2a1d12;box-shadow:inset 0 1px 1px rgba(0,0,0,.6)}
+#cdice .cdsh{position:absolute;left:0;top:30px;width:78px;height:16px;border-radius:50%;background:rgba(0,0,0,.38);filter:blur(4px);transform:translate(-50%,0)}
+.offl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:6px 0 2px;font-size:.9em}.offl:empty{display:none}.offl span{padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.07)}.offl .offok{color:#8ff0b0}.offl .offw{color:#ffcf7a}.offl .offp{color:#bcd7ff}.offl .btn{padding:5px 14px;font-size:.95em}
 #roband{display:none}.tvfull #roband{display:flex;position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:40;flex-direction:column;align-items:center;gap:6px;max-width:92vw;padding:10px 16px;border-radius:18px;background:rgba(10,16,32,.82);border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 30px rgba(0,0,0,.45);text-align:center}
 #roband .rbt{font-size:1.35em;font-weight:800}#roband .rbl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}#roband .rbl span{padding:3px 10px;border-radius:999px;border:2px solid var(--pc);background:rgba(255,255,255,.06);font-weight:700}#roband .rbl span.on{background:rgba(255,255,255,.2)}#roband .rbl b{color:#ffd86b;margin-left:3px}#roband .btn{margin-top:4px}
 .ropanel{text-align:center;padding:4px 2px}.ropanel h3{margin:2px 0 6px;font-size:1.25em}.ropanel .rosub{opacity:.8;margin:2px 0 10px;font-size:.92em}
@@ -2522,12 +2528,12 @@ var qrcode = function() {
 }));
 
 </script>
-<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=a01aee02"><\/script><script src="fx.js?v=a01aee02"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
-<script type="application/json" id="ptex" data-src="ptex.json?v=a01aee02"></script>
-<script type="application/json" id="pmod" data-src="pmod.json?v=a01aee02"></script>
-<script type="application/json" id="amb" data-src="amb.json?v=a01aee02"></script>
-<script type="application/json" id="smp" data-src="smp.json?v=a01aee02"></script>
-<script type="application/json" id="nar" data-src="nar.json?v=a01aee02"></script>
+<script>window.__LITE=/^#(j|h)=/.test(location.hash);if(!window.__LITE)document.write('<script src="three.min.js?v=df0149b3"><\/script><script src="fx.js?v=df0149b3"><\/script>');else{const P=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:P(),apply:()=>P(),construct:()=>P()});window.THREE=P();}</script>
+<script type="application/json" id="ptex" data-src="ptex.json?v=df0149b3"></script>
+<script type="application/json" id="pmod" data-src="pmod.json?v=df0149b3"></script>
+<script type="application/json" id="amb" data-src="amb.json?v=df0149b3"></script>
+<script type="application/json" id="smp" data-src="smp.json?v=df0149b3"></script>
+<script type="application/json" id="nar" data-src="nar.json?v=df0149b3"></script>
 <script type="application/json" id="narl">{
 "intro1": "Escuchad, colonos. Más allá del mar, una isla aguarda a quienes se atrevan a reclamarla. Que comience la leyenda.",
 "intro2": "Hubo un tiempo en que esta isla no tenía dueño. Hoy, eso va a cambiar.",
@@ -2814,7 +2820,7 @@ function roRoll(pi){
       setTimeout(()=>{if(G&&G.phase==='order')roNextRound();},window.__fast?0:(tie?1600:1100));}
     else{G.current=roWho();renderAll();}};
   if(window.__fast){done();return;}
-  if(R3.on&&R3.ok)roll3D(a,b,done);else{sfx('dice');setTimeout(done,1000);}
+  if(R3.on&&R3.ok)roll3D(a,b,done);else cssRoll(a,b,done);
 }
 function roDone(){if(!G||G.phase!=='order'||!G.ro||!G.ro.order)return;G.phase='setup';G.setupIdx=0;G.setupStep='settlement';G.current=ORD()[0];UI.roAt=0;
   const p=cur();log(`🎲 Orden de turno: ${ORD().map(i=>G.players[i].name).join(', ')}. Empieza ${p.name}.`);renderAll();}
@@ -3016,13 +3022,8 @@ function doRoll(){
   if(UI.rolling||G.phase!=='roll')return;
   if(window.__fast){const a=r6(),b=r6();G.dice=[a,b];resolveRoll(a+b);return;}
   if(R3.on&&R3.ok){UI.rolling=true;const a=r6(),b=r6();renderRight();roll3D(a,b,()=>{G.dice=[a,b];UI.rolling=false;resolveRoll(a+b);});return;}
-  sfx('dice');
-  UI.rolling=true;let n=0;
-  const iv=setInterval(()=>{
-    G.dice=[r6(),r6()];n++;beep(200+Math.random()*300,.05,'square',.02);$('#dice').innerHTML=diceHTML();
-    if(n>=9){clearInterval(iv);const a=r6(),b=r6();G.dice=[a,b];UI.rolling=false;resolveRoll(a+b);}
-  },75);
-  $('#dice').innerHTML=diceHTML();
+  UI.rolling=true;const a=r6(),b=r6();renderRight();
+  cssRoll(a,b,()=>{G.dice=[a,b];UI.rolling=false;$('#dice').innerHTML=diceHTML();resolveRoll(a+b);});
 }
 function resolveRoll(sum){
   G.rolled=true;ensureExtras();G.st.dice[sum]++;if(sum===7)G.st.sevens[G.current]++;log(`🎲 ${cur().name} saca ${sum}`);
@@ -4727,6 +4728,26 @@ function diceScene(){
 function diceOverlay(){
   if(!R3.dice||!R3.dsc||!R3.ren)return;const cam=R3.dcam,asp=(R3.W||1)/(R3.H||1);if(cam.aspect!==asp){cam.aspect=asp;cam.fov=asp<1.2?42:30;cam.updateProjectionMatrix();}
   const ren=R3.ren,ac=ren.autoClear,sh=ren.shadowMap.enabled;ren.autoClear=false;ren.clearDepth();ren.render(R3.dsc,cam);ren.autoClear=ac;
+}
+/* dados animados para el tablero 2D: dos cubos en CSS 3D que caen, ruedan y rebotan en el centro */
+const CDF={1:[0,0],6:[0,180],3:[0,-90],4:[0,90],2:[-90,0],5:[90,0]};
+function cssRoll(a,b,done){
+  const host=document.getElementById('boardwrap')||document.body;let ov=document.getElementById('cdice');if(ov)ov.remove();
+  ov=document.createElement('div');ov.id='cdice';
+  const faces=v=>[[1,'translateZ(var(--h))'],[6,'rotateY(180deg) translateZ(var(--h))'],[3,'rotateY(90deg) translateZ(var(--h))'],[4,'rotateY(-90deg) translateZ(var(--h))'],[2,'rotateX(90deg) translateZ(var(--h))'],[5,'rotateX(-90deg) translateZ(var(--h))']].map(([n,t])=>`<div class="cf" style="transform:${t}">${roPips(n)}</div>`).join('');
+  ov.innerHTML=[0,1].map(i=>`<div class="cdw"><div class="cdsh"></div><div class="cdc">${faces()}</div></div>`).join('');host.appendChild(ov);
+  const W=[...ov.querySelectorAll(".cdw")],vals=[a,b],t0=performance.now(),T=1350,R=vals.map(()=>({sx:(Math.random()<.5?-1:1)*(260+Math.random()*140),sy:-320-Math.random()*80,rx:720+Math.floor(Math.random()*3)*360,ry:540+Math.floor(Math.random()*3)*360,rz:(Math.random()-.5)*40,land:0}));
+  sfx('dice');let fired=false;
+  const step=now=>{if(!ov.isConnected)return;const u=Math.min(1,(now-t0)/T);
+    W.forEach((w,i)=>{const r=R[i],e=1-Math.pow(1-u,2.4),ox=(i?1:-1)*64,x=ox+r.sx*(1-e);let y;
+      if(u<.18)y=r.sy*(1-u/.18)-60*(u/.18);else{const v=(u-.18)/.82;y=-Math.abs(Math.cos(v*Math.PI*2.5))*Math.pow(1-v,1.7)*90;const bb=Math.floor(v*2.5+.5);if(bb>r.land){r.land=bb;if(bb>1)try{sfx('land');}catch(x){}}}
+      const f=CDF[vals[i]],k=Math.pow(1-u,2.2),rx=f[0]-18+r.rx*k,ry=f[1]+20+r.ry*k;
+      w.style.transform=`translate(${x}px,${y}px)`;w.querySelector('.cdc').style.transform=`rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${r.rz*k}deg)`;
+      const sh=w.querySelector('.cdsh'),hk=Math.max(.3,1+y/220);sh.style.transform=`translate(-50%,${-y}px) scale(${hk})`;sh.style.opacity=hk;});
+    if(u<1){requestAnimationFrame(step);return;}
+    if(!fired){fired=true;try{done&&done();}catch(x){console.error(x);}}
+    setTimeout(()=>{ov.classList.add('out');setTimeout(()=>ov.remove(),450);},1400);};
+  requestAnimationFrame(step);
 }
 function roll3D(a,b,done){
   diceScene();if(!R3.diceM)R3.diceM=[1,6,2,5,3,4].map(v=>new THREE.MeshStandardMaterial({map:dieTex(v),roughness:.35,metalness:0}));
