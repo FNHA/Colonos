@@ -1,0 +1,4 @@
+// ¿Cada nivel de bot gana al anterior? A partes iguales en la mesa. Uso: node niveles.js [partidas]
+const w=require('./motor.js')();const N=+process.argv[2]||300;let mal=0;
+const duelo=(a,b,min)=>{let g=0,k=0;const modos=[[4,{}],[4,{map:'auto',target:12}],[6,{}],[4,{events:true,heroes:true,dragon:true,missions:true}]];for(let i=0;i<N;i++){const m=modos[i%4],r=w.jugar(m[0],m[1],(i>>2)%2?[a,b]:[b,a],9000);if(r.e||r.ph!=='over'){mal++;console.log('MAL',JSON.stringify(r).slice(0,200));continue;}k++;if(r.l===a)g++;}const p=Math.round(g/k*100),ok=p>=min;if(!ok)mal++;console.log(ok?'✔':'✘',`nivel ${a} gana a nivel ${b}: ${p} % (mínimo ${min} %, ${k} partidas)`);};
+duelo(3,2,57);duelo(2,1,75);if(w.errs.length){mal++;console.log(w.errs.slice(0,3));}console.log(mal?'❌ '+mal:'✅ niveles bien ordenados');process.exit(mal?1:0);

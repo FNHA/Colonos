@@ -1,0 +1,4 @@
+// Una partida guardada con la versión del 25 de diciembre de 2026 se abre en esta y se puede terminar.
+const w=require('./motor.js')(),V=require('./partidas-viejas.json');let mal=0;
+V.forEach((g,i)=>{w.localStorage.setItem(w.__X('KEY'),JSON.stringify(g));w.__X("G=null;UI.modal='menu';");const e=w.document.createElement('button');e.dataset.act='continue';w.document.body.appendChild(e);e.click();const est=w.__X('G?[G.phase,G.players.length,G.players.map((_,i)=>totalVP(i)).join("/")].join(" "):""');let k=0;if(est){w.__X('G.players.forEach(p=>p.ai=2);UI.modal=null;');while(w.__X('G.phase')!=='over'&&k++<9000)w.__X('UI.modal=null;aiStep()');}const ok=est&&w.__X('G.phase')==='over'&&!w.legal().length;if(!ok)mal++;console.log(ok?'✔':'✘','guardada',i+1,est,'→',est&&w.__X('G.phase+" ronda "+G.round'),w.legal().slice(0,2));});
+if(w.errs.length){mal++;console.log(w.errs.slice(0,3));}console.log(mal?'❌ '+mal:'✅ las partidas guardadas siguen valiendo');process.exit(mal?1:0);

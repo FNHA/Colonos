@@ -1,0 +1,21 @@
+name: pruebas
+# En cada cambio: compila, comprueba que lo publicado coincide con las fuentes, juega partidas simuladas y prueba tele + móviles con un servidor local.
+on: [push, workflow_dispatch]
+jobs:
+  pruebas:
+    if: github.ref != 'refs/heads/capturas'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: python3 build.py artefacto && git diff --exit-code -- index.html sw.js version.json
+      - run: cd tests && npm install && npx playwright install --with-deps chromium
+      - run: cd tests && node sim.js 4
+      - run: cd tests && node niveles.js 300
+      - run: cd tests && node vieja.js
+      - run: cd tests && node mesa.mjs
+      - run: cd tests && node sinred.mjs
+      - run: cd tests && node artefacto.mjs
+      - run: cd tests && node monos.mjs 200

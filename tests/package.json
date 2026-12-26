@@ -1,0 +1,11 @@
+{
+  "name": "pruebas-colonos",
+  "private": true,
+  "description": "Pruebas automáticas de Colonos de la Isla",
+  "dependencies": {
+    "aedes": "^0.51.0",
+    "jsdom": "^24.0.0",
+    "playwright": "1.49.0",
+    "ws": "^8.16.0"
+  }
+}
