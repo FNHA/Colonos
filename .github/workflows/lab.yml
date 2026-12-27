@@ -2,16 +2,8 @@ name: voz-lab
 on: {push: {branches: [voz-lab]}}
 permissions: {contents: write}
 jobs:
-  viejas:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: '3.12'}
-      - run: sudo apt-get install -y -qq ffmpeg sox >/dev/null; pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q faster-whisper transformers librosa soundfile
-      - run: python viejas.py
   lab:
-    strategy: {fail-fast: false, matrix: {v: [grave, fuego, viejo, mujer, trailer, cronista]}}
+    strategy: {fail-fast: false, matrix: {v: ['lab.py fuegoA','lab.py fuegoB','lab.py docu','lab.py juglar','clon.py refs/fuego_0.wav','clon.py refs/fuego_1.wav']}}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -19,7 +11,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: sudo apt-get install -y -qq ffmpeg sox >/dev/null; pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q qwen-tts faster-whisper librosa soundfile
-      - run: python lab.py ${{ matrix.v }}
+      - run: python ${{ matrix.v }}
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: 'v-${{ matrix.v }}', path: out}
+        with: {name: 'v-${{ strategy.job-index }}', path: out}
