@@ -2,23 +2,19 @@ name: voz-lab
 on: {push: {branches: [voz-lab]}}
 permissions: {contents: write, actions: read}
 jobs:
-  lab:
-    strategy: {fail-fast: false, matrix: {v: ['clon.py refs/fuegoA_3.wav','clon.py refs/fuegoA_6.wav']}}
+  graba:
+    strategy: {fail-fast: false, matrix: {i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]}}
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 170
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: sudo apt-get install -y -qq ffmpeg sox >/dev/null; pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q qwen-tts faster-whisper librosa soundfile
-      - uses: actions/download-artifact@v4
-        with: {pattern: 'v-*', path: refs, merge-multiple: true, run-id: 52106794679, github-token: '${{ github.token }}'}
-      - run: git fetch -q origin voz-lab-0 && mkdir -p refs && for k in 3 6; do git show FETCH_HEAD:fuegoA_$k.flac > /tmp/r.flac && ffmpeg -v error -y -i /tmp/r.flac refs/fuegoA_$k.wav; done; ls refs
-      - run: python ${{ matrix.v }}
+      - run: ffmpeg -v error -y -i ref.flac ref.wav && python voz.py ${{ matrix.i }} 18 $(cat solo.txt 2>/dev/null)
       - name: Guardar en una rama
         if: always()
         run: |
           for f in out/*.wav; do ffmpeg -v error -y -i "$f" -c:a flac "${f%.wav}.flac" && rm "$f"; done
-          case "${{ matrix.v }}" in clon*) cp refs/fuegoA_3.wav refs/fuegoA_6.wav out/;; esac
           mkdir -p /tmp/o && cp out/* /tmp/o/; git config user.name ci; git config user.email ci@users.noreply.github.com
-          B=voz-lab3-${{ strategy.job-index }}; git checkout -q --orphan $B && git rm -rfq . && cp /tmp/o/* . && git add . && git commit -qm audio && git push -q -f origin $B
+          B=voz-nueva-${{ matrix.i }}; git checkout -q --orphan $B && git rm -rfq . && cp /tmp/o/* . && git add . && git commit -qm audio && git push -q -f origin $B
