@@ -35,6 +35,7 @@ def artefacto(html):
     cambia(html[html.index('<link rel="manifest"'):html.index('</script>') + 9], '')
     i = html.index('<script>window.__LITE='); cambia(html[i:html.index('\n', i)], '<script>window.__LITE=false</script>\n<script src="three.min.js"></script>\n<script src="fx.js"></script>')
     html = re.sub(r'\?v=[0-9a-f]{8}', '', html)
+    cambia('<title>Colonos de la Isla</title>', '<title>Colonos de la Isla</title>\n<meta name="claude:search" content="Juego de mesa por turnos para 3 a 8 jugadores en la tele, con los móviles como mandos y bots. Se construyen carreteras, poblados y ciudades en una isla de hexágonos, se comercia con recursos y gana quien llega primero a los puntos. Tablero en 3D, música de orquesta y narrador en español. Juego de estrategia, gestión de recursos, isla, colonos.">')
     open(P('dist/index.html'), 'w', encoding='utf-8').write(html)
     for f in ['three.min.js', 'fx.js', 'mus.json', 'nar.json', 'ptex.json', 'pmod.json', 'amb.json']: shutil.copy(P(f), P('dist/' + f))
     for f in os.listdir(P('a')):
