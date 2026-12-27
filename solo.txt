@@ -1,1 +1,1 @@
-num_2,num_3,num_4,num_5,num_6,num_8,num_9,num_10,num_11,num_12,ach_cities,subasta_1,b_arquitecta,b_bot,n_antonio,n_inigo,n_ivan,n_pau,n_pol,n_rober,n_ruben,n_fatima,n_iria,n_lorena,n_lucia,n_monica,n_pilar,n_tere,n_teresa,n_marco,n_antoine,n_xavi,n_joao,n_iker,n_papa,n_quique,n_curro,n_juan,n_mar,n_dani,n_raul,n_juanma,n_hector,n_fran,n_juanjo,n_celia,n_beatriz,n_sophie,n_camille,turno_7
+num_10,n_curro,n_raul,n_juanjo

@@ -25,7 +25,7 @@ def recorta(y,sr,n):
   if len(w)<=n:return None
   a,b=w[n-1].start+.12,w[n].start+.12;e=np.convolve(y**2,np.ones(int(.02*sr))/int(.02*sr),'same')**.5;i,j=int(max(0,a)*sr),int(b*sr);
   if j-i<int(.05*sr):return None
-  t=e.max()*.035;q=np.where(e[i:j]<t)[0]
+  t=e.max()*(.012 if re.search("[zsf]\\W*$",G.get("_x","")) else .035);q=np.where(e[i:j]<t)[0]
   if len(q)==0:return None
   # el tramo de silencio más largo
   r=np.split(q,np.where(np.diff(q)>1)[0]+1);r=max(r,key=len)
@@ -33,7 +33,7 @@ def recorta(y,sr,n):
   return y[:i+r[0]+min(len(r)-1,int(.04*sr))]
 PORTA=os.environ.get('PORTA')
 for k in K:
-  x=G[k];nom=k[:2] in('n_','b_','c_');exp=len(re.findall('z|c(?=[eiéí])',x.lower()));best=None;t0=time.time();nw=len(x.split())
+  x=G[k];G["_x"]=x;nom=k[:2] in('n_','b_','c_');exp=len(re.findall('z|c(?=[eiéí])',x.lower()));best=None;t0=time.time();nw=len(x.split())
   L=[x+' '+z for z in (['Tiene la palabra.','¡A los dados!','La isla aguarda su decisión.'] if nom else ['Las tierras despiertan.','Buen reparto.','A recoger todos.'])] if PORTA else [x]
   for s in range(14 if PORTA else 9):
     torch.manual_seed(s*13+3+(500 if PORTA else 0));w,sr=m.generate_voice_clone(text=L[s%len(L)],language='Spanish',voice_clone_prompt=p,max_new_tokens=400);y=np.asarray(w[0])
