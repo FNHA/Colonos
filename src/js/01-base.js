@@ -627,7 +627,10 @@ function renderModal(){
 function save(){try{if(G&&G.phase!=='over')localStorage.setItem(KEY,JSON.stringify(G));else localStorage.removeItem(KEY);}catch(e){}}
 function loadSave(){try{const s=localStorage.getItem(KEY);const g=s?JSON.parse(s):null;if(g&&g.players)g.players.forEach(p=>{if(p.color==='#f1f5f9')p.color='#8f9aa6';});return g;}catch(e){return null;}}
 /* modo tele a pantalla completa: con móviles conectados, los paneles sobran */
-function tvFull(){const on=!!(STANDALONE&&G&&!PAD.on&&(NET.phones||0)>0&&UI.full!==false);if(document.body.classList.contains('tvfull')!==on){document.body.classList.toggle('tvfull',on);R3.W=on?1008:568;R3.H=on?518:456;try{R3.resize&&R3.resize();}catch(e){}}
+/* alguien juega en este ordenador (persona sin móvil): necesita los paneles, al menos en su turno */
+const enMesa=i=>!!(G&&G.players[i]&&!isAI(i)&&!padOf(i)&&!(G.seatPh&&G.seatPh[i]));
+function tvFull(){if(G&&!PAD.on&&STANDALONE)PADS.forEach(p=>{const i=p.presence.seat;if(i>=0&&G.players[i]&&!isAI(i))(G.seatPh=G.seatPh||{})[i]=1;});
+  const local=!!G&&G.players.some((p,i)=>enMesa(i)),on=!!(STANDALONE&&G&&!PAD.on&&(NET.phones||0)>0&&UI.full!==false&&!(local&&(UI.full!==true||enMesa(G.current))));if(document.body.classList.contains('tvfull')!==on){document.body.classList.toggle('tvfull',on);R3.W=on?1008:568;R3.H=on?518:456;try{R3.resize&&R3.resize();}catch(e){}}
   const vc=document.getElementById('vctl');if(vc&&!document.getElementById('nbtn')&&!PAD.on){const cb=document.createElement('button');cb.id='cbtn';cb.className='ib';cb.dataset.act='clrui';cb.title='Colores claros / realista';cb.textContent=CLR.on?'🎨':'📷';vc.appendChild(cb);const nb=document.createElement('button');nb.id='nbtn';nb.className='ib';nb.dataset.act='nightui';nb.title='Modo nocturno';nb.textContent='🌙';vc.appendChild(nb);if(LS.get('colonos-night',0))document.body.classList.add('nightui');}
   if(vc){let fb=document.getElementById('fbtn');const show=STANDALONE&&G&&(NET.phones||0)>0;if(show&&!fb){fb=document.createElement('button');fb.id='fbtn';fb.className='ib';fb.dataset.act='tvfull';fb.title='Pantalla completa';vc.appendChild(fb);}if(fb){fb.style.display=show?'':'none';fb.textContent=on?'☰':'⛶';}}
   let b=document.getElementById('sbar');if(!on){if(b)b.style.display='none';return;}
@@ -759,7 +762,7 @@ function act0(a,d){
     case 'menu':alMenu();return;
     case 'clrui':CLR.on=!CLR.on;LS.set('colonos-clr',CLR.on?1:0);for(const k in numTexC)delete numTexC[k];R3.sig=null;R3.hc=null;try{if(G&&R3.on)renderBoard();}catch(x){}{const b=document.getElementById('cbtn');if(b)b.textContent=CLR.on?'🎨':'📷';}toast(CLR.on?'🎨 Colores claros: cada recurso con su color':'📷 Modo realista');return;
     case 'nightui':{const on=!document.body.classList.contains('nightui');document.body.classList.toggle('nightui',on);LS.set('colonos-night',on?1:0);toast(on?'🌙 Modo nocturno: menos brillo':'☀️ Brillo normal');try{if(SND&&SND.mg)SND.mg.gain.value=on?.5:1;}catch(x){}return;}
-    case 'tvfull':UI.full=UI.full===false?true:false;tvFull();return;
+    case 'tvfull':UI.full=!document.body.classList.contains('tvfull');tvFull();if(UI.full&&!document.body.classList.contains('tvfull'))toast('Pantalla completa cuando no juegue nadie en este ordenador');return;
     case 'qr':if(navigator.onLine===false)toast('📴 Sin internet: los móviles no pueden conectarse hasta que vuelva la conexión');if(UI.modal==='menu'&&document.getElementById('nm0'))try{readNames();}catch(x){}UI.qrBack=UI.modal==='menu'?'menu':null;UI.modal='qr';renderModal();return;
     case 'close':if(!G){UI.modal='menu';renderModal();return;}if(G&&G.phase!=='over'){UI.modal=null;UI.trade=null;UI.bank=null;renderAll();}return;
     case 'rules':case 'log':case 'newq':if(!G&&document.getElementById('nm0'))readNames();UI.modal=a;renderModal();return;

@@ -18,6 +18,7 @@ jobs:
       - run: cd tests && node narrador.js
       - run: cd tests && node sonido.mjs
       - run: cd tests && node mesa.mjs
+      - run: cd tests && node mixta.mjs
       - run: cd tests && node sinred.mjs
       - run: cd tests && node artefacto.mjs
       - run: cd tests && node monos.mjs 200
