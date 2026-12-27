@@ -1,22 +1,18 @@
 /* ================= TANDA ÉPICA: narrador, banda sonora y robustez ================= */
 const PICK=a=>a[Math.floor(Math.random()*a.length)];
-/* ---- muestras de orquesta ---- */
-const SMP={buf:{},ok:false,loading:false};
-const NOTEI={C:0,Cs:1,D:2,Ds:3,E:4,F:5,Fs:6,G:7,Gs:8,A:9,As:10,B:11};
-const midiOf=n=>{const m=/^([A-G]s?)(\d)$/.exec(n);return 12*(+m[2]+1)+NOTEI[m[1]];};
 /* ===================== TANDA DE IDEAS: pique, modos, clima, noche ===================== */
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
 /* ---- banner épico en la tele ---- */
 function epicBanner(txt,sub,col){if(PAD.on)return;let b=document.getElementById('epicb');if(!b){b=document.createElement('div');b.id='epicb';document.body.appendChild(b);}
   b.innerHTML=`<div class="eb1" style="--ec:${col||'#ffd36e'}">${txt}</div>${sub?`<div class="eb2">${sub}</div>`:''}`;b.className='';void b.offsetWidth;b.className='show';clearTimeout(b._t);b._t=setTimeout(()=>{b.className='';},3600);}
-function epicShot(x,z,txt,sub,col){epicBanner(txt,sub,col);try{if(typeof focusCam==='function'&&x!=null)focusCam(x,z,3600,.55);}catch(e){}try{if(typeof epicMoment==='function')epicMoment(2);}catch(e){}try{sfx('win');}catch(e){}}
+function epicShot(x,z,txt,sub,col,tq){epicBanner(txt,sub,col);try{if(typeof focusCam==='function'&&x!=null)focusCam(x,z,3600,.55);}catch(e){}if(tq)try{sfx(tq);}catch(e){}}
 let EPIC_LAST={road:-1,army:-1};
 function epicHook(m){if(!G||PAD.on)return;const p=cur();
   if(/saca 7\b/.test(m))return epicShot(null,null,'⚠️ ¡SIETE!','El ladrón despierta','#ff5b6e');
   if(/ciudad/i.test(m)&&/(construye|mejora|levanta)/i.test(m)){const v=G.verts.filter(v=>v.owner===G.current&&v.type==='c').pop();return epicShot(v?v.x:null,v?v.y:null,'🏙️ ¡NUEVA CIUDAD!',esc(p.name),p.color);}
   const lr=G.longestHolder,la=G.armyHolder;
-  if(lr!=null&&lr!==EPIC_LAST.road&&lr>=0){EPIC_LAST.road=lr;const q=G.players[lr];if(q)epicShot(null,null,'🛣️ CAMINO MÁS LARGO',esc(q.name)+' · +2 puntos',q.color);}
-  if(la!=null&&la!==EPIC_LAST.army&&la>=0){EPIC_LAST.army=la;const q=G.players[la];if(q)epicShot(null,null,'⚔️ EJÉRCITO MÁS GRANDE',esc(q.name)+' · +2 puntos',q.color);}}
+  if(lr!=null&&lr!==EPIC_LAST.road&&lr>=0){EPIC_LAST.road=lr;const q=G.players[lr];if(q)epicShot(null,null,'🛣️ CAMINO MÁS LARGO',esc(q.name)+' · +2 puntos',q.color,'camino');}
+  if(la!=null&&la!==EPIC_LAST.army&&la>=0){EPIC_LAST.army=la;const q=G.players[la];if(q)epicShot(null,null,'⚔️ EJÉRCITO MÁS GRANDE',esc(q.name)+' · +2 puntos',q.color,'ejercito');}}
 /* ---- rivalidades entre partidas ---- */
 function rivalNote(thief,victim){const R=LS.get('colonos-rival',{});const k=thief+'→'+victim;R[k]=(R[k]||0)+1;LS.set('colonos-rival',R);const n=R[k],back=R[victim+'→'+thief]||0;
   if(n===3||n===5||n===8||n%10===0)epicBanner('⚔️ RIVALIDAD',`${esc(thief)} ya ha robado ${n} veces a ${esc(victim)}${back?` (y ${back} al revés)`:''}`,'#ff8a3d');}
@@ -36,7 +32,7 @@ const MIS={
   allres:{t:'Ten a la vez una carta de cada recurso',f:i=>RES.every(r=>G.players[i].res[r]>0)},
   towns4:{t:'Ten 4 poblados o ciudades',f:i=>G.verts.filter(v=>v.owner===i).length>=4}};
 function misAssign(){const ks=shuffle(Object.keys(MIS));G.players.forEach((p,i)=>{p.mis={k:ks[i%ks.length],done:false};});}
-function misCheck(){if(!G||!G.players[0]||!G.players[0].mis||G.phase==='setup')return;G.players.forEach((p,i)=>{if(p.mis&&!p.mis.done&&MIS[p.mis.k]&&MIS[p.mis.k].f(i)){p.mis.done=true;p.hvp=(p.hvp||0)+1;log(`🎯 ${p.name} cumple su misión secreta: ${MIS[p.mis.k].t} (+1 punto)`);epicBanner('🎯 MISIÓN CUMPLIDA',esc(p.name)+' · '+MIS[p.mis.k].t+' · +1 punto',p.color);}});}
+function misCheck(){if(!G||!G.players[0]||!G.players[0].mis||G.phase==='setup')return;G.players.forEach((p,i)=>{if(p.mis&&!p.mis.done&&MIS[p.mis.k]&&MIS[p.mis.k].f(i)){p.mis.done=true;p.hvp=(p.hvp||0)+1;log(`🎯 ${p.name} cumple su misión secreta: ${MIS[p.mis.k].t} (+1 punto)`);sfx('tesoro');epicBanner('🎯 MISIÓN CUMPLIDA',esc(p.name)+' · '+MIS[p.mis.k].t+' · +1 punto',p.color);}});}
 /* ---- IA con personalidad ---- */
 const PERSONAS=[{n:'🏴‍☠️ Barbanegra',r:['¡Al abordaje!','Tus cartas ahora son mías.','El mar es de los valientes.']},{n:'🪙 Mercader Lucio',r:['Todo tiene un precio, amigo.','Un buen trato nunca se rechaza.','¡Negocio redondo!']},{n:'🏰 Lady Arquitecta',r:['Piedra a piedra se levanta un reino.','Admirad mis murallas.','Construir es vencer.']},{n:'🧙 El Viejo Sabio',r:['La paciencia es poder.','Todo estaba escrito.','Los dados nunca mienten.']},{n:'🐺 Lobo Gris',r:['Huelo el miedo.','Cazo de noche.','Nadie escapa del lobo.']},{n:'🌾 Granjera Elsa',r:['La tierra siempre da.','Cosecha a cosecha.','Mis campos, mi orgullo.']}];
 function personaSay(i){const p=G.players[i];if(!p||!p.persona||PAD.on)return;const P=PERSONAS[p.persona-1];if(!P)return;let b=document.getElementById('sayb');if(!b){b=document.createElement('div');b.id='sayb';document.body.appendChild(b);}
@@ -49,7 +45,7 @@ const WXFX={rain:'🌧️ Con lluvia, los campos dan +1 trigo',storm:'⛈️ Con
 /* ---- espectadores y pausa ---- */
 function pauseCheck(){if(!G||!STANDALONE||G.phase==='over')return;if(G.paused){if(UI.pauseFor!==-9){UI.pauseFor=-9;pauseDraw();}return;}if(UI.pauseFor===-9){UI.pauseFor=null;pauseDraw();}const pi=G.current;if(isAI(pi)){if(UI.pauseFor!=null){UI.pauseFor=null;pauseDraw();}return;}
   G.seatPh=G.seatPh||{};const has=PADS.some(p=>p.presence.seat===pi);if(has)G.seatPh[pi]=1;
-  const want=G.seatPh[pi]&&!has?pi:null;if(want!==UI.pauseFor){UI.pauseFor=want;pauseDraw();}}
+  const want=G.seatPh[pi]&&!has?pi:null;if(want!==UI.pauseFor){UI.pauseFor=want;pauseDraw();if(want!=null)voz(['perdido',want],null,2);}}
 function pauseDraw(){let o=document.getElementById('pauseo');if(UI.pauseFor==null){if(o)o.remove();return;}if(!o){o=document.createElement('div');o.id='pauseo';document.body.appendChild(o);}
   if(UI.pauseFor===-9){o.innerHTML='<div><div style="font-size:56px">⏸️</div><b>Partida en pausa</b><p>Id a por algo de beber. La isla espera.</p><div class="row"><button class="btn pri big" data-act="pausa">▶ Seguir</button></div></div>';return;}
   const p=G.players[UI.pauseFor];o.innerHTML=`<div><div style="font-size:46px">⏸️</div><b>Esperando a ${esc(p.name)}</b><p>Su móvil se ha desconectado. En cuanto vuelva a abrir el enlace o escanee el QR, la partida sigue.</p><div class="row"><button class="btn pri" data-act="sub" data-i="${UI.pauseFor}">🤖 Que siga un bot</button><button class="btn" data-act="seguiraqui" data-i="${UI.pauseFor}">Jugar aquí, sin el móvil</button></div></div>`;}
@@ -95,62 +91,7 @@ const ASSET={};
 function assetGet(id,cb){const el=document.getElementById(id);if(!el)return null;if(el.textContent.length>2)return el.textContent;const src=el.dataset&&el.dataset.src;if(!src)return null;
   if(!ASSET[id])ASSET[id]=fetch(src).then(r=>{if(!r.ok)throw 0;return r.text();}).then(t=>{el.textContent=t;return t;}).catch(()=>{ASSET[id]=null;return null;});
   if(cb)ASSET[id].then(t=>{if(t)cb();});return null;}
-function assetPrefetch(){if(PAD.on||/^#(j|h)=/.test(location.hash))return;setTimeout(()=>{ptexInit();modInit();assetGet('smp');assetGet('nar',narWarm);},300);}
-function narWarm(){setTimeout(async()=>{const R=narRaw(),ks=Object.keys(R).filter(k=>/^a\//.test(R[k]));for(const k of ks){try{await fetch(R[k],{priority:'low'});}catch(e){}await new Promise(r=>setTimeout(r,120));}},15000);}
-function loadSamples(){
-  if(SMP.loading||!SND.ctx)return;SMP.loading=true;
-  const tx=assetGet('smp',()=>{SMP.loading=false;loadSamples();});if(!tx){SMP.loading=false;return;}
-  let raw;try{raw=JSON.parse(tx);}catch(e){return;}
-  const jobs=[];
-  Object.keys(raw).forEach(k=>{SMP.buf[k]=[];Object.keys(raw[k]).forEach(n=>{jobs.push(new Promise(res=>{binOf(raw[k][n]).then(ab=>{
-    SND.ctx.decodeAudioData(ab,b=>{SMP.buf[k].push({m:midiOf(n),b});res();},()=>res());}).catch(()=>res());}));});});
-  Promise.all(jobs).then(()=>{SMP.ok=['bass','cello','harp','violin','horn'].every(k=>SMP.buf[k]&&SMP.buf[k].length);if(SMP.ok)audioPrefs();});
-}
-function smp(k,midi,t,vel,dur,att){
-  const L=SMP.buf[k];if(!L||!L.length)return;let best=L[0];for(const s of L)if(Math.abs(s.m-midi)<Math.abs(best.m-midi))best=s;
-  const C=SND.ctx,src=C.createBufferSource();src.buffer=best.b;const rate=Math.pow(2,(midi-best.m)/12);src.playbackRate.value=rate;
-  const g=C.createGain();src.connect(g);g.connect(SND.mus);
-  const a=att||.005,len=Math.max(a+.1,Math.min(dur,best.b.duration/rate-.02));
-  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vel,t+a);g.gain.setValueAtTime(vel,t+Math.max(a,len-.4));g.gain.linearRampToValueAtTime(.0001,t+len);
-  src.start(t);src.stop(t+len+.05);
-}
-function taiko(t,v,f){
-  const C=SND.ctx,o=C.createOscillator(),g=C.createGain();o.type='sine';o.frequency.setValueAtTime(f||105,t);o.frequency.exponentialRampToValueAtTime((f||105)*.4,t+.32);
-  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.7);o.connect(g);g.connect(SND.mus);o.start(t);o.stop(t+.75);
-  const s=C.createBufferSource();s.buffer=SND.noise;const fl=C.createBiquadFilter();fl.type='lowpass';fl.frequency.value=700;const ng=C.createGain();ng.gain.setValueAtTime(v*.45,t);ng.gain.exponentialRampToValueAtTime(.001,t+.18);s.connect(fl);fl.connect(ng);ng.connect(SND.mus);s.start(t,Math.random());s.stop(t+.2);
-}
-/* partitura en re menor: 8 acordes de 2 compases */
-const CH=[[38,0],[34,1],[41,1],[36,1],[38,0],[43,0],[34,1],[45,1]];
-const THEME=[[[0,62,4],[4,57,2],[6,62,2]],[[0,65,6],[6,64,2]],[[0,62,4],[4,65,4]],[[0,70,8]],[[0,69,4],[4,67,2],[6,65,2]],[[0,65,4],[4,69,4]],[[0,67,6],[6,64,2]],[[0,64,8]],
-  [[0,62,4],[4,65,4]],[[0,69,8]],[[0,67,4],[4,70,4]],[[0,74,6],[6,72,2]],[[0,70,4],[4,69,2],[6,67,2]],[[0,65,8]],[[0,64,4],[4,61,4]],[[0,69,8]]];
-const tones=(r,q)=>[r,r+(q?4:3),r+7];
-function musLevel(){
-  if(!G)return 1;if(G.phase==='setup')return 0;if(G.phase==='over')return 2;
-  if(['robber','discard','steal'].includes(G.phase)||R3.drAtk||G.weather==='storm')return 3;
-  const mx=Math.max(...G.players.map((p,i)=>totalVP(i)));
-  if(mx>=(G.target||10)-2||(UI.epicUntil&&performance.now()<UI.epicUntil))return 2;
-  if((R3.wN||0)>.6)return 0;return 1;
-}
-function epicMoment(ms){UI.epicUntil=performance.now()+(ms||14000);}
-function musTick(){
-  const C=SND.ctx;if(!C||C.state!=='running')return;
-  if(!SMP.ok)return musTick0();
-  if(!UI.mus||!UI.snd){SND.next=C.currentTime+.2;return;}
-  const e8=60/74/2;if(SND.next<C.currentTime)SND.next=C.currentTime+.05;
-  while(SND.next<C.currentTime+.7){
-    const s=SND.step,pos=s%8,bar=Math.floor(s/8)%16,t=SND.next,ch=CH[Math.floor(bar/2)],T=tones(ch[0],ch[1]);
-    if(pos===0)SND.L=musLevel();const L=SND.L;
-    if(pos===0){[T[1]+24,T[2]+24].forEach(n=>smp('violin',n,t,L?.13:.09,4.4,.7));if(L>=2)smp('violin',T[0]+36,t,.08,4.2,.9);}
-    if(L<=1||(L===2&&pos%4===0)){const ar=[T[0]+12,T[1]+12,T[2]+12,T[0]+24,T[2]+12,T[1]+24,T[0]+24,T[2]+24][pos];smp('harp',ar,t,L===0?.2:.15,2.2);}
-    if(L>=1){const pat=[0,0,12,0,7,0,12,7][pos],acc=pos===0||pos===3||pos===6;smp('cello',ch[0]+pat,t,(acc?.24:.14)*(L===3?1.25:1),e8*1.6);}
-    if(L>=1&&(pos===0||pos===4))smp('bass',ch[0]-12+(ch[0]<36?12:0),t,.32,e8*3.6);
-    if(L===2){THEME[bar].forEach(n=>{if(n[0]===pos)smp('horn',n[1],t,.2,n[2]*e8+.3,.06);});if(pos===0&&bar%2===0)[ch[0],ch[0]+7].forEach(n=>smp('tbone',n,t,.14,3.6,.5));}
-    if(L===0&&Math.floor(s/128)%2===1)THEME[bar].forEach(n=>{if(n[0]===pos)smp('flute',n[1]+12,t,.1,n[2]*e8+.2,.08);});
-    if(L===3){if(pos===0||pos===3||pos===6)smp('tbone',ch[0]+(pos===6?7:0),t,.2,e8*2.4,.02);}
-    if(L>=2){if(pos===0)taiko(t,.55);if(pos===4)taiko(t,.38,95);if(L===3&&(pos===3||pos===6))taiko(t,.42,120);if(pos===7&&bar%2===1){taiko(t,.3,130);taiko(t+e8/2,.34,125);}}
-    SND.step++;SND.next+=e8;
-  }
-}
+function assetPrefetch(){if(PAD.on||/^#(j|h)=/.test(location.hash))return;setTimeout(()=>{ptexInit();modInit();assetGet('mus');assetGet('nar');},300);}
 /* ---- narrador épico ---- */
 const VOX={api:null,tried:false,fail:0,busy:0,voice:AUD.vv===2&&AUD.vox?AUD.vox:'locutor',devAt:0};
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='devv'){AUD.devv=e.target.value;pickVoice();saveAud();say('Soy la voz que narrará vuestra leyenda.',1);}});
@@ -158,7 +99,6 @@ function voxInit(){
   if(VOX.tried)return;VOX.tried=true;
   try{if(window.claude&&claude.use)claude.use('tts').then(t=>{if(!t)return;VOX.api=t;try{t.onState(s=>{if(s.state==='idle'){VOX.busy=0;duck(false);}else duck(true);});}catch(e){}}).catch(()=>{});}catch(e){}
 }
-function duck(on){if(!SND.ctx||!SND.mus)return;SND.mus.gain.setTargetAtTime(UI.mus&&UI.snd?(SMP.ok?.5:.17)*(on?.32:1):0,SND.ctx.currentTime,on?.15:.8);}
 function cleanSay(m){let t=String(m);RES.forEach(r=>{t=t.split(RI[r].e).join(' '+RI[r].n.toLowerCase()+' ');});return t.replace(EMO,' ').replace(/\s+/g,' ').trim();}
 function sayDev(t,force){
   if(!window.speechSynthesis)return;
@@ -168,7 +108,7 @@ function sayDev(t,force){
 }
 function say(m,force){
   if(!UI.snd||!UI.voz||window.__fast)return;const t=cleanSay(m);if(!t)return;
-  if(VOX.voice==='locutor'){const k=narRev()[normT(m)];if(k)narPlay([k],force);return;}
+  if(VOX.voice==='locutor')return;
   if(VOX.api&&VOX.voice!=='device'&&Date.now()>VOX.fail){
     try{
       if(VOX.busy>=3&&!force){VOX.api.stop();VOX.busy=0;}
@@ -200,7 +140,6 @@ function epicLine(m){
   if(/^🏦|^🃏|recibe|descarta|mueve el ladrón|^🎲 \d+:|^El banco|^¡Nueva partida/.test(m))return null;
   return m;
 }
-function narr(m){if(VOX.voice==='locutor'){if(!UI.snd||!UI.voz)return;const ks=narKeys(m);if(ks)narPlay(ks);return;}const l=epicLine(m);if(l)say(l);}
 /* ---- robustez ---- */
 let ERRN=0,ERR3D=0;
 function softFail(e,where){

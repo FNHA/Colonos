@@ -109,7 +109,7 @@ function roWho(){const r=roCurRound();if(!r||G.ro.order)return -1;const e=r.e.fi
 function roNextRound(){
   const R=G.ro,gi=R.groups.findIndex(g=>g.length>1);
   if(gi<0){const fin=R.groups.map(g=>g[0]),n=G.players.length;R.order=G.teams?G.players.map((_,k)=>(fin[0]+k)%n):fin;R.doneAt=Date.now();G.order=R.order;G.current=R.order[0];
-    try{say(`Empieza ${G.players[R.order[0]].name}`,1);}catch(e){}sfx('win');renderAll();return;}
+    try{voz(['orden',R.order[0]],`Empieza ${G.players[R.order[0]].name}`,3);if(suer(.6))setTimeout(()=>{if(G&&G.phase==='setup')voz('colocar',null,1);},4200);}catch(e){}sfx('win');renderAll();return;}
   R.rounds.push({tie:R.rounds.length>0,gi,e:R.groups[gi].map(p=>({p,d:null}))});
   const w=roWho();G.current=w;UI.roAt=Date.now();renderAll();
 }
@@ -754,7 +754,7 @@ function act0(a,d){
     case 'rogo':{roDone();return;}
     case 'install':{const ev=UI.instEv;if(ev){UI.instEv=null;ev.prompt();ev.userChoice&&ev.userChoice.then(()=>{const el=document.getElementById('offl');if(el)el.innerHTML=offHTML();});}return;}
     case 'roroll':{roRoll(roWho());return;}
-    case 'start':{unlockAudio();readNames();newGame(UI.menu.names.slice(0,UI.menu.n));if(!window.__noOrder)rollOff();renderAll();if(VOX.voice==='locutor')narPlay([PICK(['intro1','intro2'])],1);else say(PICK(['Bienvenidos a la isla, colonos. Que comience la aventura.','Una nueva tierra os espera. Que comience la leyenda.']),1);return;}
+    case 'start':{unlockAudio();readNames();newGame(UI.menu.names.slice(0,UI.menu.n));if(!window.__noOrder)rollOff();renderAll();NAR.lr=NAR.la=null;NAR.rob={};NAR.dados=[];voz(G.xp&&G.xp!=='normal'?'introx_'+G.xp:(G.target||10)<=8&&suer(.6)?'introx_rapida':'intro',PICK(['Bienvenidos a la isla, colonos. Que comience la aventura.','Una nueva tierra os espera. Que comience la leyenda.']),3);return;}
     case 'continue':{unlockAudio();const s=loadSave();if(s){G=s;ensureExtras();fitBoard();R3.hc=null;UI.modal=null;UI.mode=null;UI.sig=null;R3.sig=null;if(G.paused){G.tT0=Date.now();G.paused=0;}renderAll();}return;}
     case 'menu':alMenu();return;
     case 'clrui':CLR.on=!CLR.on;LS.set('colonos-clr',CLR.on?1:0);for(const k in numTexC)delete numTexC[k];R3.sig=null;R3.hc=null;try{if(G&&R3.on)renderBoard();}catch(x){}{const b=document.getElementById('cbtn');if(b)b.textContent=CLR.on?'🎨':'📷';}toast(CLR.on?'🎨 Colores claros: cada recurso con su color':'📷 Modo realista');return;
@@ -765,7 +765,7 @@ function act0(a,d){
     case 'rules':case 'log':case 'newq':if(!G&&document.getElementById('nm0'))readNames();UI.modal=a;renderModal();return;
     case 'snd':UI.snd=!UI.snd;unlockAudio();audioPrefs();renderHdr();toast(UI.snd?'🔊 Sonido activado':'🔇 Sonido apagado (música, efectos y narrador)');return;
     case 'mus':UI.mus=!UI.mus;unlockAudio();audioPrefs();renderHdr();toast(UI.mus?(UI.snd?'🎵 Música activada':'🎵 Música activada (el sonido general sigue apagado 🔇)'):'🎵 Música desactivada');return;
-    case 'voz':UI.voz=!UI.voz;unlockAudio();audioPrefs();renderHdr();toast(UI.voz?(UI.snd?'🗣️ Narrador activado':'🗣️ Narrador activado (el sonido general sigue apagado 🔇)'):'🗣️ Narrador desactivado');if(UI.voz&&UI.snd)say('Narrador activado',1);return;
+    case 'voz':UI.voz=!UI.voz;unlockAudio();audioPrefs();renderHdr();toast(UI.voz?(UI.snd?'🗣️ Narrador activado':'🗣️ Narrador activado (el sonido general sigue apagado 🔇)'):'🗣️ Narrador desactivado');if(UI.voz&&UI.snd)voz('prueba','Narrador activado',3);return;
     case 'replay':startReplay();return;
     case 'myhand':askHand(d.p!=null?+d.p:G.current);return;
     case 'hqr':askHand(+d.p);return;
@@ -777,8 +777,9 @@ function act0(a,d){
     case 'tutok':if(G&&G.tut&&!G.tut.done.includes(d.id))G.tut.done.push(d.id);coach();return;
     case 'tut':unlockAudio();startTutorial();return;
     case 'uxtv':UI.tv=!UI.tv;saveUX();fit();renderModal();return;
-    case 'uxvox':VOX.voice=d.v;saveAud();unlockAudio();renderModal();say('Soy la voz que narrará vuestra leyenda.',1);return;
-    case 'uxvt':unlockAudio();if(VOX.voice==='locutor'){narPlay([PICK(['dice_8','win_0','wx_storm','intro1','city_1','dragon_wake'])],1);return;}say(PICK(['Los dados han hablado: ¡ocho! Las tierras despiertan.','¡Gloria a los colonos de la isla!','Se acerca una tormenta sobre el mar.']),1);return;
+    case 'uxhab':AUD.hab=+d.v;saveAud();renderModal();return;
+    case 'uxvox':VOX.voice=d.v;saveAud();unlockAudio();renderModal();voz('prueba','Soy la voz que narrará vuestra leyenda.',3);return;
+    case 'uxvt':unlockAudio();if(VOX.voice==='locutor'){voz(PICK(['intro','cuento','siete','dragon','wx_storm','revancha']),null,3);return;}say(PICK(['Los dados han hablado: ¡ocho! Las tierras despiertan.','¡Gloria a los colonos de la isla!','Se acerca una tormenta sobre el mar.']),1);return;
     case 'uxsave':UI.saver=!UI.saver;saveUX();renderModal();return;
     case 'vpan':UI.panMode=!UI.panMode;{const b=$('#pbtn');if(b)b.classList.toggle('on',UI.panMode);}toast(UI.panMode?'✋ Arrastra para mover el mapa':'🔄 Arrastra para girar el mapa');return;
     case 'pofok':answerOffer(UI.pof,true);return;
@@ -803,7 +804,7 @@ function act0(a,d){
     case 'ts':{const T=UI.trade,p=cur();let v=T[d.k][d.r]+(+d.d);v=Math.max(0,Math.min(d.k==='give'?p.res[d.r]:9,v));T[d.k][d.r]=v;renderModal();return;}
     case 'toffer':{const T=UI.trade;if(sumRes(T.give)&&sumRes(T.get)&&canAfford(cur(),T.give)){T.stage=1;T.ai={};G.players.forEach((q,i)=>{if(i!==G.current&&isAI(i))T.ai[i]=aiAccepts(i,T.give,T.get);});renderModal();}return;}
     case 'tback':UI.trade.stage=0;renderModal();return;
-    case 'tauc':{const T=UI.trade;if(!sumRes(T.give)||!canAfford(cur(),T.give))return;T.stage=2;T.bids=G.players.map((q,i)=>i!==G.current&&isAI(i)?aiBid(i,T.give):zero());say('Subasta abierta');renderModal();return;}
+    case 'tauc':{const T=UI.trade;if(!sumRes(T.give)||!canAfford(cur(),T.give))return;T.stage=2;T.bids=G.players.map((q,i)=>i!==G.current&&isAI(i)?aiBid(i,T.give):zero());voz('subasta','Subasta abierta',1);renderModal();return;}
     case 'bs':{const T=UI.trade,q=G.players[+d.p],b=T.bids[+d.p];b[d.r]=Math.max(0,Math.min(q.res[d.r],b[d.r]+(+d.d)));renderModal();return;}
     case 'bacc':{const T=UI.trade,p=cur(),i=+d.p,q=G.players[i],b=T.bids[i];if(!sumRes(b)||!canAfford(q,b)||!canAfford(p,T.give))return;RES.forEach(r=>{p.res[r]+=b[r]-T.give[r];q.res[r]+=T.give[r]-b[r];});ensureExtras();G.st.trades[G.current]++;G.st.trades[i]++;sfx('coin');log(`🔨 ${p.name} subasta y gana la puja de ${q.name}`);toast(`🔨 ${q.name} gana la subasta`);UI.modal=null;UI.trade=null;renderAll();return;}
     case 'taccept':{const T=UI.trade,p=cur(),q=G.players[+d.p];if(!canAfford(p,T.give))return;if(!canAfford(q,T.get)){toast(`🚫 ${q.name} no tiene lo que pides`);return;}RES.forEach(r=>{p.res[r]+=T.get[r]-T.give[r];q.res[r]+=T.give[r]-T.get[r];});ensureExtras();G.st.trades[G.current]++;G.st.trades[+d.p]++;sfx('coin');log(`🤝 ${p.name} comercia con ${q.name}`);toast(`🤝 ${p.name} y ${q.name} cierran un trato`);UI.modal=null;UI.trade=null;beep(560,.15);renderAll();return;}

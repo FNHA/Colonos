@@ -14,10 +14,16 @@ Modos de un toque: Clásica, Épica, Rápida, Gran isla, Piratas, Volcán, Espac
 ## Cómo está hecho
 - `src/pagina.html` (estructura y estilos), `src/js/01…15` (el juego, en orden) y `src/sw.js` (copia sin conexión).
 - `python3 build.py` escribe `index.html`, `sw.js` y `version.json` en la raíz, que es lo que publica GitHub Pages. **No edites esos tres a mano.**
-- `python3 build.py artefacto` escribe además `dist/colonos.html`: un solo archivo con todo dentro, para el artefacto de Claude.
+- `python3 build.py artefacto` prepara además `dist/`: la misma página y sus archivos, para el artefacto de Claude.
 - `a/` guarda sonidos, texturas y modelos; los `.json` de la raíz dicen cuál es cada uno.
 - Los móviles hablan con la tele por MQTT (protocolo de mensajería) cifrado, con tres servidores públicos de reserva. La misma dirección con `?diag` enseña los fps (fotogramas por segundo).
 - Los bots difíciles (`src/js/06b-bot-dificil.js`) no miran las cartas de nadie: calculan cuántos turnos tardarán en poder pagar cada plan. Sus pesos se afinan con `herramientas/entrenar-bot.js`.
+
+## Música y narrador
+- **Música** (`herramientas/musica/`): once temas originales escritos en `partituras.py` y tocados con grabaciones de una orquesta real de dominio público (CC0): [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) y [VCSL](https://github.com/sgossner/VCSL). Cada tema lleva dos pistas, calma y tensión, y el juego mezcla la segunda según lo reñida que esté la partida (`src/js/10b-musica.js`). `golpes.py` tiene los toques cortos (siete, ciudad, dragón…).
+  Para rehacerla: clona las dos bibliotecas en una carpeta, `export SONIDOS=esa/carpeta`, y ejecuta `indice.py`, `render.py`, `golpes.py` y `empaqueta.py <raíz del juego>`.
+- **Narrador** (`herramientas/voz/`): el guion está en `guion.py`; la voz es inventada (Qwen3-TTS, Apache 2.0; TTS: conversión de texto a voz) con acento de España. El proceso `voz` de Actions graba varias tomas de cada frase y se queda con la mejor (que se entienda, que pronuncie la z y que suene limpia); `empaqueta.py` las junta en un archivo. Qué dice y cuándo está en `src/js/12b-voz.js`.
+  Para añadir un nombre o una frase: escríbelo en `guion.py`, lanza `voz` con esa clave y empaqueta.
 
 ## Pruebas (`tests/`, también en cada cambio con GitHub Actions)
 | Archivo | Qué comprueba |
@@ -28,7 +34,9 @@ Modos de un toque: Clásica, Épica, Rápida, Gran isla, Piratas, Volcán, Espac
 | `mesa.mjs` | Tele y 3 móviles: 👑, asientos, pausa, tratos, relevos, móvil perdido, recarga, revancha |
 | `monos.mjs` | Móviles que tocan botones al azar en varios modos |
 | `sinred.mjs` | Copia sin conexión y puesta al día automática |
-| `artefacto.mjs` | El archivo único, con la sala de Claude simulada |
+| `artefacto.mjs` | La versión para Claude, con su sala simulada |
+| `narrador.js` | Que cada frase que pide el juego existe, y cuánto habla |
+| `sonido.mjs` | Música y voz medidas en la salida de audio: bucles, tensión, prioridades, silencio |
 | `capturas.mjs` | Capturas para revisar a ojo |
 
 `prueba-conexion` (Actions, a mano) repite la prueba de la mesa en directo contra los servidores públicos.

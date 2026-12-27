@@ -3,7 +3,7 @@ name: pruebas
 on: [push, workflow_dispatch]
 jobs:
   pruebas:
-    if: github.ref != 'refs/heads/capturas'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -15,6 +15,8 @@ jobs:
       - run: cd tests && node sim.js 4
       - run: cd tests && node niveles.js 300
       - run: cd tests && node vieja.js
+      - run: cd tests && node narrador.js
+      - run: cd tests && node sonido.mjs
       - run: cd tests && node mesa.mjs
       - run: cd tests && node sinred.mjs
       - run: cd tests && node artefacto.mjs

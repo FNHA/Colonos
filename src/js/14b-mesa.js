@@ -12,7 +12,7 @@ function setHost(pid){UI.host=pid;LS.set('colonos-anfitrion',pid);}
 function hostPid(){if(UI.host===undefined)UI.host=LS.get('colonos-anfitrion',null);if(UI.host&&!awayP(UI.host,45000))return UI.host;const p=PADS.find(q=>q.presence.seat>=0);if(!p)return null;setHost(p.peer);return UI.host;}
 const hostSeat=()=>{const p=PADS.find(q=>q.peer===hostPid());return p&&p.presence.seat>=0?p.presence.seat:-1;};
 /* ---- pausa ---- */
-function pausa(on){if(!G||G.phase==='over'||!!G.paused===!!on)return;if(on){G.paused=Date.now();toast('⏸️ Partida en pausa');}else{const d=Date.now()-G.paused;if(G.tT0)G.tT0+=d;if(UI.tEnd)UI.tEnd+=d;if(G.ro&&G.ro.doneAt)G.ro.doneAt+=d;G.paused=0;toast('▶ Seguimos');}renderAll();}
+function pausa(on){if(!G||G.phase==='over'||!!G.paused===!!on)return;if(on){G.paused=Date.now();toast('⏸️ Partida en pausa');voz('pausa',null,2);}else{const d=Date.now()-G.paused;if(G.tT0)G.tT0+=d;if(UI.tEnd)UI.tEnd+=d;if(G.ro&&G.ro.doneAt)G.ro.doneAt+=d;G.paused=0;toast('▶ Seguimos');voz('sigue',null,2);}renderAll();}
 /* ---- relevo ---- */
 function subOn(i){const p=G&&G.players[i];if(!p||p.ai||G.phase==='over')return;p.ai=2;p.sub=1;UI.pauseFor=null;pauseDraw();log(`🤖 Un bot juega por ${p.name} hasta que vuelva`);toast(`🤖 Un bot juega por ${p.name} hasta que vuelva`);if(i===G.current){UI.mode=null;UI.modal=null;}renderAll();}
 function subOff(i){const p=G&&G.players[i];if(!p||!p.sub)return;p.ai=0;delete p.sub;if(AIT&&aiActor()<0){clearTimeout(AIT);AIT=null;}log(`🙋 ${p.name} vuelve a jugar`);toast(`🙋 ${p.name} vuelve a jugar`);renderAll();}
@@ -33,7 +33,7 @@ function modoSum(){const o=UI.menu.opts;return [`${wantTarget()} puntos`,MAPN[o.
 function modosHTML(){const n=modoNow();return `<div class="modos">${MODOS.map(m=>`<button data-act="modo" data-v="${m[0]}" class="${m[0]===n?'on':''}"><i>${m[1]}</i><b>${m[2]}</b><small>${m[3]}</small></button>`).join('')}</div>`;}
 const RITMOS=['normal','rápido','muy rápido'];
 const ritmoK=()=>[1,.5,.2][(G&&G.opts&&+G.opts.ritmo)||0]||1;
-function revancha(){const m=UI.menu;m.n=G.players.length;G.players.forEach((p,i)=>{if(!p.ai||p.sub)m.names[i]=p.name;m.ai[i]=p.sub?0:p.ai;});const o=Object.assign({},G.opts);m.opts=Object.assign({},m.opts,{ritmo:o.ritmo||0});newGame(m.names.slice(0,m.n));rollOff();renderAll();}
+function revancha(){const m=UI.menu;m.n=G.players.length;G.players.forEach((p,i)=>{if(!p.ai||p.sub)m.names[i]=p.name;m.ai[i]=p.sub?0:p.ai;});const o=Object.assign({},G.opts);m.opts=Object.assign({},m.opts,{ritmo:o.ritmo||0});newGame(m.names.slice(0,m.n));rollOff();renderAll();NAR.lr=NAR.la=null;NAR.rob={};NAR.dados=[];voz('revancha','Segunda parte.',3);}
 function alMenu(){if(G&&G.phase!=='over')save();G=null;UI.modal='menu';UI.pauseFor=null;pauseDraw();try{document.body.classList.remove('tvfull');}catch(e){}renderModal();if(ROOM&&ROOM.lobbyAll)ROOM.lobbyAll();}
 /* ---- órdenes del móvil ---- */
 const seenMesa=new Set();

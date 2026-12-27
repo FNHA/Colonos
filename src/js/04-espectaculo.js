@@ -1,7 +1,7 @@
 /* ================= TANDA 1: espectáculo ================= */
 const AUD=(()=>{try{return JSON.parse(localStorage.getItem('colonos-audio')||'{}');}catch(e){return {};}})();
 UI.mus=AUD.mus!==false;UI.voz=AUD.voz!==false;if(AUD.snd===false)UI.snd=false;
-function saveAud(){try{localStorage.setItem('colonos-audio',JSON.stringify({snd:UI.snd,mus:UI.mus,voz:UI.voz,vox:VOX.voice,devv:AUD.devv,vv:2}));}catch(e){}}
+function saveAud(){try{localStorage.setItem('colonos-audio',JSON.stringify({snd:UI.snd,mus:UI.mus,voz:UI.voz,vox:VOX.voice,devv:AUD.devv,vv:2,vm:AUD.vm,vn:AUD.vn,hab:AUD.hab}));}catch(e){}}
 
 /* ---- narrador ---- */
 const EMO=/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{2190}-\u{21FF}]/gu;
@@ -39,18 +39,20 @@ function audio(){
     SND.master=C.createGain();SND.master.gain.value=.9;SND.master.connect(C.destination);
     const len=C.sampleRate*3,ir=C.createBuffer(2,len,C.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6);}
     SND.rev=C.createConvolver();SND.rev.buffer=ir;const rg=C.createGain();rg.gain.value=.55;SND.rev.connect(rg);rg.connect(SND.master);
-    SND.mus=C.createGain();SND.mus.gain.value=UI.mus&&UI.snd?.17:0;SND.mus.connect(SND.master);SND.mus.connect(SND.rev);
+    SND.mus=C.createGain();SND.mus.gain.value=0;SND.mus.connect(SND.master);SND.mus.connect(SND.rev);/* la de reserva */
+    /* música: volumen → pausa (apagada) → hueco para la voz → toques */
+    const gn=v=>{const g=C.createGain();g.gain.value=v;return g;};SND.m2=gn(0);SND.mPz=gn(1);SND.mLP=C.createBiquadFilter();SND.mLP.type='lowpass';SND.mLP.frequency.value=19000;SND.mEQ=C.createBiquadFilter();SND.mEQ.type='peaking';SND.mEQ.frequency.value=2000;SND.mEQ.Q.value=.7;SND.mDk=gn(1);SND.mTq=gn(1);[SND.m2,SND.mPz,SND.mLP,SND.mEQ,SND.mDk,SND.mTq,SND.master].reduce((a,b)=>{a.connect(b);return b;});SND.tq=gn(0);SND.tq.connect(SND.master);
     SND.sfx=C.createGain();SND.sfx.gain.value=UI.snd?.55:0;SND.sfx.connect(SND.master);
-    SND.narG=C.createGain();SND.narG.gain.value=UI.snd&&UI.voz?1.2:0;SND.narG.connect(SND.master);
+    SND.narG=gn(0);SND.narG.connect(SND.master);{const r=gn(.07);SND.narG.connect(r);r.connect(SND.rev);}
     const nb=C.createBuffer(1,C.sampleRate*2,C.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;SND.noise=nb;
     const mk=(f,q,g0)=>{const s=C.createBufferSource();s.buffer=nb;s.loop=true;const fl=C.createBiquadFilter();fl.type=f;fl.frequency.value=q;const g=C.createGain();g.gain.value=g0;s.connect(fl);fl.connect(g);g.connect(SND.sfx);s.start();return g;};
     SND.windG=mk('lowpass',420,0);
     SND.rainG=C.createGain();SND.rainG.gain.value=0;SND.rainG.connect(SND.sfx);SND.stormG=C.createGain();SND.stormG.gain.value=0;SND.stormG.connect(SND.sfx);
-    SND.timer=setInterval(musTick,180);loadSamples();loadAmb();voxInit();
+    SND.timer=setInterval(()=>{try{musTick();}catch(e){MUS.err=(MUS.err||0)+1;if(MUS.err>20)MUS.bad=1;}},180);toqLoad();vozLoad();loadAmb();voxInit();audioPrefs();
   }catch(e){SND.ctx=null;}
   return SND.ctx;
 }
-function audioPrefs(){if(!(UI.snd&&UI.voz))narStop();if(!SND.ctx){saveAud();return;}const t=SND.ctx.currentTime;SND.mus.gain.setTargetAtTime(UI.mus&&UI.snd?(SMP.ok?.5:.17):0,t,.25);SND.sfx.gain.setTargetAtTime(UI.snd?.55:0,t,.05);if(SND.narG){SND.narG.gain.cancelScheduledValues(0);SND.narG.gain.value=UI.snd&&UI.voz?1.2:0;}saveAud();}
+function audioPrefs(){if(!(UI.snd&&UI.voz))narStop();if(!SND.ctx){saveAud();return;}const t=SND.ctx.currentTime;if(SND.m2){SND.m2.gain.setTargetAtTime(UI.mus&&UI.snd?MVOL*volMus():0,t,.15);SND.tq.gain.setTargetAtTime(UI.snd?.8:0,t,.05);}SND.mus.gain.setTargetAtTime(MUS.bad&&UI.mus&&UI.snd?.17:0,t,.25);SND.sfx.gain.setTargetAtTime(UI.snd?.55:0,t,.05);if(SND.narG){SND.narG.gain.cancelScheduledValues(0);SND.narG.gain.value=UI.snd&&UI.voz?1.25*volNar():0;}saveAud();}
 const NOTE=n=>440*Math.pow(2,(n-69)/12);
 const PROG=[[50,53,57,62],[46,50,53,58],[53,57,60,65],[48,52,55,60]];
 function tone(f,t0,dur,type,gain,dest,att,cut){
@@ -72,7 +74,7 @@ function musTick0(){
 }
 function noiseHit(t0,dur,freq,q,gain,type){const C=SND.ctx,s=C.createBufferSource();s.buffer=SND.noise;const f=C.createBiquadFilter();f.type=type||'bandpass';f.frequency.value=freq;f.Q.value=q||1;const g=C.createGain();g.gain.setValueAtTime(gain,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);s.connect(f);f.connect(g);g.connect(SND.sfx);s.start(t0,Math.random());s.stop(t0+dur+.02);}
 function sfx(k){
-  if(!UI.snd||window.__fast||!audio())return;const C=SND.ctx;if(C.state==='suspended')C.resume();const t=C.currentTime;
+  if(!UI.snd||window.__fast||!audio())return;if(k==='turn'&&G&&isAI(G.current))return;if(k==='win'){if(G&&G.phase==='over'&&UI.mus&&!MUS.bad)return;k='lider';}if(SFXT[k]&&toque(SFXT[k]))return;const C=SND.ctx;if(C.state==='suspended')C.resume();const t=C.currentTime;
   switch(k){
     case 'dice':for(let i=0;i<9;i++){const tt=t+i*.07+Math.random()*.04;noiseHit(tt,.04,2500+Math.random()*2500,4,.5);}break;
     case 'land':noiseHit(t,.05,1800,3,.6);tone(180,t,.08,'sine',.25,SND.sfx);break;
@@ -83,7 +85,7 @@ function sfx(k){
     case 'robber':tone(55,t,1.2,'sawtooth',.18,SND.sfx,.3,300);tone(58,t,1.2,'sawtooth',.14,SND.sfx,.3,300);break;
     case 'seven':[50,53,56].forEach(n=>tone(NOTE(n),t,1.6,'sawtooth',.08,SND.sfx,.05,900));break;
     case 'ach':[67,71,74,79].forEach((n,i)=>tone(NOTE(n),t+i*.08,.6,'triangle',.14,SND.sfx));break;
-    case 'win':[[60,64,67],[65,69,72],[67,71,74],[72,76,79]].forEach((c,i)=>c.forEach(n=>tone(NOTE(n),t+i*.32,i===3?2.2:.34,'sawtooth',.06,SND.sfx,.02,2200)));break;
+    case 'lider':case 'inicio':[[60,64,67],[65,69,72],[67,71,74],[72,76,79]].forEach((c,i)=>c.forEach(n=>tone(NOTE(n),t+i*.32,i===3?2.2:.34,'sawtooth',.06,SND.sfx,.02,2200)));break;
     case 'turn':tone(NOTE(74),t,.5,'sine',.12,SND.sfx);tone(NOTE(79),t+.1,.6,'sine',.1,SND.sfx);break;
     case 'thunder':noiseHit(t,2.8,160,.7,1.4,'lowpass');noiseHit(t+.05,.5,900,1,.4,'lowpass');break;
     case 'event':[62,65,69].forEach((n,i)=>tone(NOTE(n),t+i*.12,.8,'triangle',.12,SND.sfx));break;
@@ -117,7 +119,7 @@ function checkAch(){
   if(!G||!G.st||G.phase==='setup')return;
   G.players.forEach((p,i)=>ACH.forEach(a=>{
     if(G.ach.some(x=>x.id===a.id))return;
-    if(a.f(i)){G.ach.push({id:a.id,p:i});const m=`🏅 ${p.name}: «${a.n}»`;G.log.push(m);setTimeout(()=>{toast(m);sfx('ach');if(VOX.voice==='locutor')narPlay(['ach_'+i,'achn_'+a.id]);else say(`Logro para ${p.name}: ${a.n}`);},900);}
+    if(a.f(i)){G.ach.push({id:a.id,p:i});const m=`🏅 ${p.name}: «${a.n}»`;G.log.push(m);setTimeout(()=>{toast(m);sfx('ach');voz([i,'logro','ach_'+a.id],`Logro para ${p.name}: ${a.n}`,1);},900);}
   }));
 }
 
@@ -232,8 +234,8 @@ const WX={clear:{n:'Despejado',e:'☀️',say:'El cielo se despeja'},clouds:{n:'
 const hourOf=()=>G&&G.xp==='space'?23.4:G&&G.xp==='xmas'?17.1:((7+.95*(G?G.round||0:0))%24+24)%24;
 function todIcon(h){return h<5||h>=20?'🌙':h<7.5?'🌄':h<16.5?'🌞':'🌅';}
 function newRound(){
-  ensureExtras();vpMark();G.round++;const h=hourOf();
-  if(Math.abs(h-20)<.8)say('Cae la noche sobre la isla');else if(Math.abs(h-6.5)<.8)say('Amanece en la isla');
+  ensureExtras();vpMark();G.round++;try{narRonda();}catch(e){}const h=hourOf();
+  if(Math.abs(h-20)<.8)voz('noche','Cae la noche sobre la isla',1);else if(Math.abs(h-6.5)<.8)voz('dia','Amanece en la isla',1);
   G.wxN=(G.wxN||0)+1;const harsh=['fog','storm','snow'].includes(G.weather);
   if(G.wxN>=(harsh?1:2)||Math.random()<.5){G.wxN=0;
     const opts=[['clear',.38],['clouds',.22],['rain',.16],['storm',.07],['fog',.08],['snow',h<8||h>19?.1:.03]].filter(o=>o[0]!==G.weather&&o[0]!==G.wxPrev);G.wxPrev=G.weather;
@@ -335,7 +337,7 @@ function startReplay(){
   UI.replay={i:0,snap};UI.modal=null;renderModal();
   if(R3.on){R3.cine=true;$('#cbtn')&&$('#cbtn').classList.add('on');}
   $('#replayb')||document.body.insertAdjacentHTML('beforeend','<div id="replayb">🎬 Repetición de la partida</div>');
-  say('Repetición de la partida');renderBoard();
+  voz('repeticion','Repetición de la partida',2);renderBoard();
   const step=()=>{
     const R=UI.replay;if(!R)return;
     if(R.i>=G.hist.length){endReplay();return;}

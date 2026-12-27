@@ -118,7 +118,7 @@ function timerTick(){
   const left=Math.ceil((UI.tEnd-Date.now())/1000);if(el){el.textContent='⏳'+Math.max(0,left);el.className=left<=10?'warn':'';}
   if(left<=10&&left>0&&left!==UI.tLast){UI.tLast=left;sfx('land');}
   if(left<=0){UI.tEnd=0;
-    if(G.phase==='roll'&&!UI.rolling){toast('⏳ ¡Tiempo! Tiro automático');say('¡Se acabó el tiempo!');doRoll();}
+    if(G.phase==='roll'&&!UI.rolling){toast('⏳ ¡Tiempo! Tiro automático');voz('tiempo','¡Se acabó el tiempo!',2);doRoll();}
     else if(G.phase==='main'){UI.mode=null;UI.modal=null;UI.trade=null;UI.bank=null;toast('⏳ ¡Tiempo! Pasa el turno');endTurn();}
   }
 }

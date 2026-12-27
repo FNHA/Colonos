@@ -134,7 +134,7 @@ function takeOffer(o){
   if(o.to===-3){if(o.from===G.current&&G.phase==='main')offerAll(o);return;}
   if(!offerOK(o))return;UI.offers=UI.offers.filter(x=>x.id!==o.id);
   if(isAI(o.to)){if(aiAccepts(o.to,o.g,o.t)&&doOffer(o)){}else toast(`🤖 ${G.players[o.to].name} rechaza el trato`);renderAll();return;}
-  UI.offers.push(o);toast(`📱 ${G.players[o.from].name} ofrece un trato a ${G.players[o.to].name}`);say(`${G.players[o.from].name} ofrece un trato a ${G.players[o.to].name}`);
+  UI.offers.push(o);toast(`📱 ${G.players[o.from].name} ofrece un trato a ${G.players[o.to].name}`);voz([o.from,'oferta'],`${G.players[o.from].name} ofrece un trato a ${G.players[o.to].name}`,1);
   if(!padHas(o.to)){UI.modal='poffer';UI.pof=o.id;}
   renderAll();
 }

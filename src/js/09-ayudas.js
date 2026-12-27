@@ -128,7 +128,7 @@ function coach(){
   if(!el){el=document.createElement('div');el.id='coach';$('#boardwrap').appendChild(el);}
   el.innerHTML=`<div class="cav">🎓</div><div class="ctx">${s.t}</div><button class="btn pri" data-act="tutok" data-id="${s.id}">Entendido</button>`;el.style.display='flex';
   if(s.sel)document.querySelectorAll(s.sel).forEach(e=>e.classList.add('coachhl'));
-  if(UI.tutSaid!==s.id){UI.tutSaid=s.id;if(!(VOX.voice==='locutor'&&narPlay(['tut_'+s.id])))say(s.t);}
+  if(UI.tutSaid!==s.id){UI.tutSaid=s.id;voz('tut_'+s.id,s.t,3);}
 }
 function startTutorial(){
   const m=UI.menu;m.n=3;m.ai=[0,1,1,0,0,0];m.opts=Object.assign({},m.opts,{events:false,heroes:false,dragon:false,target:10,timer:0,map:'classic'});
@@ -154,8 +154,10 @@ function panBy(dx,dy){
 function newqHTML(){
   const tg=(a,on,l,d)=>`<button class="btn tgl ${on?'on':''}" data-act="${a}"><b>${l}</b><small>${d}</small><span>${on?'Activado':'Desactivado'}</span></button>`;
   return `<div class="panel menu" style="width:600px"><h2>⚙️ Ajustes</h2>${tg('uxtv',UI.tv,'📺 Modo tele','Letra grande y más contraste para verlo desde lejos')}${tg('uxsave',UI.saver,'🔋 Ahorro de batería','Menos fotogramas por segundo; el móvil se calienta menos')}${tg('uxpriv',UI.priv,'🔒 Cartas privadas en el móvil','Para compartir pantalla: cada uno ve sus cartas escaneando un QR con su PIN, sin cuentas')}
-  <div class="vxr"><b>🗣️ Voz del narrador</b>${[['locutor','🎙️ Narrador épico'],['rounded','Voz 1'],['buttery','Voz 2'],['airy','Voz 3'],['glassy','Voz 4'],['device','Voz del móvil']].map(v=>`<button class="btn ${VOX.voice===v[0]?'on':''}" data-act="uxvox" data-v="${v[0]}">${v[1]}</button>`).join('')}<button class="btn" data-act="uxvt">▶ Probar</button>${VOX.voice==='device'&&esVoices().length?`<select id="devv" data-act="noop" style="width:100%;margin-top:4px">${esVoices().map(v=>`<option value="${esc(v.name)}" ${VOICE&&VOICE.name===v.name?'selected':''}>${esc(v.name)} (${esc(v.lang)})${MALE.test(v.name)&&!FEMALE.test(v.name)?' · masculina':''}</option>`).join('')}</select>`:''}</div>
-  <div class="row"><button class="btn" data-act="tut">🎓 Tutorial</button><button class="btn pri" data-act="menu">Nueva partida</button><button class="btn" data-act="close">Seguir jugando</button></div><p style="font-size:12px;opacity:.7">Si nadie toca la pantalla en 40 s, el 3D baja el ritmo solo para ahorrar. Si la voz de Claude no está disponible, se usa la del móvil. Instrumentos: tonejs-instruments (licencia MIT).</p><p class="adiag">${audioDiag()}</p><p style="font-size:12px;opacity:.75">¿No suena nada? Sube el volumen multimedia y quita el modo No molestar.</p></div>`;
+  ${volHTML()}
+  <div class="vxr"><b>💬 Cuánto habla el narrador</b>${HABLA.map((t,i)=>`<button class="btn ${habla()===i?'on':''}" data-act="uxhab" data-v="${i}">${t}</button>`).join('')}</div>
+  <div class="vxr"><b>🗣️ Voz del narrador</b>${[['locutor','🎙️ El cronista'],['rounded','Voz 1'],['buttery','Voz 2'],['airy','Voz 3'],['glassy','Voz 4'],['device','Voz del aparato']].filter(v=>v[0]==='locutor'||v[0]==='device'||VOX.api).map(v=>`<button class="btn ${VOX.voice===v[0]?'on':''}" data-act="uxvox" data-v="${v[0]}">${v[1]}</button>`).join('')}<button class="btn" data-act="uxvt">▶ Probar</button>${VOX.voice==='device'&&esVoices().length?`<select id="devv" data-act="noop" style="width:100%;margin-top:4px">${esVoices().map(v=>`<option value="${esc(v.name)}" ${VOICE&&VOICE.name===v.name?'selected':''}>${esc(v.name)} (${esc(v.lang)})${MALE.test(v.name)&&!FEMALE.test(v.name)?' · masculina':''}</option>`).join('')}</select>`:''}</div>
+  <div class="row"><button class="btn" data-act="tut">🎓 Tutorial</button><button class="btn pri" data-act="menu">Nueva partida</button><button class="btn" data-act="close">Seguir jugando</button></div><p style="font-size:12px;opacity:.7">Si nadie toca la pantalla en 40 s, el 3D baja el ritmo solo para ahorrar. Si la voz de Claude no está disponible, se usa la del móvil. Música original, tocada con grabaciones de una orquesta real de dominio público (CC0): VSCO 2 Community Edition y Versilian Community Sample Library. Voz del narrador: Qwen3-TTS (licencia Apache 2.0), una voz inventada, no la de una persona.</p><p class="adiag">${audioDiag()}</p><p style="font-size:12px;opacity:.75">¿No suena nada? Sube el volumen multimedia y quita el modo No molestar.</p></div>`;
 }
 
 

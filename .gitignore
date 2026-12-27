@@ -2,3 +2,8 @@ dist/
 node_modules
 tests/*.png
 __pycache__/
+herramientas/musica/out/
+herramientas/musica/gol/
+herramientas/musica/idx.json
+herramientas/voz/out/
+herramientas/voz/guion.json

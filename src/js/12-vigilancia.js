@@ -51,54 +51,6 @@ function audioBanner(){
 function audioDiag(){
   const C=SND.ctx,st=!C?'sin iniciar':C.state==='running'?'activo ✓':C.state==='suspended'?'en pausa (toca la pantalla)':C.state;
   const nv=(()=>{try{return speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang)).length;}catch(e){return 0;}})();
-  return `Audio: ${st} · Música: ${SMP.ok?'orquesta ✓':SMP.loading?'cargando…':'básica'} · Voz: ${VOX.api&&VOX.voice!=='device'&&Date.now()>VOX.fail?'Claude ✓':window.speechSynthesis?'del móvil ('+nv+' en español)':'no disponible'}`;
+  return `Audio: ${st} · Música: ${MUS.bad?'básica':MUS.deck?'orquesta ✓ («'+(MNOM[MUS.deck.k]||'')+'»)':'cargando…'} · Voz: ${VOX.voice==='locutor'?(NAR.ab||NAR.i?'narrador grabado ✓':'cargando…'):VOX.api&&VOX.voice!=='device'&&Date.now()>VOX.fail?'Claude ✓':window.speechSynthesis?'del móvil ('+nv+' en español)':'no disponible'}`;
 }
 setInterval(()=>{try{audioBanner();}catch(e){}},3000);
-
-
-/* ---- locutor grabado ---- */
-const NAR={raw:null,buf:{},q:[],busy:false,rev:null,src:null};
-function narRaw(){if(NAR.raw)return NAR.raw;const tx=assetGet('nar');if(!tx)return {};try{NAR.raw=JSON.parse(tx);}catch(e){NAR.raw={};}return NAR.raw;}
-const normT=s=>cleanSay(s).toLowerCase().replace(/[¡!¿?.,:;«»"]/g,'').replace(/\s+/g,' ').trim();
-function narRev(){if(NAR.rev)return NAR.rev;NAR.rev={};try{const L=JSON.parse(document.getElementById('narl').textContent);Object.keys(L).forEach(k=>{NAR.rev[normT(L[k])]=k;});}catch(e){}return NAR.rev;}
-function narBuf(k){return new Promise(res=>{if(NAR.buf[k])return res(NAR.buf[k]);const r=narRaw()[k];if(!r||!SND.ctx)return res(null);
-  binOf(r).then(ab=>{SND.ctx.decodeAudioData(ab,b=>{NAR.buf[k]=b;res(b);},()=>res(null));}).catch(()=>res(null));});}
-function narPlay(keys,force){
-  if(!UI.snd||!UI.voz||window.__fast||!keys||!keys.length)return false;
-  const raw=narRaw();if(!keys.every(k=>raw[k]))return false;if(!audio())return false;
-  if(force){NAR.q=[];if(NAR.src)try{NAR.src.stop();}catch(e){}}
-  while(NAR.q.length>=2)NAR.q.shift();
-  NAR.q.push(keys);if(!NAR.busy)narNext();return true;
-}
-function narStop(){try{NAR.q=[];if(NAR.src){try{NAR.src.stop();}catch(e){}NAR.src=null;}}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel();}catch(e){}}
-async function narNext(){
-  const keys=NAR.q.shift();if(!keys||!(UI.snd&&UI.voz)){NAR.q=[];NAR.busy=false;duck(false);return;}
-  NAR.busy=true;duck(true);
-  for(const k of keys){if(!(UI.snd&&UI.voz))break;const b=await narBuf(k);if(!b)continue;
-    await new Promise(res=>{let done=false;const fin=()=>{if(!done){done=true;res();}};try{const C=SND.ctx,s=C.createBufferSource();s.buffer=b;const g=C.createGain();g.gain.value=1;s.connect(g);g.connect(SND.narG||SND.master);NAR.src=s;s.onended=fin;s.start();}catch(e){fin();}setTimeout(fin,(b.duration+.6)*1000);});}
-  narNext();
-}
-const PIX=n=>G?G.players.findIndex(p=>p.name===n):-1;
-function narKeys(m){
-  let x,i;
-  if((x=/^🎲 (.+) saca (\d+)$/.exec(m)))return [+x[2]===7?PICK(['seven1','seven2']):PICK(['dice_','diceb_'])+x[2]];
-  if((x=/^Turno de (.+)$/.exec(m))&&(i=PIX(x[1]))>=0)return [PICK(['turn_','turnb_'])+i];
-  if((x=/^🏠 (.+) construye un poblado$/.exec(m))&&(i=PIX(x[1]))>=0){epicMoment(9000);return ['settle_'+i];}
-  if((x=/^🏙️ (.+) mejora/.exec(m))&&(i=PIX(x[1]))>=0){epicMoment();return ['city_'+i];}
-  if(/construye una carretera|carretera gratis/.test(m))return Math.random()<.2?[PICK(['road1','road2'])]:null;
-  if((x=/^⛵ (.+) construye un barco$/.exec(m))&&(i=PIX(x[1]))>=0)return ['ship_'+i];
-  if((x=/^🥷 (.+) roba /.exec(m))&&(i=PIX(x[1]))>=0)return ['steal_'+i];
-  if((x=/^🛣️ (.+) tiene el camino más largo/.exec(m))&&(i=PIX(x[1]))>=0){epicMoment();return ['long_'+i];}
-  if((x=/^⚔️ (.+) tiene el ejército más grande/.exec(m))&&(i=PIX(x[1]))>=0){epicMoment();return ['army_'+i];}
-  if((x=/^🏆 (.+) gana/.exec(m))&&(i=PIX(x[1]))>=0)return ['win_'+i];
-  if((x=/^✨ (.+) juega (.+)$/.exec(m))&&(i=PIX(x[1]))>=0)return [(DEVN.knight&&x[2]===DEVN.knight.n?'knight_':'dev_')+i];
-  if(/^📜 Evento: /.test(m)&&G&&G.ev){epicMoment();return ['ev_'+G.ev];}
-  if(/^🐉/.test(m)){epicMoment(20000);return [/despierta/.test(m)?'dragon_wake':/resiste/.test(m)?'dragon_win':'dragon_lose'];}
-  if((x=/^🧭 (.+) descubre/.exec(m))&&(i=PIX(x[1]))>=0)return ['disc_'+i];
-  if(/^🌊 .+ explora el mar/.test(m))return ['sea'];
-  if(/^🤝|^🔨|^📱🤝/.test(m))return ['trade'];
-  const w=Object.keys(WX).find(k=>m.endsWith(WX[k].say));if(w)return ['wx_'+w];
-  return null;
-}
-
-

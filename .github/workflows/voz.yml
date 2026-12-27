@@ -1,24 +1,25 @@
 name: voz
+# Graba frases del narrador (herramientas/voz/guion.py) con la voz inventada de ref.flac. Deja las tomas en ramas voz-nueva-N; luego: herramientas/voz/empaqueta.py
 on:
   workflow_dispatch:
     inputs:
-      modo: {description: 'muestras o nombre del locutor', required: true, default: 'muestras'}
-permissions:
-  contents: write
+      solo: {description: 'claves separadas por comas (vacío: todo el guion, unos 60 minutos)', required: false, default: ''}
+      apoyo: {description: '1: graba palabras sueltas dentro de una frase y las recorta', required: false, default: ''}
+permissions: {contents: write}
 jobs:
-  voz:
+  graba:
+    strategy: {fail-fast: false, matrix: {i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]}}
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 170
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: {python-version: '3.11'}
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - run: pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q coqui-tts==0.24.2 'transformers<4.46' click
-      - run: python ci/voz.py "${{ github.event.inputs.modo }}"
-      - name: Guardar audio en una rama aparte
+        with: {python-version: '3.12'}
+      - run: sudo apt-get install -y -qq ffmpeg sox >/dev/null; pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q qwen-tts faster-whisper librosa soundfile
+      - run: cd herramientas/voz && python guion.py && ffmpeg -v error -y -i ref.flac ref.wav && PORTA=${{ github.event.inputs.apoyo }} python voz.py ${{ matrix.i }} 18 ${{ github.event.inputs.solo }}
+      - name: Guardar en una rama
+        if: always()
         run: |
-          B="voz-$(echo '${{ github.event.inputs.modo }}' | cut -d'|' -f1 | tr ' ' '_' | tr 'A-Z' 'a-z')-$(date +%H%M)"
-          mkdir -p /tmp/o && cp out/* /tmp/o/
-          git config user.name ci && git config user.email ci@users.noreply.github.com
-          git checkout --orphan "$B" && git rm -rfq . && cp /tmp/o/* . && git add . && git commit -qm audio && git push -f origin "$B"
+          cd herramientas/voz; for f in out/*.wav; do ffmpeg -v error -y -i "$f" -c:a flac "${f%.wav}.flac" && rm "$f"; done
+          mkdir -p /tmp/o && cp out/* /tmp/o/; cd ../..; git config user.name ci; git config user.email ci@users.noreply.github.com
+          B=voz-nueva-${{ matrix.i }}; git checkout -q --orphan $B && git rm -rfq . && cp /tmp/o/* . && git add . && git commit -qm audio && git push -q -f origin $B
