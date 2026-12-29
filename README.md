@@ -40,3 +40,6 @@ Modos de un toque: Clásica, Épica, Rápida, Gran isla, Piratas, Volcán, Espac
 | `capturas.mjs` | Capturas para revisar a ojo |
 
 `prueba-conexion` (Actions, a mano) repite la prueba de la mesa en directo contra los servidores públicos.
+
+## Ideas de los jugadores
+Al salir de la pantalla final, la tele pregunta si alguien tiene una idea para mejorar el juego; se puede saltar. Los móviles la mandan escrita. Se guardan en el navegador de la tele, con las de los demás juegos, y se leen en la página de inicio (botón 💡). El archivo `ideas.js` es el mismo en todos.

@@ -24,6 +24,10 @@ requestAnimationFrame(loop);
 setMode3D(R3.ok&&(()=>{try{return localStorage.getItem('colonos-3d')!=='0';}catch(e){return true;}})());
 setTimeout(()=>{const l=$('#loading');if(l){l.classList.add('off');setTimeout(()=>l.remove(),700);}},250);
 if(/^#h=/.test(location.hash))handView();else if(location.hash==='#mando'||/^#j=/.test(location.hash))enterPad();
+/* ideas de los jugadores al acabar: ver 00-ideas.js */
+(function(){const rapidas=['Más mapas','Otra expansión','Partidas más cortas','Bots más listos','Reglas más claras'];
+  window.IDEAS.movil({juego:'Colonos de la Isla',fin:()=>PAD.on&&PAD.seat>=0&&PAD.state&&PAD.state.phase==='over'?(PAD.board&&PAD.board.id||1):false,envia:t=>padSend({c:'idea',t}),rapidas});
+  window.IDEAS.tele({juego:'Colonos de la Isla',fin:()=>!PAD.on&&!UI.replay&&G&&G.phase==='over'&&G.id,salir:'[data-act="again"],[data-act="menu"]',vuelve:b=>`[data-act="${b.dataset.act}"]`,moviles:()=>PADS.filter(p=>p.presence&&p.presence.seat>=0).length,rapidas});})();
 /* copia sin conexión: el juego se guarda en este navegador para abrirlo sin internet */
 (function(){
   if(!('serviceWorker' in navigator)||!window.__BUILD||window.__LITE||!window.isSecureContext||PAD.on)return;
@@ -44,6 +48,7 @@ if(/^#h=/.test(location.hash))handView();else if(location.hash==='#mando'||/^#j=
   try{if(sessionStorage.getItem('colonos-autocont')==='1'){sessionStorage.removeItem('colonos-autocont');if(!PAD.on&&loadSave())setTimeout(()=>{try{act('continue',{});toast('✅ Juego actualizado: la partida sigue');}catch(e){}},400);}}catch(e){}
   let want=null,tries=0;
   const calm=()=>{
+    if(window.IDEAS.abierta)return false;
     if(PAD.on){const S=PAD.state,O=PAD.of;if(PAD.dsc)return false;if(O&&(O.give.some(x=>x)||O.get.some(x=>x)))return false;if(S&&S.phase!=='over'&&S.cur===PAD.seat&&S.phase!=='order')return false;return true;}
     if(!G)return !(UI.menu&&document.activeElement&&/INPUT|SELECT/.test(document.activeElement.tagName));
     if(G.phase==='over')return true;

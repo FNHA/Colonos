@@ -141,6 +141,7 @@ function ctlSnap(){
 const seenCmd=new Set();
 function remoteCmd(seat,c){
   if(G&&c&&c.c==='look'){const hx=G.hexes[c.id];if(hx)lookCam(hx.x,hx.y);return;}
+  if(G&&c&&c.c==='idea'){if(G.phase==='over'&&G.players[seat])window.IDEAS.recibe('Colonos de la Isla',c.t,G.players[seat].name,G.id);return;}
   if(!G||!c||G.phase==='over'||UI.replay||seat!==G.current||isAI(seat)||UI.rolling||G.paused)return;
   UI.modal=null;
   try{switch(c.c){

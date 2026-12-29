@@ -12,6 +12,7 @@ jobs:
         with: {node-version: 20}
       - run: python3 build.py artefacto && git diff --exit-code -- index.html sw.js version.json
       - run: cd tests && npm install && npx playwright install --with-deps chromium
+      - run: cd tests && node ideas.mjs
       - run: cd tests && node sim.js 4
       - run: cd tests && node niveles.js 300
       - run: cd tests && node vieja.js
